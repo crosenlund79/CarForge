@@ -1,7 +1,7 @@
 # CarForge — Game Design Document
 
 **Project:** CarForge | **Studio:** FrogBox Games  
-**Document version:** 0.2 (foundation / pre-production) | **Date:** 2026-12-30  
+**Document version:** 0.3 (post-M000 visual review / expanded vision) | **Date:** 2026-12-30  
 **Status:** Living design reference; not an approved implementation commission.
 
 ## 0. How to use this document
@@ -30,9 +30,13 @@ If a later approved milestone or owner decision disagrees with this document, re
 | Icon-first and image-led controls where meaningful; hover tooltips instead of excessive button text; reports remain readable text | Confirmed |
 | Independent competing car manufacturers are essential participants in the economy | Confirmed |
 | International markets, historical progression, research, competition, finances, brand identity and corporate growth | Direction |
-| Pixel art / 3D-to-2D sprite generation; compare angled top-down and isometric views | Direction to investigate; art style not locked |
+| Original pixel-art presentation generated from modular 3D assets, as demonstrated in M000 | Confirmed visual direction; individual assets and final density still subject to refinement |
+| Angled top-down Planning mode and isometric Live mode serve different purposes in the same factory | Confirmed; retain both projections |
+| Pixel density: compare 16, 24, 32 and 48 px/m in the workshop and operating factory | Open; 32 px/m is a working candidate, not an owner selection |
 | Self-contained simulation core, data-driven content, explainable outcomes | Proposed architecture |
-| Long historical campaign, roughly early 1900s through the present; start dates and end date unsettled | Proposal |
+| Campaign spanning the birth of the automobile to around 2050, starting as a garage-scale founder | Direction endorsed by owner; approximately 1890–2050 is a planning target, exact dates/pacing open |
+| Develop proprietary engine/powertrain families, with later hybrid and battery-electric technologies and possible hydrogen | Direction; future gameplay, not M000 |
+| Factories, stations, workforce and visible office departments evolve with era, staffing and investment | Direction; future gameplay, not M000 |
 | PC single-player first, with optional scenario modes | Proposal |
 | M000 visual and technical exploration, then staged gameplay milestones | Proposal; none approved by this document |
 
@@ -44,7 +48,7 @@ CarForge is an original game about founding an automobile manufacturer and devel
 
 **Design it. Build it. Sell it. Build an empire.**
 
-The player should feel like the founder and CEO of an automobile company. They are not required to become a mechanical engineer, accountant, warehouse worker or assembly-line technician. Those disciplines can have real consequences inside the simulation without forcing their daily work onto the player.
+The player should feel like the founder who becomes the CEO of an automobile company. In the earliest campaign, the founder is initially a visible working member of a tiny garage or workshop, building an original simple motor car characteristic of the pioneering era. Hiring employees should free the founder from floor work very early and shift the player toward design and management. Thereafter the player controls the company across generations, not an immortal individual. They are not required to become a mechanical engineer, accountant, warehouse worker or assembly-line technician; those disciplines have real consequences without mandatory repetitive manual work.
 
 There is no one correct type of automobile or company. An affordable reliable small car, an expensive luxury sedan, a rugged utility vehicle and an advanced performance model should all be capable of success if the right product, price, production system and market are matched. A successful niche manufacturer need not become the largest company in the world.
 
@@ -115,14 +119,15 @@ Visible machinery and workers are allowed to represent batches or events for per
 
 | Stage | Player focuses on |
 | --- | --- |
-| Small workshop | First car, scarce capital, production basics, initial sales |
+| Founder in a garage | Handcrafted first car, scarce capital, founder labor, first sale and first employee |
+| Small workshop | Staff take over floor work, production basics, capacity and repeatable manufacturing |
 | Growing company | Capacity, staff, bottlenecks, product reliability and distribution |
 | Established manufacturer | Multiple models, generations, platform reuse and brand positioning |
 | International manufacturer | Regional preferences, trade, sourcing and factories |
 | Multinational corporation | Brands, subsidiaries, shared technology, acquisitions and delegation |
 | Mature industry leader | Technology transitions, new entrants, legacy assets and reinvention |
 
-Growth must improve the kinds of decisions the player can make, not only multiply repetitive actions. Keep a meaningful way to operate a small specialist company throughout the campaign.
+Growth must improve the kinds of decisions the player can make, not only multiply repetitive actions. Keep a meaningful way to operate a small specialist company throughout the campaign. Early founder labor is a short introductory phase, not a required walking or manual crafting minigame. The exact starting year, degree of founder depiction, first hiring thresholds and optional later starting eras remain design/prototype questions.
 
 ## 4. Vehicle design: creative, modular and accessible
 
@@ -173,6 +178,14 @@ Example: a fictional 1960s affordable sedan becomes a wagon variant, gets a more
 
 Store lineage, first/last production date, lifetime units, changes, reputation and historical performance. Include a showroom/archive or museum where these results can be seen. Actual graphics must represent the chosen modules and era rather than generic stock illustrations.
 
+### 4.4 Proprietary engines and powertrain families (future direction)
+
+The company should be able to develop its own engines, not merely select a generic purchased engine. Preserve accessible management choices (configuration, displacement/output class, fuel or energy source, efficiency, reliability, manufacturing cost and development time) rather than a mandatory engine CAD simulator. A proprietary engine/powertrain family can be refined over generations and shared among compatible vehicle models, with meaningful tooling, expertise, compatibility and supply consequences.
+
+Investigate three sourcing strategies: buying completed units from suppliers, licensing designs where appropriate, and developing/producing in-house. The latter may warrant dedicated engine/powertrain fabrication and assembly lines, intermediate inventory, tooling, transport to vehicle assembly and internal cost accounting. Actual engine availability should constrain assembly; avoid representing the same unit twice. Exact depth and licensing mechanics remain proposals. Hybrid, battery-electric and potentially hydrogen/fuel-cell systems introduce different parts, processes, expertise and supply constraints as technology matures. Do not equate every powertrain with a combustion engine or automatically require the same station sequence.
+
+Engine R&D and production are explicitly future gameplay, outside the M000 Visual Lab; the lab depicts installation of the available mock powertrain only.
+
 ## 5. Production lines: a primary gameplay layer
 
 **Confirmed direction:** the owner wants a more detailed, enjoyable production-line system than a simple factory capacity upgrade, inspired by the satisfaction of Production Line but independently designed. The goal is to create a factory that visibly manufactures the exact models the player designed.
@@ -190,6 +203,8 @@ A factory is a managed site with a footprint and original modular stations, rout
 8. Dispatch to finished-goods inventory.
 
 Early workshops may use multipurpose manual stations and later factories introduce specialization, assembly lines, automation and flexible manufacturing. Do not make a century of manufacturing visually or mechanically identical.
+
+**Era-appropriate equipment and labor:** station appearance, required skills, staff per station, throughput, capital and operating costs, product compatibility, and automation level should change with available technology and player investment. Manual and labor-intensive stations should be credible in pioneering/early eras; cranes, specialized lines, hydraulics, later robots and advanced automation appear as capabilities advance. Old equipment does not magically modernize when a year changes: retain, retrofit or replace it with a meaningful cost/capacity tradeoff. An older line may remain competitive in some contexts but require more labor per car. Exact historical adoption dates and equipment tiers are content/research decisions, not fixed by this direction.
 
 Each station has:
 - Required compatible inputs and processes.
@@ -244,6 +259,8 @@ Managers should report exceptions rather than hide them. The player can still en
 Make-or-buy decisions: procure raw materials, engines, tires, electronics, batteries and other compatible components from suppliers, or produce selected parts internally if justified. Suppliers differ in quality, price, reliability, capacity, lead time and location. A cheap single supplier can reduce cost while concentrating risk. Contracts specify quantities, duration, delivery and quality terms at an appropriate level of abstraction.
 
 Track inputs, work-in-progress and finished vehicles without duplicating inventory across systems. Ship from production to storage, distributors or dealerships; transport takes time and money. Do not require the player to simulate individual truck drivers or every shipment in the initial version, but keep the company's flow of goods tangible.
+
+**Visible storage and industrial atmosphere:** pallet racks, wooden crates, cartons, metal bins, parts containers and workstations with recognizable nearby supplies (wheels, engine blocks, body panels and other available components) make the building feel like a working factory. Include tool cabinets/benches, gas cylinders, drums, trolleys and other sensible era-appropriate props where they belong. Preserve circulation, station footprints, conveyor visibility and planning readability. M000 dressing is decorative only. In future gameplay, visible stock/rack occupancy should reflect authoritative inventory at an appropriate level of abstraction; supplies deplete/replenish as the line consumes/receives parts rather than becoming unrelated decorative stock.
 
 ## 6. Markets, demand, price, and quality
 
@@ -345,14 +362,19 @@ Research unlocks capabilities rather than universally superior stat increments. 
 
 Research domains: powertrains, manufacturing, safety, comfort, efficiency/materials and electronics. Research staff gain relevant expertise; a well-developed discipline contributes to future related projects.
 
-Historical campaign proposal:
-- Early pioneers: workshops, experimentation and early buyers.
-- Mass-production expansion: standardization and affordable cars.
-- Depression and wartime disruption: purchasing power, shortages and constrained markets.
-- Postwar expansion: growing demand, distinct regional markets, brand importance.
-- Fuel-price and safety/regulatory transitions: efficiency, compact vehicles and new competitors.
-- Globalization and industrial automation: platforms, distributed supply and consolidation.
-- Electrification and software: changing infrastructure, battery/supplier exposure, legacy investment and new entrants.
+**Long-campaign direction:** from the birth of automobiles to approximately 2050 (working range ~1890–2050; exact start/end and optional later starting scenarios remain open). The following are broad design bands, not prescribed historical unlock dates:
+
+| Illustrative period | Technology, manufacturing and business transition |
+| --- | --- |
+| 1890–1910 | Pioneering garage/workshop, handmade simple motor cars, competing early propulsion concepts, founder labor and first hires |
+| 1910–1930 | Standardization, affordable motoring, repeatable assembly, specialized workers and first substantial factories |
+| 1930–1960 | Depression/wartime disruption and postwar expansion; larger lines, market differentiation, more developed engineering and offices |
+| 1960–1985 | Global competition, oil/fuel shocks, safety and efficiency pressures, semi-automation |
+| 1985–2010 | More automation, robotics, global platforms, electronics, computer-assisted design, emissions tradeoffs and modern hybrid options |
+| 2010–2030 | Increasingly diverse electric/hybrid/combustion portfolios, batteries, charging infrastructure, software and fuel-cell experimentation |
+| 2030–2050 | Speculative technologies and alternative market outcomes: batteries, hydrogen where viable, more advanced automation and other plausible innovations |
+
+Hybrid and battery-electric powertrains must eventually be playable technologies; hydrogen is an option to explore, not a mandated winning technology. Early combustion, electric and other plausible propulsion routes can coexist according to research, infrastructure, production capability and demand. Technologies unlock choices, not compulsory adoption or an automatic linear upgrade. The future is speculative and should not be represented as a forecast or a predetermined historical result.
 
 Exact dates and regional regulations need historical research and careful game abstraction. Consider fixed major historical events with alternate-history variability as separate modes. This should not impose a deterministic historical outcome on the player's fictional company.
 
@@ -405,11 +427,17 @@ Remember assets and products: first car, first profitable month, factory number 
 
 An individual car is a design/production result, a factory is an investment with a history, and a dealership or contract is a visible presence in a market. The game should make numbers represent things the player cares about.
 
+### 9.4 Visible departments and changing workforce (future direction)
+
+From the angled factory/planning view, provide a visual window into the management side of the same company: production planning, engineering/R&D, marketing, procurement/finance/administration and other departments as justified. The earliest business may share a single small office; departments expand in footprint, desks, equipment, visible staff and activity according to actual workforce, workload and responsibilities, not merely the passing year. Later offices should become visibly busier and more technologically sophisticated where company growth requires it. Tools/furnishings should reflect the era (e.g. drawing boards, paper files and typewriters giving way to computer-aided design and digital offices); avoid instantaneous visual upgrades disconnected from company investment.
+
+Staffing should affect capacity and output (e.g. engineering projects, marketing reach, production scheduling, sourcing and support), with comprehensible management decisions and no requirement to micromanage every employee. Automation may reduce floor labor per car while engineering/technical and office requirements change or grow as the company grows; total headcount and mix must reflect decisions rather than a scripted increase. Keep the connection between the visible rooms and the authoritative company simulation; exact staffing formulas, office layout/construction and individual-worker simulation remain open. No office/corporate system is commissioned for M000.
+
 ## 10. Art direction and presentation
 
-**Direction to investigate:** pixel art in an original style using a modular 3D-to-2D conversion workflow. The reference is the development method used for Chicago's 3D-to-2D character conversion and Stronghold's modular construction approach, not the appearance, assets, levels or interface of those projects.
+**Approved direction after the M000 visual review:** retain the original pixel-art style, modular 3D-to-2D conversion workflow, cutaway factory presentation, recognizable cars, machinery and workers. Individual assets, final density and settings may still be refined. The reference is the development method used for Chicago's 3D-to-2D character conversion and Stronghold's modular construction approach, not the appearance, assets, levels or interface of those projects.
 
-### 10.1 Candidate pipeline
+### 10.1 Established pipeline and refinement
 
 - Author original simplified 3D modules with standard anchors, scale, material and compatibility metadata.
 - Assemble representative compatible vehicles from data.
@@ -419,7 +447,24 @@ An individual car is a design/production result, a factory is an investment with
 - Establish deterministic asset IDs and a generation/cache strategy. Validate generation latency, memory, texture sizes, sorting, color variation, animation and zoom legibility.
 - Use the same model data in the design studio, factory and archive so they refer to the same vehicle. Decide if the studio uses a 3D preview, generated sprites or both after testing.
 
-Compare isometric and angled top-down presentations with the same representative sample: early car, later family car, utility body, modular machinery, worker and active line. Test silhouettes, occlusion, footprint/grid alignment, movement, clarity, high-DPI scaling and performance. Choose a camera, resolution and pixel density after visual review. Pixel art is a possibility, not approved final art assets or a permanent camera choice.
+**Confirmed two-view factory design:** use both presentations for distinct purposes, not two competing art directions.
+- **Planning mode — angled top-down:** hide moving cars and workers as a presentation-only choice to make placement and planning unobstructed. Retain stations, grid/footprints, routes, state and meaningful overlays (bottlenecks/throughput/conveyor direction). Provide construction/editing and a practical pause option.
+- **Live mode — isometric:** show cars, workers and station mechanisms operating; prioritize an attractive, legible industrial diorama that the player can simply watch. Minimize intrusive state indicators; optional overlays or problem-only display are suitable proposals. Keep inspection available.
+- Both display the same authoritative factory simulation, inventory and production progress; switching cannot reset or alter it. Preserve practical focus/zoom when switching where feasible. Hidden cars still exist in planning mode. Existing M000 toggle is the technical foundation; these purposeful modes are the design direction for gameplay/M001, not a claim that the lab already implements them.
+
+**Density is still open.** Expose/apply 16, 24, 32 and 48 px/m in actual Workshop and Factory views, as well as comparison, so the owner can judge normal zoom, component detail, coherence and performance. Keep all four available in the lab. 32 px/m is a provisional recommendation for gameplay, with 48 px/m a possible higher-detail workshop/showroom option. Do not lock either before owner comparison; current implementation may have density in developer controls but the owner could not readily select it in those views. Preserve vehicle design, factory layout, camera and simulation when changing render settings; investigate cache/regeneration cost rather than silently resetting the scene.
+
+**M000 visual refinements (owner requests; record for next scoped commission):** make stations visibly perform their actual job, driven by existing station progress rather than disconnected timers.
+| Station | Visual change |
+| --- | --- |
+| Chassis fabrication | Short welding spark bursts and localized blue-white welding light/hue on nearby parts |
+| Powertrain installation | Engine starts on a stand beside the car; crane/hoist lifts it, moves it above the mounting position, lowers it into the car, retracts empty hook |
+| Body installation | Body suspended above chassis, lowered gradually as station progress fills, seated at completion; gantry retracts as feasible |
+| Wheel installation | Wheels slide from slightly outside the car into their correct axle positions; subtle final seating |
+| Painting | New color progressively covers paintable bodywork bottom-to-top, with a slight dithered transition boundary to evoke sprayed paint; unaffected parts keep their material, and the finish is clean at completion |
+| Factory dressing | Add era-appropriate pallet racks, recognizable parts, crates/boxes, bins, tools and sensible nearby industrial clutter without obstructing the functional line |
+
+Maintain correct occlusion with the existing sprite/depth approach, reuse cached/modular assets and lightweight transforms, properties or particles where practical. For paint, prefer masked/shader compositing or equivalent cached visual layers over regenerating every sprite every frame; no expensive dynamic lights or complex physics needed for the welding/hoist/assembly effects. All animations must track actual simulation progress, pause/resume and speed and settle into correct finished states at completion. Rendering must not change production timing, throughput or compatibility. Treat low overhead as a target to validate, not a demonstrated result. The lab remains an internal reusable visual/technical tool; do not add economics, engine R&D, real inventory, campaign or corporate simulation to it.
 
 Keep the environment readable rather than a busy photorealistic factory. Show progress through visible upgrades, era-appropriate buildings, advertisements, equipment, vehicle forms and changing infrastructure. Original icons and concise hover information should make management efficient. Color must not be the only state indicator.
 
@@ -429,7 +474,7 @@ Keep the environment readable rather than a busy photorealistic factory. Show pr
 
 Proposed views: HQ/dashboard, vehicle studio, production sites, world market and company archive. Use direct navigation and shortcuts; no mandatory walking or transition animation. The player can see company-wide summaries, drill into a problem, make a decision and return without losing context.
 
-The HQ could change look across eras and provide the atmosphere of an executive office, but do not copy the arrangement of an older game's interface. Use a distinct, practical layout. Maintain readable text and scalable interface for laptop, desktop and ultrawide use. The gameplay simulation must work without loading 3D scenes.
+The HQ and visible factory-adjacent administrative departments should change look and scale with era, staffing and activity (see §9.4), but do not copy the arrangement of an older game's interface. Use a distinct, practical layout. Maintain readable text and scalable interface for laptop, desktop and ultrawide use. The gameplay simulation must work without loading 3D scenes.
 
 Examples of tasks that should be quick:
 - Is the current vehicle profitable, and why?
@@ -511,17 +556,17 @@ No milestone is approved merely by appearing here. Do not implement from this ta
 
 | Proposed step | Purpose and scope |
 | --- | --- |
-| M000 — Visual and Technical Exploration | Compare original sprite/camera approaches; modular representative vehicle; simple visible assembly sequence; evaluate pipeline and accessibility. |
+| M000 — Visual and Technical Exploration | Delivered for owner review; visual direction and both projections selected; owner-requested final density comparison, station animation and factory dressing refinements recorded separately. No economy or corporate simulation. |
 | M001 — First complete business loop | Minimal product design, basic manufacturing flow/capacity, price/quality, segment demand, inventory, sales, finance, understandable summary. Includes one end-to-end loop rather than isolated subsystems. |
 | M002 — Production and Industrial Growth | Expand configurable stations/flows, bottlenecks, sourcing, workers, quality, maintenance, investment and research. |
 | M003 — Competitive Markets | Autonomous rivals, demand comparison, brands, contracts, market feedback and pacing. |
 | M004 — International Expansion | Regions, delivery/distribution, trade access, differences in preferences and costs. |
-| M005 — History and Product Generations | Era changes, technology maturity, model lineages, platform reuse, variants and archive. |
+| M005 — History and Product Generations | Era changes, garage-to-company progression, technology maturity, model lineages, platform reuse, engine/powertrain families, workplace evolution, variants and archive (timing/scope subject to commission). |
 | M006+ — Scale and depth | Larger portfolios/factories, delegation, subsidiaries, disruptions, optional activities, scenarios and polishing. |
 
 ### 13.1 M000 design questions and potential evidence
 
-Show several visually distinct cars from shared modular assets. Let the owner compare top-down and isometric approaches. Demonstrate that generated assets correspond to actual chosen modules and paint. Show a short production sequence where cars visibly acquire required parts, with at least one visible bottleneck. Determine if pixels are readable, animation is satisfying, construction is intuitive and the pipeline can support future eras. Evaluate estimated asset work and performance, not final artwork. No broad economic campaign or full engineering simulator is needed for this experiment.
+M000 demonstrated modular car generation, both projections and a visible interactive production line. The owner responded very positively and selected the two-purpose view direction. Remaining visual refinement requests and density comparison are documented in §10.1 and [M000_VISUAL_LAB.md](M000_VISUAL_LAB.md); owner verification in a running build remains required. Do not conflate visual-direction approval with acceptance of the complete milestone or authorization of M001. No broad economic campaign or engine engineering simulator is within M000.
 
 ### 13.2 First complete vertical slice (M001 concept)
 
@@ -570,13 +615,13 @@ Do not spend heavily on final visuals before proving asset generation and gamepl
 
 ## 15. Open decisions and owner review
 
-- Art style, projection, camera, scale, pixel density, live 3D preview vs sprites.
+- Final pixel density/look preset at normal zoom, camera scale/zoom and workshop 3D preview versus sprites. Pixel-art visual direction and both purposeful projections are selected; do not reopen them without new evidence.
 - How free/formal the modular vehicle customization is, and exact module families.
 - Production grid, station placement, routing granularity, buffer and workforce visualization.
 - Exact strategic/factory time relationship and speed controls.
-- First prototype historical era and geographic scope; historical vs alternate history mode.
+- First prototype historical era and geographic scope; exact long-campaign start/end and pacing, later start choices, historical vs alternate-history behavior, speculative future technology availability. Approx. 1890–2050 and a garage-scale origin are the intended direction.
 - Exact market model, quality dimensions, forecasts, finance depth and balancing rules.
-- How engineering teams, delegation and difficulty are surfaced.
+- How engineering teams, own-engine development/sourcing, office expansion, era-gated equipment, staffing/delegation and difficulty are surfaced; exact level of individual staff depiction and storage logistics.
 - Which optional practical activities actually add enjoyment; whether any are worth a first prototype.
 - The final game title/availability, campaign victory conditions, supported platforms beyond the initial PC assumption, audio direction and asset production budget.
 - Whether independently researched recommendations change these proposals.

@@ -13,7 +13,8 @@ Confirmed project facts and owner-approved priorities. Keep this brief short; it
   - Price/quality fit is central; evolving markets and buyer segments favor different products.
   - Independent competing manufacturers participate in the world economy.
   - Icon-first, image-led UI where useful; concise hover tooltips instead of text-heavy buttons. Keep text for reports, essential information and clear feedback.
-- **Visual direction to explore:** original pixel art / modular 3D-to-2D sprite generation; compare angled top-down and isometric. No final art style selected. Reference methods, not visuals, from existing projects.
+- **Approved visual direction:** original pixel art with modular 3D-to-2D sprites and cutaway factories. Both projections are intentional: angled top-down Planning (cars/workers hidden for clarity) and isometric Live (working machinery, visible cars/workers), sharing the same simulation. Pixel density remains open pending comparison in working views; retain the reusable Visual Lab.
+- **Long-term design direction (not milestone scope):** birth of motoring to circa 2050 (working range ~1890–2050), beginning with a founder working in a small garage and quickly transitioning to management. Era-appropriate production equipment and staffing, visibly growing offices/departments and inventory, own engine/powertrain development and later hybrid/EV (possible hydrogen).
 - **Code location:** `Assets/CarForge/` (`Core` = engine-free rules and simulation, `Lab` = M000 presentation). Handover: [M000_VISUAL_LAB.md](M000_VISUAL_LAB.md).
 - **Out of scope unless separately approved:** recreating existing games or assets, mandatory detailed engine engineering, design proposals outside the active milestone.
 - **Scope:** No gameplay milestone is activated by this brief or the GDD. Owner approval is required before implementation.

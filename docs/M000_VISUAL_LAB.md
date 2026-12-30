@@ -1,6 +1,6 @@
 # M000 - Visual Lab: handover and technical assessment
 
-Interactive prototype for modular vehicles, generated pixel art and a visible production line. Nothing here locks the art direction.
+Interactive prototype for modular vehicles, generated pixel art and a visible production line. The delivery assessment below records the original build; the owner review at the end approves the visual direction and records requested refinements. It does not claim that those refinements are implemented.
 
 ## Try it
 
@@ -67,18 +67,32 @@ Measured in the Windows build on an RTX 3070 Ti at 1920 x 1080, with the built-i
 ## Recommendations
 
 1. Keep the core / presentation split and the socket rules as the base for M001.
-2. Use 32 px/m at 2x zoom as the working default until the owner decides.
-3. Choose one primary view before more station art is made. Supporting both is cheap technically but doubles visual review.
+2. Keep 32 px/m as a working candidate; final density is explicitly open pending in-context comparisons.
+3. Both views are selected for different purposes. Verify station art and animations in both; do not choose a single primary projection.
 4. Test on integrated graphics before setting hardware targets.
 5. Next visual steps with most effect: parts carried by the machines, a second paint finish, more body families per era.
 
-## Decisions needed from the owner
+## Decisions still needed from the owner
 
-- Primary view: isometric, angled top-down, or keep both switchable.
-- Pixel density and look preset (crisp, chunky or soft).
+- Final pixel density and look preset (crisp, chunky or soft), after comparing normal workshop and factory zoom. Both projections and the original pixel-art direction are selected.
 - Whether mixed-era vehicles stay possible, or eras restrict parts.
 - Whether the workshop shows the sprite, the 3D model or both.
 - Whether hand-laid conveyors are wanted, or automatic routing between stations is enough.
+
+## Owner review and final M000 refinements (2026-12-30)
+
+The owner found the factory and both camera presentations very promising. Preserve the existing style, modular vehicles, icon-first controls and visually detailed cutaway factory. The longer-term game design deliberately assigns **angled top-down to Planning** (unobstructed layout; hide cars/workers visually) and **isometric to Live** (watch cars and workers operate). Both use the same simulation; a mode change must not alter production or reset factory state. Keep the Visual Lab as a reusable internal tool. Purpose-built gameplay mode UX can follow in M001; the current lab already supports changing projection, but the dual roles are a design decision rather than a completed feature.
+
+Requested final M000 visual refinement scope, pending implementation in a separately commissioned build:
+1. Make the current 16 / 24 / 32 / 48 px/m density options readily selectable and effective in Workshop and Factory, not only the comparison screen. The owner could not readily select them in the other views. Reuse the existing density/developer-control infrastructure where possible. Changing density must preserve the layout, selected vehicle(s), time state, camera and zoom. Compare at ordinary gameplay zoom; 32 px/m is a working suggestion, not a locked choice.
+2. Chassis station: welding sparks and intermittent localized bluish-white glow, active only while welding.
+3. Powertrain station: show the engine on a stand beside the car; a hoist/crane lifts it, moves it over the vehicle and lowers it onto its mount, then retracts.
+4. Body station: suspended body gradually descends onto the chassis as the station progress fills, completing at the correct attachment point.
+5. Wheel station: wheels slide smoothly inward onto the axle positions and seat, instead of appearing.
+6. Paint station: progress drives bottom-to-top application of the selected color over paintable bodywork, with a slight dithered moving transition; windows, chrome, wheels and non-painted surfaces remain unchanged and completed paint is clean.
+7. Make the factory feel like a working industrial space: place pallet racks, crates/boxes, bins, tools and storage props sensibly beside relevant stations, with recognizable parts/materials already available in the lab. Avoid random obstructive clutter. For M000, these are decoration only, not real stock.
+
+Animation principles: use existing modular asset transforms/cache/visual layers and small progress-driven effects instead of per-frame sprite generation, costly lighting or physics where possible. Respect paused time and simulation speed; visuals never change production behavior. Verify both projections, correct depth/occlusion, attachment positions, color masks and clean finished states, and check for visible hitches or regressions on the owner hardware. No additional economy, R&D, staffing simulation, real stock, office system, full-era equipment content or campaign in this refinement. Long-term directions are in [GAME_DESIGN.md](GAME_DESIGN.md), which does not authorize implementation.
 
 ## Self-check
 
