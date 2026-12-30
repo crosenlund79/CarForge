@@ -1,0 +1,6 @@
+{
+    "name": "CarForge.Lab",
+    "rootNamespace": "CarForge.Lab",
+    "references": [ "CarForge.Core", "Unity.InputSystem", "UnityEngine.UI" ],
+    "autoReferenced": true
+}

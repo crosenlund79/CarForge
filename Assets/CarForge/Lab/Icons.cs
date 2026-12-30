@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace CarForge.Lab
+{
+    /// <summary>Original 24x24 pixel pictograms drawn from primitives, so they stay consistent and need no imported art.</summary>
+    public static class Icons
+    {
+        const int N = 24;
+        static readonly Dictionary<string, Texture2D> cache = new Dictionary<string, Texture2D>();
+        static Color32[] px;
+        static readonly Color32 W = new Color32(236, 232, 220, 255), Y = new Color32(240, 180, 60, 255), G = new Color32(110, 200, 120, 255),
+            R = new Color32(226, 84, 70, 255), B = new Color32(110, 170, 215, 255), S = new Color32(140, 150, 165, 255), K = new Color32(28, 28, 38, 255);
+
+        static void P(int x, int y, Color32 c) { if (x >= 0 && y >= 0 && x < N && y < N) px[(N - 1 - y) * N + x] = c; } // y down
+        static void Box(int x, int y, int w, int h, Color32 c) { for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) P(x + i, y + j, c); }
+        static void Disc(float cx, float cy, float r, Color32 c, float inner = -1)
+        {
+            for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+            {
+                float d = Mathf.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+                if (d <= r && d > inner) P(x, y, c);
+            }
+        }
+        static void Line(float x0, float y0, float x1, float y1, Color32 c, int t = 2)
+        {
+            int n = Mathf.CeilToInt(Mathf.Max(Mathf.Abs(x1 - x0), Mathf.Abs(y1 - y0)));
+            for (int i = 0; i <= n; i++)
+            {
+                float k = n == 0 ? 0 : (float)i / n;
+                Box(Mathf.RoundToInt(Mathf.Lerp(x0, x1, k)), Mathf.RoundToInt(Mathf.Lerp(y0, y1, k)), t, t, c);
+            }
+        }
+        static void TriR(int x, int y, int h, Color32 c) { for (int j = 0; j < h; j++) { int w = Mathf.Min(j, h - 1 - j) + 1; Box(x, y + j, w, 1, c); } }
+        static void TriL(int x, int y, int h, Color32 c) { for (int j = 0; j < h; j++) { int w = Mathf.Min(j, h - 1 - j) + 1; Box(x - w, y + j, w, 1, c); } }
+        static void Car(int x, int y, Color32 c) { Box(x, y + 4, 16, 4, c); Box(x + 3, y, 9, 4, c); Box(x + 5, y + 1, 2, 3, B); Box(x + 8, y + 1, 3, 3, B); Disc(x + 4, y + 8, 2, K); Disc(x + 12, y + 8, 2, K); P(x + 4, y + 8, S); P(x + 12, y + 8, S); }
+        static void Gear(float cx, float cy, float r, Color32 c)
+        {
+            for (int i = 0; i < 8; i++) { float a = i * Mathf.PI / 4; Box(Mathf.RoundToInt(cx + Mathf.Cos(a) * r) - 1, Mathf.RoundToInt(cy + Mathf.Sin(a) * r) - 1, 3, 3, c); }
+            Disc(cx, cy, r, c, r * 0.4f);
+        }
+
+        static readonly Dictionary<string, Action> draw = new Dictionary<string, Action>
+        {
+            ["workshop"] = () => { Car(4, 9, R); Line(3, 3, 8, 6, S); Disc(3, 3, 2, S); },
+            ["factory"] = () => { Box(2, 12, 20, 9, S); Box(3, 4, 3, 9, R); Box(3, 6, 3, 1, W); for (int i = 0; i < 3; i++) { TriR(8 + i * 5, 8, 7, S); Box(8 + i * 5, 15, 3, 3, Y); } },
+            ["compare"] = () => { Box(2, 5, 9, 14, B); Box(13, 5, 9, 14, Y); Box(4, 10, 5, 4, K); Box(15, 8, 5, 8, K); },
+            ["dev"] = () => { for (int i = 0; i < 3; i++) Box(3, 5 + i * 6, 18, 2, S); Box(14, 3, 4, 6, Y); Box(5, 9, 4, 6, B); Box(11, 15, 4, 6, G); },
+            ["dice"] = () => { Box(4, 4, 16, 16, W); foreach (var p in new[] { (7, 7), (15, 7), (11, 11), (7, 15), (15, 15) }) Box(p.Item1, p.Item2, 3, 3, R); },
+            ["left"] = () => { Disc(12, 12, 8, W, 5.4f); Box(3, 12, 8, 9, new Color32(0, 0, 0, 0)); TriL(8, 6, 9, W); },
+            ["right"] = () => { Disc(12, 12, 8, W, 5.4f); Box(13, 12, 8, 9, new Color32(0, 0, 0, 0)); TriR(16, 6, 9, W); },
+            ["iso"] = () => { for (int i = 0; i < 10; i++) { Box(12 - i * 1, 3 + i / 2, i * 2, 1, W); Box(12 - (9 - i), 8 + i / 2, (9 - i) * 2, 1, W); } for (int i = 0; i < 9; i++) { Box(3 + i, 9 + i / 2, 1, 8, B); Box(20 - i, 9 + i / 2, 1, 8, S); } },
+            ["top"] = () => { Box(4, 3, 16, 11, W); Box(4, 14, 16, 7, S); Line(12, 5, 12, 10, R, 1); TriL(13, 8, 1, R); Box(10, 9, 5, 1, R); Box(11, 10, 3, 1, R); },
+            ["cube"] = () => { Line(4, 8, 12, 4, W, 1); Line(12, 4, 20, 8, W, 1); Line(4, 8, 12, 12, W, 1); Line(12, 12, 20, 8, W, 1); Line(4, 8, 4, 17, W, 1); Line(20, 8, 20, 17, W, 1); Line(12, 12, 12, 21, W, 1); Line(4, 17, 12, 21, W, 1); Line(12, 21, 20, 17, W, 1); },
+            ["pixels"] = () => { for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) Box(4 + i * 4, 4 + j * 4, 4, 4, (i + j) % 3 == 0 ? R : (i + j) % 3 == 1 ? Y : B); },
+            ["explode"] = () => { Box(9, 9, 6, 6, Y); Line(4, 4, 7, 7, W); Line(19, 4, 16, 7, W); Line(4, 19, 7, 16, W); Line(19, 19, 16, 16, W); Box(2, 2, 4, 4, B); Box(18, 2, 4, 4, B); Box(2, 18, 4, 4, B); Box(18, 18, 4, 4, B); },
+            ["save"] = () => { Box(10, 4, 4, 16, G); Box(4, 10, 16, 4, G); },
+            ["play"] = () => { TriR(7, 3, 19, G); },
+            ["pause"] = () => { Box(6, 4, 4, 16, Y); Box(14, 4, 4, 16, Y); },
+            ["speed"] = () => { TriR(4, 5, 14, W); TriR(12, 5, 14, W); },
+            ["reset"] = () => { Disc(12, 12, 8, Y, 5.4f); Box(13, 3, 8, 7, new Color32(0, 0, 0, 0)); TriR(12, 1, 9, Y); },
+            ["move"] = () => { Box(11, 5, 2, 14, W); Box(5, 11, 14, 2, W); for (int i = 0; i < 4; i++) { Box(11 - i, 2 + i, 2 + i * 2, 1, W); Box(11 - i, 21 - i, 2 + i * 2, 1, W); Box(2 + i, 11 - i, 1, 2 + i * 2, W); Box(21 - i, 11 - i, 1, 2 + i * 2, W); } },
+            ["connect"] = () => { Box(2, 8, 7, 8, B); Box(15, 8, 7, 8, B); Box(9, 11, 3, 2, Y); TriR(11, 8, 8, Y); },
+            ["trash"] = () => { Box(5, 5, 14, 2, R); Box(10, 3, 4, 2, R); Box(6, 8, 12, 13, R); Box(9, 10, 1, 9, K); Box(12, 10, 1, 9, K); Box(15, 10, 1, 9, K); },
+            ["worker"] = () => { Disc(12, 7, 4, new Color32(217, 160, 116, 255)); Box(7, 2, 10, 3, R); Box(6, 12, 12, 9, B); Box(9, 12, 6, 9, S); },
+            ["plus"] = () => { Box(10, 5, 4, 14, W); Box(5, 10, 14, 4, W); },
+            ["minus"] = () => { Box(5, 10, 14, 4, W); },
+            ["work"] = () => { Gear(12, 12, 8, G); },
+            ["wait"] = () => { Box(5, 3, 14, 2, B); Box(5, 19, 14, 2, B); for (int i = 0; i < 7; i++) { Box(6 + i, 5 + i, 12 - i * 2 + 1, 1, B); Box(12 - i, 12 + i, i * 2 + 1, 1, B); } },
+            ["block"] = () => { Disc(12, 12, 9, Y); Box(6, 10, 12, 4, K); },
+            ["unplug"] = () => { Line(4, 20, 9, 15, S); Box(8, 10, 6, 6, S); Line(19, 4, 16, 7, S); Box(14, 5, 5, 5, S); Line(4, 4, 20, 20, R); },
+            ["alert"] = () => { for (int i = 0; i < 18; i++) Box(12 - i / 2 - 1, 3 + i, i / 2 * 2 + 2, 1, R); Box(11, 9, 2, 6, W); Box(11, 17, 2, 2, W); },
+            ["check"] = () => { Line(4, 12, 9, 17, G, 3); Line(9, 17, 19, 6, G, 3); },
+            ["swap"] = () => { Box(4, 7, 11, 2, Y); TriR(15, 3, 10, Y); Box(9, 15, 11, 2, Y); TriL(9, 11, 10, Y); },
+            ["flag"] = () => { Box(5, 3, 2, 18, S); for (int j = 0; j < 4; j++) for (int i = 0; i < 6; i++) Box(7 + i * 2, 4 + j * 2, 2, 2, (i + j) % 2 == 0 ? W : K); },
+            ["clock"] = () => { Disc(12, 13, 9, W); Disc(12, 13, 7, K); Box(11, 8, 2, 6, Y); Box(12, 12, 5, 2, Y); Box(10, 1, 4, 3, W); },
+            ["wip"] = () => { Box(2, 17, 20, 3, S); Car(4, 6, Y); },
+            ["scrap"] = () => { Car(4, 8, S); Line(4, 4, 19, 20, R); },
+            ["export"] = () => { Box(4, 15, 3, 6, W); Box(17, 15, 3, 6, W); Box(4, 19, 16, 2, W); Box(11, 8, 2, 9, G); for (int i = 0; i < 6; i++) Box(11 - i, 3 + i, 2 + i * 2, 1, G); },
+            ["screen"] = () => { Box(3, 4, 7, 2, W); Box(3, 4, 2, 7, W); Box(14, 4, 7, 2, W); Box(19, 4, 2, 7, W); Box(3, 18, 7, 2, W); Box(3, 13, 2, 7, W); Box(14, 18, 7, 2, W); Box(19, 13, 2, 7, W); },
+            ["quit"] = () => { Line(5, 5, 17, 17, R, 3); Line(17, 5, 5, 17, R, 3); },
+            ["help"] = () => { Disc(12, 12, 10, B); Box(8, 6, 8, 2, W); Box(14, 7, 2, 5, W); Box(11, 11, 4, 2, W); Box(11, 12, 2, 3, W); Box(11, 17, 2, 2, W); },
+            ["length"] = () => { Box(3, 11, 18, 2, W); TriL(8, 7, 10, W); TriR(16, 7, 10, W); },
+            ["wheel"] = () => { Disc(12, 12, 9, K); Disc(12, 12, 9, S, 7); Disc(12, 12, 4, W); },
+            ["engine"] = () => { Box(5, 8, 13, 10, S); Box(7, 5, 9, 3, Y); Box(18, 10, 3, 6, W); Box(3, 11, 2, 4, W); },
+            ["paint"] = () => { Box(4, 4, 14, 6, R); Box(18, 6, 3, 2, S); Box(19, 6, 2, 7, S); Box(11, 12, 10, 2, S); Box(11, 12, 3, 9, W); },
+            ["bottleneck"] = () => { for (int i = 0; i < 9; i++) { Box(4 + i / 1, 3 + i, 16 - i * 2 < 3 ? 3 : 16 - i * 2, 1, R); } Box(11, 11, 3, 10, R); Box(3, 1, 18, 2, W); },
+        };
+
+        public static Texture2D Get(string name)
+        {
+            if (cache.TryGetValue(name, out var t) && t != null) return t;
+            px = new Color32[N * N];
+            if (draw.TryGetValue(name, out var d)) d();
+            else { Debug.LogWarning("[CarForge] missing icon " + name); Box(4, 4, 16, 16, R); }
+            // dark contour keeps the pictograms readable on any background
+            var src = (Color32[])px.Clone();
+            for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+            {
+                if (src[y * N + x].a > 0) continue;
+                bool near = x > 0 && src[y * N + x - 1].a > 0 || x < N - 1 && src[y * N + x + 1].a > 0 || y > 0 && src[(y - 1) * N + x].a > 0 || y < N - 1 && src[(y + 1) * N + x].a > 0;
+                if (near) px[y * N + x] = K;
+            }
+            t = new Texture2D(N, N, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, name = "icon_" + name };
+            t.SetPixels32(px); t.Apply();
+            cache[name] = t;
+            return t;
+        }
+    }
+}

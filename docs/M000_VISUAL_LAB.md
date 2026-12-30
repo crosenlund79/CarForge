@@ -1,0 +1,85 @@
+# M000 - Visual Lab: handover and technical assessment
+
+Interactive prototype for modular vehicles, generated pixel art and a visible production line. Nothing here locks the art direction.
+
+## Try it
+
+Run `CarForge.exe`. Hover anything for a tooltip.
+
+| Area | What to do |
+| --- | --- |
+| Workshop `1` | Left column picks a part category, thumbnails install parts. A swap badge means the part does not fit now; the tooltip says why and what else will change. Dice randomise (`Space`), drag or `Q`/`E` turns, `X` pulls the car apart, the Assembly slider shows build states, the cube shows the 3D source. |
+| Factory `2` | Play (`Space`), speed (`F`). Click a station thumbnail, then the floor, to build; `R` turns, `C` connects, `Del` removes, `Esc` cancels. Click a station for workers, move and connect. The bottom strip chooses which designs are produced. Right-drag or `WASD` pans, wheel zooms. |
+| Compare `3` | The current vehicle in both views at 16, 24, 32 and 48 px/m, all shown at the same size. |
+| Developer controls `F1` | Density, sampling, tones, dither, outlines, light, shadow, colour, top-down pitch, directions, cache budget; three look presets, benchmark, PNG sheet export, cache reset. |
+| Everywhere | `Tab` switches isometric / angled top-down, `F11` window / full screen. |
+
+Suggested factory experiment: start the line at 8x. Finishing becomes the bottleneck. Add workers to it, or build a second finishing station and connect it between Wheel installation and Dispatch. The bottleneck then moves to Body installation.
+
+## How it is built
+
+| Layer | Location | Notes |
+| --- | --- | --- |
+| Rules and simulation | `Assets/CarForge/Core` | Plain C#, no Unity references. Module catalogue, compatibility, assembly states, factory. |
+| Lab (rendering, UI, input) | `Assets/CarForge/Lab` | Reads the core; all interface and art is built from code and data. |
+| Content | `Assets/CarForge/Resources/CarForge/*.json` | 49 modules, 16 paints, 6 presets, 6 stations, materials. |
+| Content authoring | `Tools/author_content.py` | Generates `vehicles.json` and `factory.json`. Edit this, not the generated files. |
+
+- **Vehicle definition**: nine module ids and two paint ids. It knows nothing about meshes or sprites.
+- **Attachment**: modules plug into named sockets (`cowl.wide`, `grille.tall`, `lamp.pod`, `axle.front`...). Fronts, cabins and rears share two standard body joints, narrow and wide. Cabins stretch to the chassis bay; grilles and bumpers scale to their opening.
+- **Compatibility**: socket and tag matching plus three measured limits (cabin bay, wheel radius, engine room). Installing a part that does not fit replaces the fewest other parts possible.
+- **Sprites**: 3D parts are drawn at up to 4x4 samples per pixel into a surface buffer. Each output pixel then votes for one surface, so thin chrome survives, and gets stepped tones, dither and outlines. One fixed light. Transparent background with a separate cast shadow.
+- **Composition**: sprites keep per-pixel depth, so cars pass correctly through gantries and booths without sorting rules. Everything is drawn on one low-resolution canvas shown at an integer scale.
+- **Render pipeline**: untouched. Sprites use explicit command buffers and do not depend on URP features.
+
+## Assessment
+
+Measured in the Windows build on an RTX 3070 Ti at 1920 x 1080, with the built-in self-check.
+
+| Topic | Finding |
+| --- | --- |
+| Modularity | 213,696 valid part combinations before paint. 400 random designs and 400 random installs produced no invalid vehicle; 0.9 other parts changed per install on average. |
+| Sprite cost | About 1.5 ms per vehicle sprite at 16 px/m, 2.2 ms at 32, 4.3 ms at 64, including GPU work; about 0.1 ms of that is CPU. |
+| Sprite memory | 33 KB at 16 px/m, 122 KB at 32, 468 KB at 64. |
+| Cache | The whole factory with three designs, seen in both views, used about 230 sprites and 82 MB. The hall background is the largest single item. |
+| Frame rate | About 1,400 fps in the factory without vsync. Not a limit at this scale. |
+| Factory | One finishing station: 19 vehicles in 10 minutes. Two in parallel: 24, limited by body installation. Same input gives the same result. |
+
+**Readability.** Era and body type are recognisable at 16 px/m, but grilles and lamps need 24 or more. 32 px/m keeps grille teeth, spokes and trim. 48 starts to look pre-rendered rather than like pixel art.
+
+**Isometric or angled top-down.** Isometric shows front, side and roof together, so vehicles and tall machines have more character; gantries and booths hide more behind them. Top-down is clearer for layout and uses screen space better, but cars running left to right show little of their fronts and tall machines look thin. Both work from the same content at no extra art cost.
+
+**Assembly states.** Six states (rails, chassis, body in primer, powertrain, wheels, finished) read clearly, mainly through the primer colour and open hood. Parts appear at 60 % of a step; they do not yet travel from machine to vehicle.
+
+**Scaling.** Generate on demand; do not pre-render combinations. One design at 32 px/m needs at most 96 sprites (16 directions x 6 states), about 11 MB, and far fewer in practice.
+
+## Limitations
+
+- Module shapes are simple generated geometry. There are no interiors, opening doors or damage, and some mixed-era combinations look odd at the body joint although they are valid.
+- Only one GPU was tested. Integrated graphics are unknown.
+- Turning vehicles step through 16 directions; at 8 or 4 the steps are visible.
+- Changing density or style regenerates everything on screen at once, which can cause a short hitch.
+- Conveyors cannot cross. Moving a station may leave a connection without a path; it is then marked as not connected.
+- Moving or removing parts of a running line can scrap vehicles that no longer fit. Materials are unlimited, workers are free, quality is not simulated.
+- The factory layout is not saved between sessions. Garage designs are.
+- The bottleneck label needs one to four simulated minutes to settle, because it reports what limits the line right now.
+
+## Recommendations
+
+1. Keep the core / presentation split and the socket rules as the base for M001.
+2. Use 32 px/m at 2x zoom as the working default until the owner decides.
+3. Choose one primary view before more station art is made. Supporting both is cheap technically but doubles visual review.
+4. Test on integrated graphics before setting hardware targets.
+5. Next visual steps with most effect: parts carried by the machines, a second paint finish, more body families per era.
+
+## Decisions needed from the owner
+
+- Primary view: isometric, angled top-down, or keep both switchable.
+- Pixel density and look preset (crisp, chunky or soft).
+- Whether mixed-era vehicles stay possible, or eras restrict parts.
+- Whether the workshop shows the sprite, the 3D model or both.
+- Whether hand-laid conveyors are wanted, or automatic routing between stations is enough.
+
+## Self-check
+
+`CarForge.exe -cfshots <folder>` walks through every screen, drives the interface with a virtual mouse and keyboard, saves screenshots and `report.txt`, and quits with code 1 if anything failed. It does not touch saved designs.

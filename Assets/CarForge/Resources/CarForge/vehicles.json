@@ -1,0 +1,1362 @@
+{
+ "version": 1,
+ "modules": [
+  {
+   "id": "ch30s",
+   "name": "Ladder frame, short",
+   "slot": "Chassis",
+   "era": "1930s",
+   "shapes": [
+    "box frame s=0.09,0.13,3.84 at=0.40,0.42,-0.42 b=0.02 mirror",
+    "box frame s=0.80,0.08,0.10 at=0,0.42,1.38 rep=5,0,0,-0.900",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,0.95 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,0.95 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,0.95 b=0.02 mirror g=fit",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,-1.72 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,-1.72 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,-1.72 b=0.02 mirror g=fit",
+    "lathe iron p=-0.12,0;-0.12,0.10;0,0.15;0.12,0.10;0.12,0 seg=10 at=0,0.34,-1.72 g=fit",
+    "beam steel a=0,0.40,0.1 to=0,0.36,-1.62 s=0.07 g=fit"
+   ],
+   "bay": 1.5,
+   "maxRadius": 0.4,
+   "sockets": [
+    {
+     "name": "axle.front",
+     "x": 0.86,
+     "y": 0.34,
+     "z": 0.95
+    },
+    {
+     "name": "axle.rear",
+     "x": 0.86,
+     "y": 0.34,
+     "z": -1.72
+    },
+    {
+     "name": "cowl.narrow",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "name": "tail.narrow",
+     "x": 0,
+     "y": 0,
+     "z": -1.5
+    }
+   ]
+  },
+  {
+   "id": "ch30l",
+   "name": "Ladder frame, heavy",
+   "slot": "Chassis",
+   "era": "1930s",
+   "shapes": [
+    "box frame s=0.09,0.13,4.24 at=0.40,0.42,-0.62 b=0.02 mirror",
+    "box frame s=0.80,0.08,0.10 at=0,0.42,1.38 rep=5,0,0,-1.000",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,0.95 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,0.95 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,0.95 b=0.02 mirror g=fit",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,-2.12 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,-2.12 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,-2.12 b=0.02 mirror g=fit",
+    "lathe iron p=-0.12,0;-0.12,0.10;0,0.15;0.12,0.10;0.12,0 seg=10 at=0,0.34,-2.12 g=fit",
+    "beam steel a=0,0.40,0.1 to=0,0.36,-2.02 s=0.07 g=fit"
+   ],
+   "bay": 1.9,
+   "maxRadius": 0.42,
+   "sockets": [
+    {
+     "name": "axle.front",
+     "x": 0.86,
+     "y": 0.34,
+     "z": 0.95
+    },
+    {
+     "name": "axle.rear",
+     "x": 0.86,
+     "y": 0.34,
+     "z": -2.12
+    },
+    {
+     "name": "cowl.narrow",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "name": "tail.narrow",
+     "x": 0,
+     "y": 0,
+     "z": -1.9
+    },
+    {
+     "name": "cowl.wide",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "name": "tail.wide",
+     "x": 0,
+     "y": 0,
+     "z": -1.9
+    }
+   ]
+  },
+  {
+   "id": "ch50",
+   "name": "Perimeter frame",
+   "slot": "Chassis",
+   "era": "1950s",
+   "shapes": [
+    "box frame s=0.12,0.13,1.87 at=0.70,0.36,-0.96 b=0.02 mirror",
+    "box frame s=0.10,0.13,1.55 at=0.42,0.42,0.75 b=0.02 mirror",
+    "box frame s=0.10,0.13,0.95 at=0.42,0.42,-2.34 b=0.02 mirror",
+    "box frame s=1.50,0.10,0.14 at=0,0.38,0 rep=2,0,0,-1.92",
+    "box frame s=0.90,0.08,0.10 at=0,0.42,1.42 rep=2,0,0,-4.12",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,0.95 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,0.95 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,0.95 b=0.02 mirror g=fit",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,-2.14 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,-2.14 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,-2.14 b=0.02 mirror g=fit",
+    "lathe iron p=-0.12,0;-0.12,0.10;0,0.15;0.12,0.10;0.12,0 seg=10 at=0,0.34,-2.14 g=fit",
+    "beam steel a=0,0.40,0.1 to=0,0.36,-2.04 s=0.07 g=fit"
+   ],
+   "bay": 1.92,
+   "maxRadius": 0.37,
+   "sockets": [
+    {
+     "name": "axle.front",
+     "x": 0.86,
+     "y": 0.34,
+     "z": 0.95
+    },
+    {
+     "name": "axle.rear",
+     "x": 0.86,
+     "y": 0.34,
+     "z": -2.14
+    },
+    {
+     "name": "cowl.wide",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "name": "tail.wide",
+     "x": 0,
+     "y": 0,
+     "z": -1.92
+    }
+   ]
+  },
+  {
+   "id": "ch70",
+   "name": "Unit platform",
+   "slot": "Chassis",
+   "era": "1970s",
+   "shapes": [
+    "box frame s=1.50,0.05,1.70 at=0,0.34,-0.85",
+    "box frame s=0.12,0.14,1.70 at=0.74,0.36,-0.85 b=0.02 mirror",
+    "box steel s=0.18,0.10,1.70 at=0,0.40,-0.85 b=0.03",
+    "box frame s=0.12,0.16,1.35 at=0.44,0.42,0.72 b=0.02 mirror",
+    "box frame s=0.12,0.14,0.95 at=0.46,0.42,-2.15 b=0.02 mirror",
+    "box frame s=1.0,0.12,0.10 at=0,0.42,1.38 rep=2,0,0,-3.95",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,0.95 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,0.95 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,0.95 b=0.02 mirror g=fit",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,-1.92 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,-1.92 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,-1.92 b=0.02 mirror g=fit",
+    "lathe iron p=-0.12,0;-0.12,0.10;0,0.15;0.12,0.10;0.12,0 seg=10 at=0,0.34,-1.92 g=fit",
+    "beam steel a=0,0.40,0.1 to=0,0.36,-1.82 s=0.07 g=fit"
+   ],
+   "bay": 1.7,
+   "maxRadius": 0.36,
+   "sockets": [
+    {
+     "name": "axle.front",
+     "x": 0.86,
+     "y": 0.34,
+     "z": 0.95
+    },
+    {
+     "name": "axle.rear",
+     "x": 0.86,
+     "y": 0.34,
+     "z": -1.92
+    },
+    {
+     "name": "cowl.wide",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "name": "tail.wide",
+     "x": 0,
+     "y": 0,
+     "z": -1.7
+    }
+   ]
+  },
+  {
+   "id": "ch70c",
+   "name": "Compact platform",
+   "slot": "Chassis",
+   "era": "1970s",
+   "shapes": [
+    "box frame s=1.50,0.05,1.42 at=0,0.34,-0.71",
+    "box frame s=0.12,0.14,1.42 at=0.74,0.36,-0.71 b=0.02 mirror",
+    "box steel s=0.18,0.10,1.42 at=0,0.40,-0.71 b=0.03",
+    "box frame s=0.12,0.16,1.35 at=0.44,0.42,0.72 b=0.02 mirror",
+    "box frame s=0.12,0.14,0.95 at=0.46,0.42,-1.87 b=0.02 mirror",
+    "box frame s=1.0,0.12,0.10 at=0,0.42,1.38 rep=2,0,0,-3.67",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,0.95 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,0.95 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,0.95 b=0.02 mirror g=fit",
+    "cyl steel r=0.045 l=1.44 seg=8 at=0,0.34,-1.64 g=fit",
+    "cyl iron r=0.13 l=0.07 seg=12 at=0.69,0.34,-1.64 mirror g=fit",
+    "box copper s=0.06,0.05,0.80 at=0.52,0.36,-1.64 b=0.02 mirror g=fit",
+    "lathe iron p=-0.12,0;-0.12,0.10;0,0.15;0.12,0.10;0.12,0 seg=10 at=0,0.34,-1.64 g=fit",
+    "beam steel a=0,0.40,0.1 to=0,0.36,-1.54 s=0.07 g=fit"
+   ],
+   "bay": 1.42,
+   "maxRadius": 0.34,
+   "sockets": [
+    {
+     "name": "axle.front",
+     "x": 0.86,
+     "y": 0.34,
+     "z": 0.95
+    },
+    {
+     "name": "axle.rear",
+     "x": 0.86,
+     "y": 0.34,
+     "z": -1.64
+    },
+    {
+     "name": "cowl.wide",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "name": "tail.wide",
+     "x": 0,
+     "y": 0,
+     "z": -1.42
+    }
+   ]
+  },
+  {
+   "id": "fr30",
+   "name": "Long hood, pontoon fenders",
+   "slot": "Front",
+   "era": "1930s",
+   "shapes": [
+    "loft paint st=0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;0.5,0.52,0.40,0.80,0.50,1.04,0.38,1.13,0.11;1.02,0.52,0.30,0.80,0.36,1.02,0.26,1.12,0.09 hood=0.12,0.98,0.30,0.52",
+    "box trim s=0.02,0.18,0.03 at=0.47,0.84,0.34 rot=0,-14,0 rep=6,-0.018,0,0.09 mirror g=closed",
+    "box chrome s=0.03,0.03,1.0 at=0,1.135,0.5 g=closed",
+    "fender paint2 p=1.50,0.40;1.44,0.62;1.24,0.80;0.95,0.86;0.66,0.79;0.44,0.60;0.24,0.42;0.0,0.355 w=0.17 crown=0.07 skirt=0.05 at=0.73,0,0 mirror"
+   ],
+   "mount": "cowl.narrow",
+   "engineBay": 0.86,
+   "maxRadius": 0.4,
+   "sockets": [
+    {
+     "name": "grille.tall",
+     "x": 0,
+     "y": 0.79,
+     "z": 1.03,
+     "w": 0.56,
+     "h": 0.64
+    },
+    {
+     "name": "lamp.pod",
+     "x": 0.44,
+     "y": 0.98,
+     "z": 1.12
+    },
+    {
+     "name": "lamp.flush",
+     "x": 0.73,
+     "y": 0.8,
+     "z": 1.33
+    },
+    {
+     "name": "engine.bay",
+     "x": 0,
+     "y": 0.5,
+     "z": 0.55
+    },
+    {
+     "name": "bumper.front",
+     "x": 0,
+     "y": 0.44,
+     "z": 1.58,
+     "w": 1.66
+    }
+   ]
+  },
+  {
+   "id": "fr30u",
+   "name": "Short utility nose",
+   "slot": "Front",
+   "era": "1930s",
+   "shapes": [
+    "loft paint st=0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;0.45,0.52,0.44,0.82,0.54,1.06,0.46,1.15,0.06;0.92,0.52,0.40,0.82,0.48,1.04,0.42,1.12,0.05 hood=0.12,0.86,0.36,0.52",
+    "box trim s=0.02,0.05,0.60 at=0.56,0.80,0.44 rot=0,-7,0 rep=3,-0.004,0.08,0 mirror g=closed",
+    "prism paint2 p=1.42,0.52;1.36,0.82;0.60,0.84;0.36,0.44;0.0,0.38;0.0,0.34;0.42,0.38;0.66,0.76;1.28,0.76;1.36,0.52 w=0.34 at=0.73,0,0 mirror"
+   ],
+   "mount": "cowl.narrow",
+   "engineBay": 0.72,
+   "maxRadius": 0.42,
+   "sockets": [
+    {
+     "name": "grille.tall",
+     "x": 0,
+     "y": 0.79,
+     "z": 0.94,
+     "w": 0.8,
+     "h": 0.6
+    },
+    {
+     "name": "lamp.pod",
+     "x": 0.62,
+     "y": 0.98,
+     "z": 1.02
+    },
+    {
+     "name": "lamp.flush",
+     "x": 0.72,
+     "y": 0.66,
+     "z": 1.4
+    },
+    {
+     "name": "engine.bay",
+     "x": 0,
+     "y": 0.5,
+     "z": 0.5
+    },
+    {
+     "name": "bumper.front",
+     "x": 0,
+     "y": 0.44,
+     "z": 1.48,
+     "w": 1.7
+    }
+   ]
+  },
+  {
+   "id": "fr50",
+   "name": "Rounded nose, raised fenders",
+   "slot": "Front",
+   "era": "1950s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;0.5,0.28,0.80,0.62,0.92,0.90,0.79,1.00,0.12;1.0,0.28,0.80,0.64,0.92,0.87,0.76,1.00,0.15;1.40,0.30,0.76,0.62,0.89,0.82,0.70,0.95,0.17;1.62,0.34,0.70,0.60,0.82,0.76,0.60,0.87,0.18;1.72,0.40,0.60,0.58,0.72,0.70,0.52,0.77,0.15 arch=0.95,0.40 hood=0.10,1.34,0.52,0.44",
+    "loft paint st=0.05,0.70,0.09,0.80,0.11,0.92,0.09,0.94,0.05;0.8,0.66,0.13,0.78,0.16,0.93,0.13,0.97,0.08;1.5,0.60,0.15,0.74,0.18,0.90,0.14,0.94,0.09;1.74,0.60,0.12,0.74,0.15,0.86,0.12,0.89,0.08 at=0.74,0,0 mirror",
+    "box chrome s=0.025,0.05,1.30 at=0.915,0.70,0.72 mirror g=closed",
+    "box chrome s=0.05,0.04,0.42 at=0,1.005,1.22 rot=9,0,0 g=closed"
+   ],
+   "mount": "cowl.wide",
+   "engineBay": 1.1,
+   "maxRadius": 0.37,
+   "sockets": [
+    {
+     "name": "grille.wide",
+     "x": 0,
+     "y": 0.6,
+     "z": 1.725,
+     "w": 1.16,
+     "h": 0.26
+    },
+    {
+     "name": "lamp.flush",
+     "x": 0.74,
+     "y": 0.76,
+     "z": 1.75
+    },
+    {
+     "name": "engine.bay",
+     "x": 0,
+     "y": 0.5,
+     "z": 0.68
+    },
+    {
+     "name": "bumper.front",
+     "x": 0,
+     "y": 0.42,
+     "z": 1.8,
+     "w": 1.8
+    }
+   ]
+  },
+  {
+   "id": "fr50b",
+   "name": "Bullet nose",
+   "slot": "Front",
+   "era": "1950s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;0.5,0.28,0.80,0.62,0.92,0.90,0.76,1.02,0.14;1.0,0.28,0.80,0.62,0.92,0.86,0.70,1.04,0.18;1.35,0.30,0.78,0.60,0.90,0.80,0.62,0.98,0.20;1.56,0.34,0.74,0.58,0.84,0.74,0.54,0.86,0.18;1.64,0.40,0.68,0.56,0.76,0.68,0.46,0.74,0.14 arch=0.95,0.40 hood=0.10,1.28,0.46,0.44",
+    "lathe chrome p=0,0.17;0.05,0.18;0.16,0.12;0.24,0.0 seg=14 rot=0,-90,0 at=0,0.72,1.62 g=closed",
+    "box chrome s=0.025,0.04,1.1 at=0.915,0.62,0.55 mirror g=closed"
+   ],
+   "mount": "cowl.wide",
+   "engineBay": 1.0,
+   "maxRadius": 0.38,
+   "sockets": [
+    {
+     "name": "grille.wide",
+     "x": 0,
+     "y": 0.52,
+     "z": 1.64,
+     "w": 1.24,
+     "h": 0.2
+    },
+    {
+     "name": "lamp.flush",
+     "x": 0.66,
+     "y": 0.74,
+     "z": 1.6
+    },
+    {
+     "name": "engine.bay",
+     "x": 0,
+     "y": 0.5,
+     "z": 0.66
+    },
+    {
+     "name": "bumper.front",
+     "x": 0,
+     "y": 0.4,
+     "z": 1.74,
+     "w": 1.74
+    }
+   ]
+  },
+  {
+   "id": "fr70",
+   "name": "Straight-edge nose",
+   "slot": "Front",
+   "era": "1970s",
+   "shapes": [
+    "loft paint hard st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;0.7,0.28,0.82,0.58,0.90,0.86,0.82,0.93,0.05;1.25,0.28,0.82,0.56,0.90,0.81,0.81,0.88,0.05;1.58,0.32,0.80,0.54,0.88,0.77,0.80,0.83,0.04;1.62,0.34,0.78,0.54,0.86,0.75,0.78,0.80,0.04 arch=0.95,0.39 hood=0.08,1.40,0.62,0.40",
+    "box trim s=0.02,0.035,1.45 at=0.905,0.56,0.76 mirror g=closed",
+    "box amber s=0.02,0.06,0.12 at=0.895,0.66,1.48 mirror g=closed"
+   ],
+   "mount": "cowl.wide",
+   "engineBay": 1.0,
+   "maxRadius": 0.36,
+   "sockets": [
+    {
+     "name": "grille.wide",
+     "x": 0,
+     "y": 0.64,
+     "z": 1.63,
+     "w": 1.0,
+     "h": 0.2
+    },
+    {
+     "name": "lamp.flush",
+     "x": 0.66,
+     "y": 0.64,
+     "z": 1.64
+    },
+    {
+     "name": "engine.bay",
+     "x": 0,
+     "y": 0.42,
+     "z": 0.64
+    },
+    {
+     "name": "bumper.front",
+     "x": 0,
+     "y": 0.42,
+     "z": 1.7,
+     "w": 1.8
+    }
+   ]
+  },
+  {
+   "id": "fr70s",
+   "name": "Low wedge nose",
+   "slot": "Front",
+   "era": "1970s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;0.5,0.28,0.82,0.56,0.91,0.84,0.80,0.94,0.05;1.0,0.27,0.82,0.54,0.91,0.76,0.80,0.86,0.05;1.45,0.28,0.80,0.50,0.88,0.66,0.78,0.73,0.05;1.70,0.32,0.74,0.48,0.82,0.58,0.74,0.62,0.04 arch=0.95,0.38 hood=0.08,1.10,0.56,0.40",
+    "box trim s=0.34,0.05,0.30 at=0,0.965,0.42 rot=6,0,0 b=0.02 g=closed",
+    "box amber s=0.02,0.05,0.12 at=0.88,0.56,1.46 mirror g=closed"
+   ],
+   "mount": "cowl.wide",
+   "engineBay": 0.92,
+   "maxRadius": 0.35,
+   "sockets": [
+    {
+     "name": "grille.wide",
+     "x": 0,
+     "y": 0.47,
+     "z": 1.71,
+     "w": 1.04,
+     "h": 0.15,
+     "tilt": -6
+    },
+    {
+     "name": "lamp.flush",
+     "x": 0.58,
+     "y": 0.6,
+     "z": 1.66
+    },
+    {
+     "name": "engine.bay",
+     "x": 0,
+     "y": 0.42,
+     "z": 0.6
+    },
+    {
+     "name": "bumper.front",
+     "x": 0,
+     "y": 0.36,
+     "z": 1.78,
+     "w": 1.7
+    }
+   ]
+  },
+  {
+   "id": "cb30",
+   "name": "Tall sedan cabin",
+   "slot": "Cabin",
+   "era": "1930s",
+   "shapes": [
+    "loft paint st=0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;-0.3,0.46,0.52,0.80,0.7,1.05,0.65,1.08,0.08;-0.7,0.46,0.52,0.80,0.7,1.05,0.65,1.08,0.08;-1,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12",
+    "box paint2 s=0.30,0.05,1.0 at=0.73,0.36,-0.5 b=0.01 mirror",
+    "cabin glass frame=paint belt=1.08 roof=1.70 zf=-0.03 zfr=-0.09 zrr=-0.92 zr=-0.99 hwb=0.68 hwr=0.58 dome=0.08 pil=0.09 posts=-0.48",
+    "box trim s=0.02,0.56,0.012 at=0.705,0.78,-0.47 mirror",
+    "box chrome s=0.03,0.03,0.05 at=0.715,0.96,-0.40 mirror"
+   ],
+   "mount": "cowl.narrow",
+   "bayMin": 1.4,
+   "bayMax": 2.0
+  },
+  {
+   "id": "cb30c",
+   "name": "Business coupe cabin",
+   "slot": "Cabin",
+   "era": "1930s",
+   "shapes": [
+    "loft paint st=0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;-0.3,0.46,0.52,0.80,0.67,1.05,0.62,1.08,0.08;-0.7,0.46,0.52,0.80,0.67,1.05,0.62,1.08,0.08;-1,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12",
+    "box paint2 s=0.30,0.05,1.0 at=0.73,0.36,-0.5 b=0.01 mirror",
+    "cabin glass frame=paint belt=1.07 roof=1.58 zf=-0.03 zfr=-0.13 zrr=-0.60 zr=-0.72 hwb=0.65 hwr=0.55 dome=0.07 pil=0.10",
+    "loft paint st=-0.70,0.9,0.5,1.0,0.62,1.06,0.54,1.14,0.1;-1.0,0.9,0.46,1.0,0.58,1.06,0.50,1.14,0.12",
+    "box trim s=0.02,0.54,0.012 at=0.675,0.78,-0.62 mirror",
+    "box chrome s=0.03,0.03,0.05 at=0.685,0.95,-0.54 mirror"
+   ],
+   "mount": "cowl.narrow",
+   "bayMin": 1.4,
+   "bayMax": 1.7
+  },
+  {
+   "id": "cb30o",
+   "name": "Open roadster tub",
+   "slot": "Cabin",
+   "era": "1930s",
+   "shapes": [
+    "loft paint st=0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;-0.3,0.46,0.52,0.80,0.68,1.02,0.62,1.06,0.07;-0.7,0.46,0.52,0.80,0.68,1.02,0.62,1.06,0.07;-1,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12 cut=-0.78,-0.16,0.56,0.66 bed=leather",
+    "box paint2 s=0.30,0.05,1.0 at=0.73,0.36,-0.5 b=0.01 mirror",
+    "box leather s=1.06,0.20,0.26 at=0,0.76,-0.52 b=0.05",
+    "box leather s=1.06,0.42,0.09 at=0,0.96,-0.70 b=0.04 rot=-8,0,0",
+    "prism glass p=-0.06,1.10;-0.12,1.44;-0.135,1.44;-0.075,1.10 w=1.02",
+    "beam chrome a=-0.52,1.45,-0.127 to=0.52,1.45,-0.127 s=0.03",
+    "beam chrome a=0.52,1.08,-0.06 to=0.52,1.46,-0.127 s=0.03 mirror",
+    "lathe trim p=-0.015,0.15;0.015,0.15;0.015,0.18;-0.015,0.18;-0.015,0.15 seg=12 rot=0,65,0 at=-0.27,1.08,-0.32"
+   ],
+   "mount": "cowl.narrow",
+   "bayMin": 1.4,
+   "bayMax": 1.7
+  },
+  {
+   "id": "cb50",
+   "name": "Curved sedan cabin",
+   "slot": "Cabin",
+   "era": "1950s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.5,0.28,0.80,0.62,0.91,0.90,0.82,0.96,0.08;-1,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09",
+    "cabin glass frame=paint2 belt=0.95 roof=1.46 zf=-0.01 zfr=-0.20 zrr=-0.80 zr=-1.02 hwb=0.80 hwr=0.62 dome=0.08 pil=0.07 posts=-0.52",
+    "box chrome s=0.025,0.05,1.0 at=0.915,0.70,-0.5 mirror",
+    "box trim s=0.02,0.50,0.012 at=0.905,0.64,-0.52 mirror",
+    "box chrome s=0.03,0.035,0.07 at=0.915,0.82,-0.44 mirror"
+   ],
+   "mount": "cowl.wide",
+   "provides": [
+    "roof.high"
+   ],
+   "bayMin": 1.65,
+   "bayMax": 2.05
+  },
+  {
+   "id": "cb50h",
+   "name": "Pillarless hardtop",
+   "slot": "Cabin",
+   "era": "1950s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.5,0.28,0.80,0.62,0.91,0.90,0.82,0.96,0.08;-1,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09",
+    "cabin glass frame=paint2 belt=0.95 roof=1.38 zf=-0.01 zfr=-0.24 zrr=-0.70 zr=-0.98 hwb=0.80 hwr=0.60 dome=0.07 pil=0.055",
+    "box chrome s=0.02,0.03,0.96 at=0.80,0.96,-0.5 mirror",
+    "box chrome s=0.025,0.05,1.0 at=0.915,0.70,-0.5 mirror",
+    "box trim s=0.02,0.50,0.012 at=0.905,0.64,-0.70 mirror"
+   ],
+   "mount": "cowl.wide",
+   "bayMin": 1.65,
+   "bayMax": 2.05
+  },
+  {
+   "id": "cb70",
+   "name": "Square sedan cabin",
+   "slot": "Cabin",
+   "era": "1970s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.5,0.28,0.80,0.58,0.91,0.90,0.82,0.96,0.08;-1,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09",
+    "cabin glass frame=paint belt=0.95 roof=1.40 zf=-0.01 zfr=-0.25 zrr=-0.82 zr=-1.0 hwb=0.81 hwr=0.66 dome=0.035 pil=0.06 posts=-0.54",
+    "box trim s=0.02,0.035,1.0 at=0.905,0.56,-0.5 mirror",
+    "box trim s=0.02,0.54,0.012 at=0.90,0.62,-0.54 mirror",
+    "box chrome s=0.03,0.03,0.07 at=0.91,0.82,-0.46 mirror",
+    "box trim s=0.14,0.10,0.05 at=0.90,1.02,-0.10 b=0.02 mirror"
+   ],
+   "mount": "cowl.wide",
+   "provides": [
+    "roof.high"
+   ],
+   "bayMin": 1.35,
+   "bayMax": 1.95
+  },
+  {
+   "id": "cb70c",
+   "name": "Fastback coupe cabin",
+   "slot": "Cabin",
+   "era": "1970s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.5,0.28,0.80,0.58,0.91,0.90,0.82,0.96,0.08;-1,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09",
+    "cabin glass frame=paint belt=0.95 roof=1.30 zf=-0.01 zfr=-0.32 zrr=-0.64 zr=-1.06 hwb=0.81 hwr=0.62 dome=0.04 pil=0.07",
+    "prism paint p=-0.60,0.93;-0.62,1.30;-0.70,1.27;-1.04,0.97;-1.0,0.93 w=0.03 at=0.735,0,0 rot=0,0,0 mirror",
+    "box trim s=0.02,0.54,0.012 at=0.90,0.62,-0.66 mirror",
+    "box trim s=0.14,0.10,0.05 at=0.90,1.02,-0.12 b=0.02 mirror",
+    "box paint2 s=0.02,0.10,1.0 at=0.905,0.44,-0.5 mirror"
+   ],
+   "mount": "cowl.wide",
+   "bayMin": 1.35,
+   "bayMax": 1.95
+  },
+  {
+   "id": "rr30",
+   "name": "Rounded tail, spare wheel",
+   "slot": "Rear",
+   "era": "1930s",
+   "shapes": [
+    "loft paint st=0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;-0.3,0.50,0.48,0.78,0.60,0.98,0.48,1.09,0.14;-0.58,0.52,0.42,0.74,0.52,0.86,0.38,0.97,0.15;-0.76,0.56,0.32,0.70,0.38,0.76,0.24,0.80,0.10",
+    "lathe rubber p=-0.08,0.18;-0.08,0.30;0,0.33;0.08,0.30;0.08,0.18 seg=18 rot=20,90,0 at=0,0.78,-0.80",
+    "lathe chrome p=0,0;0.04,0.10;0.07,0.18;0.05,0.19 seg=14 rot=0,90,0 at=0,0.80,-0.84",
+    "cyl tail r=0.05 l=0.06 seg=8 rot=0,90,0 at=0.62,0.74,-0.72 mirror",
+    "fender paint2 p=0.34,0.36;0.20,0.52;0.06,0.76;-0.22,0.87;-0.50,0.78;-0.68,0.58;-0.76,0.40 w=0.17 crown=0.07 skirt=0.05 at=0.73,0,0 mirror"
+   ],
+   "mount": "tail.narrow",
+   "maxRadius": 0.42,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.44,
+     "z": -0.96,
+     "w": 1.6,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr30p",
+   "name": "Stake pickup bed",
+   "slot": "Rear",
+   "era": "1930s",
+   "shapes": [
+    "box wood s=1.36,0.06,1.10 at=0,0.72,-0.60",
+    "box paint s=0.05,0.34,1.10 at=0.68,0.90,-0.60 b=0.01 mirror",
+    "box paint s=1.36,0.34,0.05 at=0,0.90,-0.06 rep=2,0,0,-1.07",
+    "box paint s=0.07,0.40,0.06 at=0.70,0.90,-0.10 rep=4,0,0,-0.34 mirror",
+    "box dark s=0.8,0.12,1.1 at=0,0.60,-0.58",
+    "loft paint st=0.0,0.50,0.48,0.80,0.61,1.06,0.52,1.14,0.12;-0.05,0.52,0.48,0.80,0.60,1.04,0.52,1.12,0.10",
+    "cyl tail r=0.05 l=0.06 seg=8 rot=0,90,0 at=0.60,0.62,-1.15 mirror",
+    "fender paint2 p=0.34,0.36;0.20,0.52;0.06,0.76;-0.22,0.87;-0.50,0.78;-0.68,0.58;-0.76,0.40 w=0.17 crown=0.07 skirt=0.05 at=0.73,0,0 mirror"
+   ],
+   "mount": "tail.narrow",
+   "maxRadius": 0.42,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.44,
+     "z": -1.22,
+     "w": 1.5,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr50",
+   "name": "Finned tail",
+   "slot": "Rear",
+   "era": "1950s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.5,0.29,0.80,0.62,0.92,0.89,0.81,0.96,0.09;-1.0,0.31,0.78,0.62,0.90,0.84,0.76,0.90,0.10;-1.30,0.36,0.74,0.60,0.85,0.78,0.70,0.82,0.09;-1.38,0.42,0.68,0.60,0.80,0.74,0.66,0.77,0.07 arch=-0.22,0.39",
+    "prism paint p=0.0,0.90;-0.6,1.00;-1.28,1.16;-1.40,1.10;-1.34,0.78;-0.4,0.84 w=0.07 at=0.82,0,0 mirror",
+    "box chrome s=0.025,0.05,1.16 at=0.90,0.70,-0.62 rot=0,2,0 mirror",
+    "cyl tail r=0.075,0.05 l=0.12 seg=10 rot=0,90,0 at=0.80,0.76,-1.40 mirror",
+    "cyl chrome r=0.095 l=0.06 seg=10 rot=0,90,0 at=0.80,0.76,-1.36 mirror",
+    "box chrome s=0.30,0.04,0.04 at=0,0.72,-1.40"
+   ],
+   "mount": "tail.wide",
+   "maxRadius": 0.37,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.44,
+     "z": -1.46,
+     "w": 1.74,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr50r",
+   "name": "Round trunk",
+   "slot": "Rear",
+   "era": "1950s",
+   "shapes": [
+    "loft paint st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.4,0.29,0.80,0.62,0.92,0.88,0.76,1.00,0.13;-0.85,0.31,0.78,0.60,0.88,0.80,0.66,0.94,0.18;-1.12,0.36,0.70,0.58,0.80,0.72,0.54,0.80,0.18;-1.22,0.42,0.60,0.56,0.68,0.66,0.46,0.70,0.14 arch=-0.22,0.39",
+    "lathe tail p=0,0.07;0.05,0.05;0.07,0 seg=10 rot=0,90,0 at=0.66,0.66,-1.16 mirror",
+    "box chrome s=0.24,0.04,0.05 at=0,0.78,-1.13"
+   ],
+   "mount": "tail.wide",
+   "maxRadius": 0.38,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.42,
+     "z": -1.3,
+     "w": 1.66,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr70",
+   "name": "Notchback trunk",
+   "slot": "Rear",
+   "era": "1970s",
+   "shapes": [
+    "loft paint hard st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.5,0.28,0.82,0.58,0.90,0.88,0.82,0.94,0.05;-1.05,0.32,0.80,0.56,0.88,0.84,0.81,0.88,0.04;-1.14,0.36,0.78,0.56,0.86,0.81,0.80,0.84,0.04 arch=-0.22,0.38",
+    "box tail s=0.40,0.13,0.04 at=0.58,0.68,-1.15 mirror",
+    "box amber s=0.10,0.13,0.05 at=0.79,0.68,-1.145 mirror",
+    "box white s=0.34,0.11,0.03 at=0,0.66,-1.15",
+    "box trim s=0.02,0.035,0.95 at=0.895,0.56,-0.60 mirror"
+   ],
+   "mount": "tail.wide",
+   "maxRadius": 0.36,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.44,
+     "z": -1.22,
+     "w": 1.76,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr70h",
+   "name": "Short hatch tail",
+   "slot": "Rear",
+   "era": "1970s",
+   "shapes": [
+    "loft paint hard st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.34,0.28,0.82,0.58,0.90,0.88,0.81,0.93,0.05;-0.70,0.32,0.80,0.56,0.87,0.82,0.79,0.86,0.04;-0.76,0.36,0.78,0.56,0.85,0.80,0.78,0.82,0.04 arch=-0.22,0.37",
+    "box trim s=1.44,0.05,0.16 at=0,0.90,-0.70 rot=-8,0,0 b=0.02",
+    "box tail s=0.26,0.16,0.04 at=0.62,0.66,-0.77 mirror",
+    "box trim s=0.90,0.16,0.03 at=0,0.66,-0.765",
+    "box white s=0.32,0.10,0.03 at=0,0.66,-0.785"
+   ],
+   "mount": "tail.wide",
+   "maxRadius": 0.35,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.42,
+     "z": -0.84,
+     "w": 1.72,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr70w",
+   "name": "Wagon load bay",
+   "slot": "Rear",
+   "era": "1970s",
+   "shapes": [
+    "loft paint hard st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.6,0.28,0.82,0.58,0.90,0.90,0.82,0.95,0.05;-1.10,0.34,0.80,0.56,0.88,0.90,0.82,0.94,0.04 arch=-0.22,0.38",
+    "cabin glass frame=paint belt=0.95 roof=1.42 zf=0.40 zfr=0.42 zrr=-0.96 zr=-1.08 hwb=0.81 hwr=0.67 dome=0.035 pil=0.09 posts=-0.10",
+    "box steel s=0.04,0.04,1.2 at=0.52,1.50,-0.25 mirror",
+    "box tail s=0.10,0.30,0.04 at=0.80,0.74,-1.11 mirror",
+    "box white s=0.34,0.11,0.03 at=0,0.62,-1.11",
+    "box wood s=0.02,0.20,0.95 at=0.895,0.70,-0.60 mirror"
+   ],
+   "mount": "tail.wide",
+   "requires": [
+    "roof.high"
+   ],
+   "maxRadius": 0.36,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.44,
+     "z": -1.18,
+     "w": 1.76,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "rr50p",
+   "name": "Fleetside pickup bed",
+   "slot": "Rear",
+   "era": "1950s",
+   "shapes": [
+    "loft paint hard st=0,0.28,0.80,0.62,0.90,0.90,0.81,0.97,0.09;-0.10,0.30,0.80,0.62,0.90,0.94,0.84,0.95,0.03;-1.34,0.32,0.80,0.62,0.90,0.94,0.84,0.95,0.03;-1.40,0.34,0.78,0.62,0.88,0.92,0.82,0.93,0.03 arch=-0.22,0.40 cut=-1.32,-0.10,0.76,0.56 bed=wood",
+    "box steel s=0.03,0.02,1.18 at=-0.52,0.57,-0.71 rep=5,0.26,0,0",
+    "box tail s=0.08,0.20,0.04 at=0.80,0.72,-1.41 mirror",
+    "box paint2 s=0.70,0.12,0.02 at=0,0.72,-1.41"
+   ],
+   "mount": "tail.wide",
+   "maxRadius": 0.42,
+   "sockets": [
+    {
+     "name": "bumper.rear",
+     "x": 0,
+     "y": 0.42,
+     "z": -1.48,
+     "w": 1.7,
+     "back": true
+    }
+   ]
+  },
+  {
+   "id": "en4",
+   "name": "Inline four",
+   "slot": "Engine",
+   "era": "1930s",
+   "shapes": [
+    "box iron s=0.30,0.34,0.56 at=0,0.04,0 b=0.03",
+    "box steel s=0.20,0.10,0.50 at=0,0.26,0 b=0.03",
+    "cyl trim r=0.15 l=0.03 seg=10 rot=0,90,0 at=0,0.08,0.32",
+    "box iron s=0.24,0.22,0.26 at=0,-0.04,-0.38 b=0.05",
+    "cyl copper r=0.03 l=0.05 seg=6 at=0.17,0.20,-0.18 rep=4,0,0,0.12",
+    "cyl trim r=0.10 l=0.10 seg=10 rot=0,0,90 at=-0.12,0.33,0.05",
+    "beam copper a=0.22,0.16,-0.2 to=0.22,0.16,0.2 s=0.07"
+   ],
+   "mount": "engine.bay",
+   "length": 0.6
+  },
+  {
+   "id": "en6",
+   "name": "Inline six",
+   "slot": "Engine",
+   "era": "1950s",
+   "shapes": [
+    "box iron s=0.30,0.34,0.78 at=0,0.04,0 b=0.03",
+    "box steel s=0.20,0.10,0.72 at=0,0.26,0 b=0.03",
+    "cyl trim r=0.15 l=0.03 seg=10 rot=0,90,0 at=0,0.08,0.43",
+    "box iron s=0.24,0.22,0.26 at=0,-0.04,-0.49 b=0.05",
+    "cyl copper r=0.03 l=0.05 seg=6 at=0.17,0.20,-0.30 rep=6,0,0,0.12",
+    "cyl machine2 r=0.13 l=0.10 seg=12 rot=0,0,90 at=-0.10,0.34,0.02",
+    "beam copper a=0.22,0.16,-0.32 to=0.22,0.16,0.32 s=0.07"
+   ],
+   "mount": "engine.bay",
+   "length": 0.8
+  },
+  {
+   "id": "en8",
+   "name": "V8",
+   "slot": "Engine",
+   "era": "1970s",
+   "shapes": [
+    "box iron s=0.34,0.30,0.70 at=0,0,0 b=0.04",
+    "box machine2 s=0.20,0.12,0.66 at=0.22,0.22,0 rot=0,0,-42 b=0.03 mirror",
+    "cyl chrome r=0.20 l=0.09 seg=14 rot=0,0,90 at=0,0.36,0.04",
+    "box steel s=0.20,0.12,0.40 at=0,0.28,0.04 b=0.03",
+    "cyl trim r=0.17 l=0.03 seg=10 rot=0,90,0 at=0,0.08,0.40",
+    "beam copper a=0.36,0.06,-0.28 to=0.36,0.06,0.28 s=0.07 mirror"
+   ],
+   "mount": "engine.bay",
+   "length": 0.9
+  },
+  {
+   "id": "gr30s",
+   "name": "Shield radiator",
+   "slot": "Grille",
+   "era": "1930s",
+   "shapes": [
+    "prism chrome p=0,-0.5;0.05,-0.5;0.05,0.52;0,0.52 w=1.0",
+    "prism trim p=0.05,-0.42;0.07,-0.42;0.07,0.42;0.05,0.42 w=0.76",
+    "box chrome s=0.05,0.84,0.04 at=-0.30,0,0.08 rep=5,0.15,0,0",
+    "box chrome s=0.12,0.10,0.08 at=0,0.56,0.03 b=0.03"
+   ],
+   "mount": "grille.tall",
+   "fit": true
+  },
+  {
+   "id": "gr30w",
+   "name": "Waterfall",
+   "slot": "Grille",
+   "era": "1930s",
+   "shapes": [
+    "box paint s=0.96,1.0,0.06 at=0,0,0.02 b=0.03",
+    "box chrome s=0.07,0.94,0.05 at=-0.24,0,0.07 rep=4,0.16,0,0 rot=-4,0,0",
+    "box chrome s=0.86,0.05,0.05 at=0,0.46,0.07"
+   ],
+   "mount": "grille.tall",
+   "fit": true
+  },
+  {
+   "id": "gr50t",
+   "name": "Chrome teeth",
+   "slot": "Grille",
+   "era": "1950s",
+   "shapes": [
+    "box dark s=0.98,0.94,0.04",
+    "box chrome s=1.04,0.20,0.10 at=0,0.46,0.03 b=0.02",
+    "box chrome s=1.04,0.20,0.10 at=0,-0.46,0.03 b=0.02",
+    "box chrome s=0.055,0.80,0.10 at=-0.42,0,0.03 rep=8,0.12,0,0 b=0.015"
+   ],
+   "mount": "grille.wide",
+   "fit": true
+  },
+  {
+   "id": "gr50e",
+   "name": "Egg-crate",
+   "slot": "Grille",
+   "era": "1950s",
+   "shapes": [
+    "box dark s=0.98,0.94,0.04",
+    "box chrome s=1.0,0.10,0.06 at=0,-0.44,0.02 rep=4,0,0.29,0",
+    "box chrome s=0.025,0.94,0.05 at=-0.45,0,0.02 rep=10,0.10,0,0"
+   ],
+   "mount": "grille.wide",
+   "fit": true
+  },
+  {
+   "id": "gr70b",
+   "name": "Black slats",
+   "slot": "Grille",
+   "era": "1970s",
+   "shapes": [
+    "box trim s=1.0,1.0,0.03",
+    "box steel s=0.96,0.09,0.04 at=0,-0.34,0.01 rep=4,0,0.23,0",
+    "box chrome s=1.02,0.08,0.05 at=0,0.50,0.01",
+    "box chrome s=0.09,0.44,0.05 at=0,0,0.02"
+   ],
+   "mount": "grille.wide",
+   "fit": true
+  },
+  {
+   "id": "gr70t",
+   "name": "Twin panel",
+   "slot": "Grille",
+   "era": "1970s",
+   "shapes": [
+    "box trim s=0.44,0.96,0.04 at=0.27,0,0 mirror",
+    "box chrome s=0.44,0.12,0.05 at=0.27,-0.45,0.01 rep=2,0,0.9,0 mirror",
+    "box chrome s=0.025,0.90,0.05 at=0.12,0,0.01 rep=4,0.10,0,0 mirror",
+    "box paint s=0.10,1.0,0.05"
+   ],
+   "mount": "grille.wide",
+   "fit": true
+  },
+  {
+   "id": "lp30",
+   "name": "Free-standing pods",
+   "slot": "Lamps",
+   "era": "1930s",
+   "shapes": [
+    "lathe chrome p=-0.20,0;-0.16,0.06;-0.06,0.11;0,0.125;0.02,0.12 seg=14 rot=0,-90,0",
+    "lathe lens p=0.01,0.11;0.035,0.07;0.045,0 seg=14 rot=0,-90,0",
+    "beam chrome a=0,-0.10,-0.06 to=0,-0.30,-0.06 s=0.04"
+   ],
+   "mount": "lamp.pod"
+  },
+  {
+   "id": "lp50",
+   "name": "Single round",
+   "slot": "Lamps",
+   "era": "1950s",
+   "shapes": [
+    "lathe chrome p=-0.05,0.120;0.02,0.125;0.03,0.100 seg=14 rot=0,-90,0 at=0,0,0",
+    "lathe lens p=0.015,0.100;0.035,0.070;0.045,0 seg=14 rot=0,-90,0 at=0,0,0"
+   ],
+   "mount": "lamp.flush"
+  },
+  {
+   "id": "lp60",
+   "name": "Twin round",
+   "slot": "Lamps",
+   "era": "1950s",
+   "shapes": [
+    "lathe chrome p=-0.05,0.095;0.02,0.100;0.03,0.075 seg=14 rot=0,-90,0 at=-0.085,0,0",
+    "lathe lens p=0.015,0.075;0.035,0.052;0.045,0 seg=14 rot=0,-90,0 at=-0.085,0,0",
+    "lathe chrome p=-0.05,0.095;0.02,0.100;0.03,0.075 seg=14 rot=0,-90,0 at=0.085,0,0",
+    "lathe lens p=0.015,0.075;0.035,0.052;0.045,0 seg=14 rot=0,-90,0 at=0.085,0,0"
+   ],
+   "mount": "lamp.flush"
+  },
+  {
+   "id": "lp70",
+   "name": "Rectangular",
+   "slot": "Lamps",
+   "era": "1970s",
+   "shapes": [
+    "box chrome s=0.31,0.18,0.05 at=0,0,-0.01 b=0.01",
+    "box lens s=0.27,0.14,0.05 at=0,0,0.005"
+   ],
+   "mount": "lamp.flush"
+  },
+  {
+   "id": "bp30",
+   "name": "Spring bar",
+   "slot": "Bumper",
+   "era": "1930s",
+   "shapes": [
+    "box chrome s=1.0,0.06,0.04 at=0,0.04,0.02 b=0.01",
+    "box chrome s=1.0,0.05,0.04 at=0,-0.05,0.02 b=0.01",
+    "box frame s=0.03,0.05,0.24 at=0.24,0,-0.10 mirror"
+   ],
+   "mount": "bumper.front",
+   "fit": true
+  },
+  {
+   "id": "bp50",
+   "name": "Chrome with overriders",
+   "slot": "Bumper",
+   "era": "1950s",
+   "shapes": [
+    "loft chrome st=-0.5,-0.07,0.03,0,0.05,0.05,0.04,0.06,0.02;-0.2,-0.08,0.04,0,0.06,0.06,0.05,0.07,0.02;0.2,-0.08,0.04,0,0.06,0.06,0.05,0.07,0.02;0.5,-0.07,0.03,0,0.05,0.05,0.04,0.06,0.02 rot=0,90,0",
+    "box chrome s=0.05,0.22,0.12 at=0.22,0.03,0.05 b=0.02 mirror",
+    "box chrome s=0.05,0.12,0.22 at=0.485,0,-0.12 b=0.01 mirror"
+   ],
+   "mount": "bumper.front",
+   "fit": true
+  },
+  {
+   "id": "bp70",
+   "name": "Slim blade, rubber strip",
+   "slot": "Bumper",
+   "era": "1970s",
+   "shapes": [
+    "box chrome s=1.0,0.11,0.07 at=0,0,0 b=0.01",
+    "box trim s=1.005,0.045,0.03 at=0,0,0.035",
+    "box chrome s=0.03,0.11,0.20 at=0.485,0,-0.10 mirror"
+   ],
+   "mount": "bumper.front",
+   "fit": true
+  },
+  {
+   "id": "bp70r",
+   "name": "Impact bumper",
+   "slot": "Bumper",
+   "era": "1970s",
+   "shapes": [
+    "box trim s=1.0,0.18,0.13 at=0,-0.01,0 b=0.03",
+    "box trim s=0.03,0.18,0.24 at=0.485,-0.01,-0.12 mirror",
+    "box amber s=0.08,0.05,0.02 at=0.36,0,0.065 mirror"
+   ],
+   "mount": "bumper.front",
+   "fit": true
+  },
+  {
+   "id": "wh30w",
+   "name": "Wire wheel",
+   "slot": "Wheels",
+   "era": "1930s",
+   "shapes": [
+    "lathe rubber p=-0.14,0.222;-0.14,0.340;-0.110,0.37;-0.03,0.37;0,0.340;0,0.259;-0.04,0.249 seg=24",
+    "lathe dark p=-0.10,0;-0.10,0.259 seg=16",
+    "box white s=0.02,0.25,0.016 at=-0.03,0.13,0 spin=12",
+    "lathe chrome p=-0.03,0.07;0.02,0.05;0.035,0 seg=10",
+    "lathe white p=-0.04,0.255;-0.005,0.255;-0.005,0.23;-0.04,0.23 seg=20"
+   ],
+   "mount": "axle.front",
+   "radius": 0.37
+  },
+  {
+   "id": "wh30s",
+   "name": "Artillery wheel",
+   "slot": "Wheels",
+   "era": "1930s",
+   "shapes": [
+    "lathe rubber p=-0.17,0.234;-0.17,0.359;-0.140,0.39;-0.03,0.39;0,0.359;0,0.257;-0.04,0.247 seg=24",
+    "lathe dark p=-0.10,0;-0.10,0.273 seg=16",
+    "box paint s=0.04,0.24,0.05 at=-0.03,0.13,0 spin=8",
+    "lathe paint p=-0.03,0.09;0.01,0.08;0.02,0 seg=10",
+    "lathe paint p=-0.04,0.255;-0.005,0.25;-0.005,0.215;-0.04,0.21 seg=20"
+   ],
+   "mount": "axle.front",
+   "radius": 0.39
+  },
+  {
+   "id": "wh50w",
+   "name": "Whitewall, full cap",
+   "slot": "Wheels",
+   "era": "1950s",
+   "shapes": [
+    "lathe rubber p=-0.19,0.210;-0.19,0.322;-0.160,0.35;-0.03,0.35;0,0.322;0,0.287;-0.04,0.277 seg=24",
+    "lathe white p=-0.002,0.27;0.004,0.265;0.004,0.215;-0.01,0.21 seg=24",
+    "lathe chrome p=-0.02,0.205;0.012,0.18;0.0,0.12;0.03,0.08;0.045,0 seg=20"
+   ],
+   "mount": "axle.front",
+   "radius": 0.35
+  },
+  {
+   "id": "wh50d",
+   "name": "Steel wheel, small cap",
+   "slot": "Wheels",
+   "era": "1950s",
+   "shapes": [
+    "lathe rubber p=-0.19,0.216;-0.19,0.331;-0.160,0.36;-0.03,0.36;0,0.331;0,0.238;-0.04,0.228 seg=24",
+    "lathe paint2 p=-0.03,0.24;0,0.22;-0.03,0.16;-0.01,0.10 seg=20",
+    "lathe chrome p=-0.01,0.10;0.03,0.08;0.04,0 seg=14"
+   ],
+   "mount": "axle.front",
+   "radius": 0.36
+  },
+  {
+   "id": "wh70r",
+   "name": "Slotted rally wheel",
+   "slot": "Wheels",
+   "era": "1970s",
+   "shapes": [
+    "lathe rubber p=-0.21,0.198;-0.21,0.304;-0.180,0.33;-0.03,0.33;0,0.304;0,0.218;-0.04,0.208 seg=24",
+    "lathe steel p=-0.02,0.225;0.0,0.21;-0.03,0.17;0.0,0.10;0.015,0.05;0.02,0 seg=20",
+    "box dark s=0.02,0.05,0.06 at=0.0,0.155,0 spin=8",
+    "lathe chrome p=-0.01,0.232;0.004,0.228;0.004,0.205 seg=24"
+   ],
+   "mount": "axle.front",
+   "radius": 0.33
+  },
+  {
+   "id": "wh70a",
+   "name": "Five-spoke alloy",
+   "slot": "Wheels",
+   "era": "1970s",
+   "shapes": [
+    "lathe rubber p=-0.22,0.192;-0.22,0.294;-0.190,0.32;-0.03,0.32;0,0.294;0,0.224;-0.04,0.214 seg=24",
+    "lathe dark p=-0.10,0;-0.10,0.224 seg=16",
+    "box chrome s=0.05,0.19,0.075 at=-0.02,0.12,0 b=0.015 spin=5",
+    "lathe chrome p=-0.06,0.225;0.0,0.225;0.0,0.20;-0.06,0.19 seg=24",
+    "lathe trim p=0,0.05;0.015,0.045;0.02,0 seg=10"
+   ],
+   "mount": "axle.front",
+   "radius": 0.32
+  }
+ ],
+ "paints": [
+  {
+   "id": "claret",
+   "name": "Claret",
+   "hex": "8E2430"
+  },
+  {
+   "id": "signal",
+   "name": "Signal red",
+   "hex": "C93A2B"
+  },
+  {
+   "id": "tangerine",
+   "name": "Tangerine",
+   "hex": "E0762A"
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "hex": "D9A32E"
+  },
+  {
+   "id": "cream",
+   "name": "Ivory",
+   "hex": "EADFC2"
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "hex": "9CCDB4"
+  },
+  {
+   "id": "racing",
+   "name": "Forest green",
+   "hex": "2F5E43"
+  },
+  {
+   "id": "olive",
+   "name": "Olive drab",
+   "hex": "77793F"
+  },
+  {
+   "id": "teal",
+   "name": "Lagoon",
+   "hex": "2E8C8C"
+  },
+  {
+   "id": "sky",
+   "name": "Powder blue",
+   "hex": "86B3CF"
+  },
+  {
+   "id": "cobalt",
+   "name": "Cobalt",
+   "hex": "2C55A0"
+  },
+  {
+   "id": "midnight",
+   "name": "Midnight",
+   "hex": "2A3354"
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "hex": "63365E"
+  },
+  {
+   "id": "brown",
+   "name": "Tobacco",
+   "hex": "7A4B2C"
+  },
+  {
+   "id": "silver",
+   "name": "Silver grey",
+   "hex": "A7AEB6"
+  },
+  {
+   "id": "black",
+   "name": "Black",
+   "hex": "2C2C34"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Alder Eight",
+   "era": "1930s",
+   "paint": "claret",
+   "paint2": "black",
+   "modules": [
+    "ch30s",
+    "fr30",
+    "cb30",
+    "rr30",
+    "en6",
+    "gr30s",
+    "lp30",
+    "bp30",
+    "wh30w"
+   ]
+  },
+  {
+   "name": "Halcyon Star",
+   "era": "1950s",
+   "paint": "teal",
+   "paint2": "cream",
+   "modules": [
+    "ch50",
+    "fr50",
+    "cb50",
+    "rr50",
+    "en6",
+    "gr50t",
+    "lp50",
+    "bp50",
+    "wh50w"
+   ]
+  },
+  {
+   "name": "Corsa 1700",
+   "era": "1970s",
+   "paint": "tangerine",
+   "paint2": "black",
+   "modules": [
+    "ch70",
+    "fr70",
+    "cb70",
+    "rr70",
+    "en4",
+    "gr70b",
+    "lp70",
+    "bp70",
+    "wh70r"
+   ]
+  },
+  {
+   "name": "Drover Pickup",
+   "era": "1930s",
+   "paint": "racing",
+   "paint2": "black",
+   "modules": [
+    "ch30l",
+    "fr30u",
+    "cb30",
+    "rr30p",
+    "en4",
+    "gr30w",
+    "lp30",
+    "bp30",
+    "wh30s"
+   ]
+  },
+  {
+   "name": "Vela Fastback",
+   "era": "1970s",
+   "paint": "mustard",
+   "paint2": "black",
+   "modules": [
+    "ch70c",
+    "fr70s",
+    "cb70c",
+    "rr70h",
+    "en4",
+    "gr70t",
+    "lp60",
+    "bp70r",
+    "wh70a"
+   ]
+  },
+  {
+   "name": "Harbour Wagon",
+   "era": "1970s",
+   "paint": "sky",
+   "paint2": "cream",
+   "modules": [
+    "ch70",
+    "fr70",
+    "cb70",
+    "rr70w",
+    "en6",
+    "gr70t",
+    "lp60",
+    "bp70",
+    "wh70r"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+    "name": "CarForge.Core",
+    "rootNamespace": "CarForge.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
