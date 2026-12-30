@@ -23,6 +23,8 @@ namespace CarForge.Lab
         Vector2 pan = new Vector2(float.NaN, 0); int speed = 1, mix; bool panning; float anim;
         readonly Dictionary<(int, int), int> belts = new Dictionary<(int, int), int>(); // cell -> direction, 4 = turntable
 
+        readonly StationShow show; readonly List<Rect> taken = new List<Rect>(); (int x, int z)? ghost;
+
         class Overlay { public RectTransform Root; public UnityEngine.UI.RawImage Icon; public RectTransform Bar; public UnityEngine.UI.Image BarImage, Frame; public string IconName; }
 
         public FactoryView(LabApp app)
@@ -30,7 +32,7 @@ namespace CarForge.Lab
             this.app = app; content = app.Content;
             root = Ui.Node(app.UiRoot, "Factory"); root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.sizeDelta = Vector2.zero;
             overlay = Ui.Node(root, "StationMarks"); overlay.anchorMin = overlay.anchorMax = overlay.pivot = Vector2.zero;
-            Sim.NextDesign = NextDesign;
+            Sim.NextDesign = NextDesign; show = new StationShow(app);
 
             var side = Ui.Box(root, "Stations").Pin(0, 1, 12, -80, 116, 118 * 6 + 14 + 60);
             for (int i = 0; i < content.Factory.stations.Length; i++)
@@ -97,6 +99,7 @@ namespace CarForge.Lab
             else if (was) { StorePan(); SetTool(Tool.Select); }
         }
         bool active;
+        public void LookAt(Station s) { var c = At(s.X, s.Z); pan = new Vector2(c.x, c.z); }
         void StorePan() { var g = content.View.Unproject(app.Stage.Centre); pan = new Vector2(g.x, g.z); }
 
         void TogglePlay() => Sim.Running = !Sim.Running;
@@ -179,15 +182,12 @@ namespace CarForge.Lab
 
             foreach (var s in Sim.Stations)
             {
-                bool working = s.Status == StationStatus.Working;
-                DrawStation(s.Def, s.X, s.Z, s.Dir, working ? (int)(anim * 5 + s.Id) % LabContent.StationFrames : 0, working, s.Crew, s == selected ? new Color(1, 0.85f, 0.5f, 0.05f) : default, beltFrame);
-                if (s.Unit != null)
-                {
-                    var p = At(s.X, s.Z);
-                    if (s.Def.Out < 0) p += Fwd(s.Dir) * (Mathf.SmoothStep(0, 1, (s.Progress - 0.3f) / 0.7f) * 4.6f);
-                    DrawVehicle(s.Unit, p, s.Dir * 90);
-                }
+                var tint = s == selected ? new Color(1, 0.85f, 0.5f, 0.05f) : default; float p = Sim.VisualProgress(s);
+                DrawStation(s.Def, s.X, s.Z, s.Dir, s.Status == StationStatus.Working, s.Crew, tint, beltFrame);
+                if (s.Def.Out >= 0) show.Draw(s.Def, At(s.X, s.Z), s.Dir, p, Sim.Arrival(s), s.Unit?.Design, s.Reserved?.Design, anim, tint);
+                else if (s.Unit != null) DrawVehicle(s.Unit, At(s.X, s.Z) + Fwd(s.Dir) * (Mathf.SmoothStep(0, 1, (p - 0.3f) / 0.7f) * 4.6f), s.Dir * 90);
             }
+            DrawProps();
             foreach (var r in Sim.Routes)
                 foreach (var u in r.Units)
                 {
@@ -197,16 +197,43 @@ namespace CarForge.Lab
             if (selected != null) st.Draw(content.Marker(), At(selected.X, selected.Z));
         }
 
-        void DrawStation(StationDef d, int x, int z, int dir, int frame, bool working, int crew, Color tint, int beltFrame)
+        /// <summary>Decoration gives way: anything touching a station, a conveyor or the placement ghost is not drawn.</summary>
+        void DrawProps()
+        {
+            taken.Clear();
+            void Block(float x, float z, float half) => taken.Add(new Rect(x - half, z - half, half * 2, half * 2));
+            foreach (var s in Sim.Stations) { var c = At(s.X, s.Z); Block(c.x, c.z, 2.95f); }
+            foreach (var b in belts.Keys) { var c = At(b.Item1, b.Item2); Block(c.x, c.z, 1.05f); }
+            if (ghost.HasValue) { var c = At(ghost.Value.x, ghost.Value.z); Block(c.x, c.z, 2.95f); }
+            foreach (var s in Sim.Stations)
+            {
+                var f = Fwd(s.Dir); var right = Fwd((s.Dir + 1) & 3); var c = At(s.X, s.Z);
+                foreach (var n in s.Def.nearby) { var p = c + right * n.x + f * n.z; DrawProp(n.prop, p.x, p.z, n.turn + s.Dir); }
+            }
+            foreach (var n in content.Factory.dressing) DrawProp(n.prop, n.x, n.z, n.turn);
+            ghost = null;
+        }
+
+        void DrawProp(string id, float x, float z, int turn)
+        {
+            var d = content.PropInfo(id); bool side = (turn & 1) == 1; float w = side ? d.d : d.w, l = side ? d.w : d.d;
+            var area = new Rect(x - w / 2, z - l / 2, w, l);
+            if (area.xMin < 0.1f || area.yMin < 0.1f || area.xMax > Width * 2 - 0.05f || area.yMax > Depth * 2 - 0.05f) return;
+            foreach (var t in taken) if (t.Overlaps(area)) return;
+            taken.Add(area);
+            app.Stage.Draw(content.Prop(id, turn), new Vector3(x, 0, z));
+        }
+
+        void DrawStation(StationDef d, int x, int z, int dir, bool working, int crew, Color tint, int beltFrame)
         {
             var p = At(x, z); var f = Fwd(dir);
             for (int i = -1; i <= 1; i++) app.Stage.Draw(content.Belt(dir, beltFrame), p + f * (i * 2), tint);
-            app.Stage.Draw(content.Station(d, dir, frame, working), p, tint);
+            app.Stage.Draw(content.Station(d, dir), p, tint);
             var right = Fwd((dir + 1) & 3);
             for (int i = 0; i < crew; i++)
             {
-                float side = i % 2 == 0 ? -1 : 1, along = i == 0 ? -0.3f : i == 1 ? -0.5f : -1.6f;
-                app.Stage.Draw(content.Worker(dir * 90 + (side < 0 ? 90 : -90), working ? (int)(anim * 6 + i * 2 + x) & 3 : 0), p + right * (side * 1.42f) + f * along, tint);
+                float side = d.crew[i * 2], along = d.crew[i * 2 + 1];
+                app.Stage.Draw(content.Worker(dir * 90 + (side < 0 ? 90 : -90), working ? (int)(anim * 6 + i * 2 + x) & 3 : 0), p + right * side + f * along, tint);
             }
         }
 
@@ -228,7 +255,9 @@ namespace CarForge.Lab
                     var moving = tool == Tool.Move ? selected : null; var d = moving != null ? moving.Def : placing;
                     if (d == null) { SetTool(Tool.Select); break; }
                     string problem = Sim.PlacementProblem(cx, cz, moving);
-                    DrawStation(d, cx, cz, placeDir, 0, false, 0, problem == null ? new Color(0.3f, 1, 0.4f, 0.4f) : new Color(1, 0.15f, 0.1f, 0.55f), 0);
+                    var tint = problem == null ? new Color(0.3f, 1, 0.4f, 0.4f) : new Color(1, 0.15f, 0.1f, 0.55f); ghost = (cx, cz);
+                    DrawStation(d, cx, cz, placeDir, false, 0, tint, 0);
+                    show.Draw(d, At(cx, cz), placeDir, 0, 0, null, null, 0, tint);
                     app.Stage.Draw(content.Marker(), At(cx, cz), problem == null ? new Color(0.2f, 1, 0.3f, 0.8f) : new Color(1, 0.1f, 0.1f, 0.8f));
                     app.FactoryTip = problem ?? "Click to build, [R] turns, [Esc] cancels";
                     if (!click || problem != null) break;
@@ -306,11 +335,11 @@ namespace CarForge.Lab
                     var back = Ui.Node(o.Root, "Back").gameObject.AddComponent<UnityEngine.UI.Image>(); back.color = new Color32(20, 22, 30, 255); back.raycastTarget = false; back.Pin(0, 0, 6, 6, 50, 7);
                     o.BarImage = Ui.Node(o.Root, "Bar").gameObject.AddComponent<UnityEngine.UI.Image>(); o.BarImage.raycastTarget = false; o.Bar = o.BarImage.Pin(0, 0, 6, 6, 1, 7).rectTransform;
                 }
-                o.Root.anchoredPosition = app.Stage.WorldToScreen(At(s.X, s.Z) + Vector3.up * 4.1f) * k;
+                o.Root.anchoredPosition = app.Stage.WorldToScreen(At(s.X, s.Z) + Vector3.up * 4.4f) * k;
                 string icon = s == neck ? "bottleneck" : StatusIcon[(int)s.Status];
                 if (o.IconName != icon) { o.IconName = icon; o.Icon.texture = Icons.Get(icon); }
                 o.Frame.color = s == neck ? new Color32(120, 40, 36, 250) : Ui.Panel;
-                float v = s.Status == StationStatus.Working ? s.Progress : 0;
+                float v = s.Unit != null && s.Progress < 1 ? s.Progress : 0;
                 o.Bar.sizeDelta = new Vector2(50 * v, 7); o.BarImage.color = s == neck ? Ui.Bad : Ui.Good;
             }
         }

@@ -38,6 +38,7 @@ namespace CarForge.Lab
         public readonly System.Random Rng = new System.Random();
 
         static readonly int[] Densities = { 16, 24, 32, 48, 64 };
+        readonly IconButton[] densityButtons = new IconButton[4]; RectTransform densityBox;
 
         void Awake()
         {
@@ -164,6 +165,13 @@ namespace CarForge.Lab
                 modeButtons[i] = Ui.Button(bar, icons[i], () => tips[k], () => SetMode((Mode)k));
                 modeButtons[i].Root.transform.Pin(0, 0.5f, 10 + i * 60, 0, 52, 52);
             }
+            densityBox = Ui.Node(bar, "Density").Pin(0, 0.5f, 214, 0, 240, 52);
+            for (int i = 0; i < 4; i++)
+            {
+                int d = Densities[i]; var b = densityButtons[i] = Ui.Button(densityBox, "px" + d, () => $"<b>{d} pixels per metre</b>  [P] next\nCar, layout, camera and production stay as they are", () => SetDensity(d));
+                b.Root.transform.Pin(0, 0.5f, i * 58, 0, 52, 52);
+                Ui.Label(b.Root.transform, d.ToString(), 14, TextAnchor.LowerRight).Pin(1, 0, -5, 3, 48, 18); b.Picture.rectTransform.anchoredPosition = new Vector2(-4, 5); b.Picture.rectTransform.sizeDelta = new Vector2(28, 28);
+            }
             Ui.Label(bar, "CARFORGE  <color=#9ea4b2>visual lab</color>", 22, TextAnchor.MiddleCenter).Pin(0.5f, 0.5f, 0, 0, 400, 40);
             float x = -10;
             IconButton R(string icon, Func<string> tip, Action act) { var b = Ui.Button(bar, icon, tip, act); b.Root.transform.Pin(1, 0.5f, x, 0, 52, 52); x -= 58; return b; }
@@ -171,8 +179,8 @@ namespace CarForge.Lab
             R("screen", () => "Window / full screen  [F11]", ToggleFullscreen);
             devButton = R("dev", () => "Developer controls  [F1]", ToggleDev);
             x -= 14;
-            R("plus", () => $"Zoom in (now {Stage.Zoom}x)  [mouse wheel]", () => SetZoom(Stage.Zoom + 1));
-            R("minus", () => $"Zoom out (now {Stage.Zoom}x)  [mouse wheel]", () => SetZoom(Stage.Zoom - 1));
+            R("plus", () => $"Zoom in ({ZoomText})  [mouse wheel]", () => StepZoom(1));
+            R("minus", () => $"Zoom out ({ZoomText})  [mouse wheel]", () => StepZoom(-1));
             x -= 14;
             topButton = R("top", () => "Angled top-down view  [Tab]", () => SetView(false));
             isoButton = R("iso", () => "Isometric view  [Tab]", () => SetView(true));
@@ -195,14 +203,33 @@ namespace CarForge.Lab
             isoButton.On = iso; topButton.On = !iso;
         }
 
-        public void SetZoom(int z) { Stage.Zoom = Mathf.Clamp(z, 1, 8); }
+        const float MinScale = 32, MaxScale = 256; // screen pixels per metre
+        string ZoomText => FormattableString.Invariant($"now {Stage.Zoom:0.##}x, {Stage.Scale:0} screen pixels per metre");
+        public void SetZoom(float z) { Stage.Scale = Mathf.Clamp(z * Content.Style.Density, MinScale, MaxScale); }
+
+        /// <summary>Steps between whole-number scales, where every sprite pixel is an exact square.</summary>
+        public void StepZoom(int dir)
+        {
+            float z = dir > 0 ? Mathf.Floor(Stage.Zoom + 0.001f) + 1 : Mathf.Ceil(Stage.Zoom - 0.001f) - 1, s = z * Content.Style.Density;
+            if (z >= 1 && s >= MinScale - 0.5f && s <= MaxScale + 0.5f) Stage.Zoom = z;
+        }
+
+        /// <summary>Changes only how the scene is drawn. The on-screen scale is kept, so the framing does not move.</summary>
+        public void SetDensity(int d, bool fromSlider = false)
+        {
+            float scale = Stage.Scale; Content.Style.Density = d; Stage.Scale = scale;
+            Workshop.LookChanged(); Comparison.LookChanged(); ShowDensity(); // cached sprites of other densities stay available
+            if (fromSlider) return;
+            bool open = devPanel.gameObject.activeSelf; BuildDevPanel(); devPanel.gameObject.SetActive(open);
+        }
+        void ShowDensity() { for (int i = 0; i < 4; i++) densityButtons[i].On = Densities[i] == Content.Style.Density; }
 
         public void SetMode(Mode m)
         {
             ActiveMode = m;
             for (int i = 0; i < 3; i++) modeButtons[i].On = i == (int)m;
             Workshop.Show(m == Mode.Workshop); FactoryScreen.Show(m == Mode.Factory); Comparison.Show(m == Mode.Compare);
-            garageBox.gameObject.SetActive(m != Mode.Compare);
+            garageBox.gameObject.SetActive(m != Mode.Compare); densityBox.gameObject.SetActive(m != Mode.Compare); ShowDensity();
             SetView(Isometric); RefreshGarage();
         }
 
@@ -242,7 +269,7 @@ namespace CarForge.Lab
                 Ui.Tooltip(row, () => tip);
             }
             string N(float v) => v.ToString("0.00"); string I(float v) => v.ToString("0");
-            Row("Pixels / metre", "Pixel density of every sprite. A car is about 4.5 m long", 0, 4, true, Array.IndexOf(Densities, st.Density), v => Densities[(int)v].ToString(), v => { st.Density = Densities[(int)v]; StyleChanged(); });
+            Row("Pixels / metre", "Pixel density of every sprite. A car is about 4.5 m long", 0, 4, true, Array.IndexOf(Densities, st.Density), v => Densities[(int)v].ToString(), v => SetDensity(Densities[(int)v], true));
             Row("Supersampling", "Samples per pixel and axis used to choose each pixel's surface", 1, 4, true, st.Super, I, v => { st.Super = (int)v; StyleChanged(); });
             Row("Shade steps", "Number of tones per material. 0 = continuous", 0, 16, true, st.Steps, I, v => { st.Steps = v; StyleChanged(); });
             Row("Dither", "Ordered pattern between tones", 0, 1, false, st.Dither, N, v => { st.Dither = v; StyleChanged(); });
@@ -270,7 +297,7 @@ namespace CarForge.Lab
             devPanel.gameObject.SetActive(false);
         }
 
-        void Preset(SpriteStyle s) { Content.Style = s; BuildDevPanel(); devPanel.gameObject.SetActive(true); devButton.On = true; StyleChanged(); }
+        void Preset(SpriteStyle s) { float scale = Stage.Scale; Content.Style = s; Stage.Scale = scale; ShowDensity(); BuildDevPanel(); devPanel.gameObject.SetActive(true); devButton.On = true; StyleChanged(); }
 
         /// <summary>Measures uncached generation, waiting for the GPU at the end.</summary>
         public string Benchmark(int vehicles)
@@ -330,13 +357,14 @@ namespace CarForge.Lab
                 if (kb.digit2Key.wasPressedThisFrame) SetMode(Mode.Factory);
                 if (kb.digit3Key.wasPressedThisFrame) SetMode(Mode.Compare);
                 if (kb.tabKey.wasPressedThisFrame) SetView(!Isometric);
+                if (kb.pKey.wasPressedThisFrame && ActiveMode != Mode.Compare) SetDensity(Densities[(Array.IndexOf(Densities, Content.Style.Density) + 1) % 4]);
                 if (kb.f1Key.wasPressedThisFrame) ToggleDev();
                 if (kb.f11Key.wasPressedThisFrame) ToggleFullscreen();
             }
             if (mouse != null && !Ui.PointerOverUi && ActiveMode != Mode.Compare)
             {
                 float w = mouse.scroll.ReadValue().y;
-                if (Mathf.Abs(w) > 0.01f) SetZoom(Stage.Zoom + (w > 0 ? 1 : -1));
+                if (Mathf.Abs(w) > 0.01f) StepZoom(w > 0 ? 1 : -1);
             }
             switch (ActiveMode)
             {
@@ -350,7 +378,7 @@ namespace CarForge.Lab
             if (devPanel.gameObject.activeSelf)
             {
                 var c = Content.Cache;
-                devStats.text = $"{Content.View.Name}, zoom {Stage.Zoom}x, canvas {Stage.Width} x {Stage.Height}\n" +
+                devStats.text = $"{Content.View.Name}, zoom {Stage.Zoom:0.##}x, canvas {Stage.Width} x {Stage.Height}\n" +
                     $"Cache: {c.Count} sprites, {c.Bytes / 1048576f:0.0} MB, {c.Evictions} evicted\nHits {c.Hits:N0}, generated {c.Misses:N0} (last {c.LastMs:0.00} ms CPU)\n" +
                     $"Drawn this frame: {Content.Forge.PlacedCount}\n" + (benchResult == "" ? "" : "\nBenchmark: " + benchResult);
             }
@@ -377,12 +405,14 @@ namespace CarForge.Lab
         }
     }
 
-    /// <summary>Low-resolution canvas shown at an integer scale. All world art is composed here on one pixel grid.</summary>
+    /// <summary>Low-resolution canvas scaled up to the screen. All world art is composed here on one pixel grid.</summary>
     public class Stage
     {
         readonly LabContent content; readonly UnityEngine.UI.RawImage image;
-        RenderTexture target;
-        public int Zoom = 2;
+        RenderTexture target, targetZ;
+        public float Zoom = 2; // screen pixels per sprite pixel
+        /// <summary>Screen pixels per metre.</summary>
+        public float Scale { get => Zoom * content.Style.Density; set => Zoom = value / content.Style.Density; }
         public Vector2 Centre; // view-plane metres at the screen centre
         public int Width => target != null ? target.width : 0;
         public int Height => target != null ? target.height : 0;
@@ -394,17 +424,20 @@ namespace CarForge.Lab
             var canvas = Ui.Canvas("World", 0, false);
             UnityEngine.Object.Destroy(canvas.GetComponent<UnityEngine.UI.GraphicRaycaster>());
             image = Ui.Picture(canvas.transform, null);
+            var shader = Resources.Load<Shader>("CarForge/PixelCanvas");
+            if (shader != null && shader.isSupported) image.material = new Material(shader); else Debug.LogWarning("[CarForge] PixelCanvas shader missing: fractional zoom will look uneven");
         }
 
         public bool Visible { set => image.enabled = value; }
 
         public void Begin()
         {
-            int w = Mathf.Max(8, Mathf.CeilToInt((float)Screen.width / Zoom)), h = Mathf.Max(8, Mathf.CeilToInt((float)Screen.height / Zoom));
+            int w = Mathf.Max(8, Mathf.CeilToInt(Screen.width / Zoom - 0.001f)), h = Mathf.Max(8, Mathf.CeilToInt(Screen.height / Zoom - 0.001f));
             if (target == null || target.width != w || target.height != h || !target.IsCreated())
             {
-                if (target != null) { target.Release(); UnityEngine.Object.Destroy(target); }
-                target = new RenderTexture(w, h, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { filterMode = FilterMode.Point };
+                if (target != null) { target.Release(); UnityEngine.Object.Destroy(target); targetZ.Release(); UnityEngine.Object.Destroy(targetZ); }
+                target = new RenderTexture(w, h, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { filterMode = image.material.shader.name.EndsWith("PixelCanvas") ? FilterMode.Bilinear : FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                targetZ = new RenderTexture(w, h, 0, RenderTextureFormat.RFloat, RenderTextureReadWrite.Linear) { filterMode = FilterMode.Point }; targetZ.Create();
                 target.Create(); image.texture = target;
             }
             // Bottom-left aligned, so canvas pixels always cover whole screen pixels.
@@ -414,13 +447,21 @@ namespace CarForge.Lab
             baseDepth = Vector3.Dot(content.View.Unproject(Centre), content.View.Forward);
         }
 
-        public void Draw(PixelSprite s, Vector3 world, Color tint = default)
+        public void Draw(PixelSprite s, Vector3 world, Color tint) => Draw(s, world, new Look { Tint = tint });
+        public void Draw(PixelSprite s, Vector3 world, Look look = default)
         {
             var v = content.View.Project(world) * content.Style.Density;
-            content.Forge.Place(s, origin.x + Mathf.RoundToInt(v.x), origin.y + Mathf.RoundToInt(v.y), Vector3.Dot(world, content.View.Forward) - baseDepth, tint);
+            content.Forge.Place(s, origin.x + Mathf.RoundToInt(v.x), origin.y + Mathf.RoundToInt(v.y), Vector3.Dot(world, content.View.Forward) - baseDepth, look);
         }
 
-        public void End(Color background) => content.Forge.Compose(target, background);
+        /// <summary>Lights up everything within 'radius' metres of a point, for this frame only.</summary>
+        public void Glow(Vector3 world, float radius, Color color)
+        {
+            var v = content.View.Project(world) * content.Style.Density;
+            content.Forge.Glow(origin.x + v.x, origin.y + v.y, Vector3.Dot(world, content.View.Forward) - baseDepth, radius, color);
+        }
+
+        public void End(Color background) => content.Forge.Compose(target, targetZ, background, content.View, content.Style.Density);
 
         public Vector3 ScreenToGround(Vector2 screen)
         {

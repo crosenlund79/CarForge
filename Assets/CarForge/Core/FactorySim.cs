@@ -10,7 +10,24 @@ namespace CarForge.Core
         public float amp, phase;
         public float px, py, pz;         // pivot
         public string[] shapes = Array.Empty<string>();
+        public ModuleRef[] modules = Array.Empty<ModuleRef>();
     }
+
+    /// <summary>A real vehicle module used as visible stock. sz stretches cabins, which are authored one metre long.</summary>
+    [Serializable] public class ModuleRef { public string id; public float x, y, z, yaw, sz = 1; }
+
+    /// <summary>Moving machine component. Drawn as its own sprite and positioned from station progress.</summary>
+    [Serializable] public class RigDef { public string id; public string[] shapes = Array.Empty<string>(); }
+
+    /// <summary>Decorative object; w and d are its floor size in metres. No inventory meaning.</summary>
+    [Serializable]
+    public class PropDef
+    {
+        public string id; public float w, d;
+        public string[] shapes = Array.Empty<string>();
+        public ModuleRef[] modules = Array.Empty<ModuleRef>();
+    }
+    [Serializable] public class PropSpot { public string prop; public float x, z; public int turn; } // metres, quarter turns
 
     [Serializable]
     public class StationDef
@@ -19,11 +36,13 @@ namespace CarForge.Core
         public string input, output;     // AssemblyState names; empty input = source, empty output = sink
         public float seconds;            // cycle time with one worker
         public MachinePart[] parts = Array.Empty<MachinePart>();
+        public float[] crew = Array.Empty<float>();            // x,z of each worker, relative to the station
+        public PropSpot[] nearby = Array.Empty<PropSpot>();    // supplies beside the station, relative to it
         [NonSerialized] public int In, Out; // -1 = none
     }
 
     [Serializable]
-    public class FactoryData { public StationDef[] stations; public MachinePart[] worker; public MachinePart[] carrier; }
+    public class FactoryData { public StationDef[] stations; public MachinePart[] worker; public MachinePart[] carrier; public RigDef[] rigs; public PropDef[] props; public PropSpot[] dressing; }
 
     /// <summary>A vehicle being built. Keeps its own copy of the design it was started with.</summary>
     public class Unit
@@ -318,6 +337,19 @@ namespace CarForge.Core
 
         // ---------------------------------------------------------------- simulation
 
+        /// <summary>Station progress including the unfinished part of the current step, so motion is smooth on screen.</summary>
+        public float VisualProgress(Station s) => s.Status == StationStatus.Working ? Math.Min(1, s.Progress + carry / s.CycleSeconds) : s.Progress;
+
+        /// <summary>How far the next vehicle has rolled in, 0 when none is on its way.</summary>
+        public float Arrival(Station s)
+        {
+            if (s.Reserved != null)
+                foreach (var r in Routes)
+                    if (r.To == s && r.Units.Count > 0 && r.Units[0] == s.Reserved)
+                        return Math.Max(0, Math.Min(1, (r.Units[0].S - r.Hold) / Math.Max(0.1f, r.Length - r.Hold)));
+            return 0;
+        }
+
         /// <summary>Advances by real time in fixed steps; results do not depend on frame rate.</summary>
         public void Advance(float dt)
         {
@@ -371,8 +403,8 @@ namespace CarForge.Core
                 {
                     status = StationStatus.Working;
                     s.Progress = Math.Min(1, s.Progress + Step / s.CycleSeconds);
-                    if (s.Progress >= 0.6f && s.Def.Out >= 0) s.Unit.State = (AssemblyState)s.Def.Out;
                 }
+                if (s.Progress >= 1 && s.Def.Out >= 0) s.Unit.State = (AssemblyState)s.Def.Out; // views show the work in between
                 if (s.Progress >= 1) { if (!Release(s)) status = StationStatus.Blocked; }
             }
             else if (s.Leaving != null && !s.Leaving.Moving) status = StationStatus.Blocked;

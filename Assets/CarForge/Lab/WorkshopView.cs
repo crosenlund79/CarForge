@@ -20,7 +20,7 @@ namespace CarForge.Lab
         public float Heading = 135, Explode; public bool Smooth, Spin;
         public AssemblyState State = AssemblyState.Finished;
         bool dragging; string stripKey = "";
-        int workshopZoom = 5, otherZoom = 2;
+        float workshopScale = 160, otherScale = 64; // screen pixels per metre, so the framing survives density changes
 
         public WorkshopView(LabApp app)
         {
@@ -66,7 +66,7 @@ namespace CarForge.Lab
             Ui.Tooltip(states, () => "Assembly state: " + State + "\nThe same states are used on the production line");
 
             strip = Ui.Box(root, "Directions").Pin(0.5f, 0, 0, 152, 1000, 112);
-            Ui.Tooltip(strip, () => "Generated sprites in 8 directions. Click the stage and drag to turn the vehicle freely");
+            Ui.Tooltip(strip, () => "Generated sprites at their true size, in 8 directions or the 4 diagonals when space is short. Click the stage and drag to turn the vehicle freely");
             for (int i = 0; i < 8; i++) { stripImages[i] = Ui.Picture(strip, null); stripImages[i].Pin(0, 0.5f, 0, 0, 10, 10); }
             RefreshButtons();
         }
@@ -77,8 +77,8 @@ namespace CarForge.Lab
         {
             bool was = root.gameObject.activeSelf && app.Stage.Zoom > 0 && active;
             root.gameObject.SetActive(on); active = on;
-            if (on && !was) { otherZoom = app.Stage.Zoom; app.Stage.Zoom = workshopZoom; app.Stage.Visible = true; DesignChanged(); }
-            else if (!on && was) { workshopZoom = app.Stage.Zoom; app.Stage.Zoom = otherZoom; }
+            if (on && !was) { otherScale = app.Stage.Scale; app.Stage.Scale = workshopScale; app.Stage.Visible = true; DesignChanged(); }
+            else if (!on && was) { workshopScale = app.Stage.Scale; app.Stage.Scale = otherScale; }
         }
         bool active;
 
@@ -185,6 +185,8 @@ namespace CarForge.Lab
             Row(3, errors.Count == 0 ? "check" : "alert", errors.Count == 0 ? "Buildable" : "Problem", errors.Count == 0 ? "Every module fits" : string.Join("\n", errors));
         }
 
+        int SmoothDensity => Mathf.RoundToInt(Mathf.Clamp(app.Stage.Scale, 32, 260));
+
         public void Tick()
         {
             var kb = Keyboard.current; var mouse = Mouse.current;
@@ -207,7 +209,7 @@ namespace CarForge.Lab
             if (key != freeKey || free == null || !free.Alive)
             {
                 free?.Release(); freeKey = key;
-                var style = Smooth ? content.Style.Smooth(Mathf.Clamp(content.Style.Density * app.Stage.Zoom, 32, 260)) : content.Style;
+                var style = Smooth ? content.Style.Smooth(SmoothDensity) : content.Style;
                 free = content.VehicleOnce(app.Current, State, heading, view, style, Explode);
             }
             if (plinth == null || !plinth.Alive || plinthKey != content.LookKey)
@@ -216,7 +218,7 @@ namespace CarForge.Lab
                 var items = new List<DrawItem>();
                 foreach (var g in content.Meshes("plinth", new[] { "lathe concrete p=-0.30,3.3;-0.06,3.3;0,3.22;0,0 seg=48 rot=0,0,90", "lathe hazard p=0.0,3.10;0.012,3.10;0.012,2.98;0.0,2.98 seg=48 rot=0,0,90", "lathe steel p=-0.16,3.34;-0.10,3.34 seg=48 rot=0,0,90" }))
                     items.Add(new DrawItem(g.Value, Matrix4x4.identity, 1));
-                plinth = content.Forge.Render(items, content.Palette, view, content.Style, false);
+                plinth = content.Forge.Render(items, content.Palette, view, content.Style, Layers.Solid);
             }
             // Keep the vehicle clear of the strip at the bottom of the screen.
             app.Stage.Centre = view.Project(new Vector3(0, Explode > 0 ? 0.9f : 0.5f, 0)) - new Vector2(0, 70f * Screen.height / 1080f / (app.Stage.Zoom * content.Style.Density));
@@ -230,7 +232,7 @@ namespace CarForge.Lab
             {
                 var p = app.Stage.WorldToScreen(Vector3.zero); float k = ((RectTransform)root.root).rect.width / Screen.width;
                 smoothImage.texture = free.Color;
-                float ratio = app.Stage.Zoom * content.Style.Density / Mathf.Clamp(content.Style.Density * app.Stage.Zoom, 32f, 260f) * k;
+                float ratio = app.Stage.Scale / SmoothDensity * k;
                 smoothImage.Pin(0, 0, p.x * k - free.Pivot.x * ratio, p.y * k - free.Pivot.y * ratio, free.Width * ratio, free.Height * ratio);
             }
 
@@ -239,9 +241,11 @@ namespace CarForge.Lab
             {
                 stripKey = sk; int scale = content.Style.Density <= 24 ? 2 : 1; float size = 0;
                 for (int i = 0; i < 8; i++) size += content.Vehicle(app.Current, State, view.Yaw + i * 45).Width * scale + 14;
-                float x = 14; if (size > 1500) { scale = 1; }
+                float x = 14; if (size > 1500 && scale > 1) { size = (size - 112) / scale + 112; scale = 1; }
+                bool half = size > 1500; // high densities: only the diagonal views fit at true size
                 for (int i = 0; i < 8; i++)
                 {
+                    stripImages[i].enabled = !half || i % 2 == 1; if (!stripImages[i].enabled) { stripImages[i].texture = Texture2D.blackTexture; continue; }
                     var s = content.Vehicle(app.Current, State, view.Yaw + i * 45);
                     stripImages[i].texture = s.Color; stripImages[i].Pin(0, 0.5f, x, 0, s.Width * scale, s.Height * scale); x += s.Width * scale + 14;
                 }

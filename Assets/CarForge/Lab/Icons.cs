@@ -35,6 +35,14 @@ namespace CarForge.Lab
         static void TriR(int x, int y, int h, Color32 c) { for (int j = 0; j < h; j++) { int w = Mathf.Min(j, h - 1 - j) + 1; Box(x, y + j, w, 1, c); } }
         static void TriL(int x, int y, int h, Color32 c) { for (int j = 0; j < h; j++) { int w = Mathf.Min(j, h - 1 - j) + 1; Box(x - w, y + j, w, 1, c); } }
         static void Car(int x, int y, Color32 c) { Box(x, y + 4, 16, 4, c); Box(x + 3, y, 9, 4, c); Box(x + 5, y + 1, 2, 3, B); Box(x + 8, y + 1, 3, 3, B); Disc(x + 4, y + 8, 2, K); Disc(x + 12, y + 8, 2, K); P(x + 4, y + 8, S); P(x + 12, y + 8, S); }
+        static void Ball(int cell)
+        {   // the same shaded ball at different pixel sizes
+            for (int y = 0; y < N; y += cell) for (int x = 0; x < N; x += cell)
+            {
+                float dx = x + cell / 2f - 12, dy = y + cell / 2f - 12; if (dx * dx + dy * dy > 118) continue;
+                float l = -dx * 0.5f - dy * 0.8f; Box(x, y, cell, cell, l > 5 ? W : l > -3 ? Y : R);
+            }
+        }
         static void Gear(float cx, float cy, float r, Color32 c)
         {
             for (int i = 0; i < 8; i++) { float a = i * Mathf.PI / 4; Box(Mathf.RoundToInt(cx + Mathf.Cos(a) * r) - 1, Mathf.RoundToInt(cy + Mathf.Sin(a) * r) - 1, 3, 3, c); }
@@ -53,6 +61,7 @@ namespace CarForge.Lab
             ["iso"] = () => { for (int i = 0; i < 10; i++) { Box(12 - i * 1, 3 + i / 2, i * 2, 1, W); Box(12 - (9 - i), 8 + i / 2, (9 - i) * 2, 1, W); } for (int i = 0; i < 9; i++) { Box(3 + i, 9 + i / 2, 1, 8, B); Box(20 - i, 9 + i / 2, 1, 8, S); } },
             ["top"] = () => { Box(4, 3, 16, 11, W); Box(4, 14, 16, 7, S); Line(12, 5, 12, 10, R, 1); TriL(13, 8, 1, R); Box(10, 9, 5, 1, R); Box(11, 10, 3, 1, R); },
             ["cube"] = () => { Line(4, 8, 12, 4, W, 1); Line(12, 4, 20, 8, W, 1); Line(4, 8, 12, 12, W, 1); Line(12, 12, 20, 8, W, 1); Line(4, 8, 4, 17, W, 1); Line(20, 8, 20, 17, W, 1); Line(12, 12, 12, 21, W, 1); Line(4, 17, 12, 21, W, 1); Line(12, 21, 20, 17, W, 1); },
+            ["px16"] = () => Ball(6), ["px24"] = () => Ball(4), ["px32"] = () => Ball(3), ["px48"] = () => Ball(2),
             ["pixels"] = () => { for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) Box(4 + i * 4, 4 + j * 4, 4, 4, (i + j) % 3 == 0 ? R : (i + j) % 3 == 1 ? Y : B); },
             ["explode"] = () => { Box(9, 9, 6, 6, Y); Line(4, 4, 7, 7, W); Line(19, 4, 16, 7, W); Line(4, 19, 7, 16, W); Line(19, 19, 16, 16, W); Box(2, 2, 4, 4, B); Box(18, 2, 4, 4, B); Box(2, 18, 4, 4, B); Box(18, 18, 4, 4, B); },
             ["save"] = () => { Box(10, 4, 4, 16, G); Box(4, 10, 16, 4, G); },

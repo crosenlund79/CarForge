@@ -108,7 +108,7 @@ Shader "Hidden/CarForge/SpriteForge"
                     clip(0.5 - lit);
                     L = 0; cover = 0.5;
                 }
-                else if (props.x == KIND_EMISSIVE) L = 1.2;
+                else if (props.x == KIND_EMISSIVE) L = props.z > 0 ? props.z : 1.2; // gloss sets brightness; 0.75 is the plain colour
                 else
                 {
                     float3 r = reflect(_CamFwd, n);
@@ -258,12 +258,36 @@ Shader "Hidden/CarForge/SpriteForge"
         Pass // 5: compose cast shadows once per pixel
         {
             ZWrite Off ZTest LEqual
-            Blend SrcAlpha OneMinusSrcAlpha
+            Blend 0 SrcAlpha OneMinusSrcAlpha
+            ColorMask RGBA 0
+            ColorMask 0 1
             Stencil { Ref 1 Comp NotEqual Pass Replace }
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #include "SpriteCompose.hlsl"
+            ENDHLSL
+        }
+
+        Pass // 6: local light on the finished canvas, brightening what is within reach in 3D
+        {
+            ZWrite Off ZTest Always
+            Blend DstColor One
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment glow
+            #include "SpriteCompose.hlsl"
+            Texture2D<float> _CanvasZ;
+            float4 _Glow, _GlowCol; // canvas pixel x, y, depth in metres, radius in metres
+            float _Density;
+            float4 glow(V2F i) : SV_Target
+            {
+                int2 p = int2(floor(i.uv * _Rect.zw + _Rect.xy));
+                float z = (_CanvasZ.Load(int3(p, 0)) - 0.5) * _DepthRange;
+                float f = saturate(1 - length(float3((p + 0.5 - _Glow.xy) / _Density, z - _Glow.z)) / _Glow.w);
+                f = floor(f * f * 7 + Bayer(p) + 0.5) / 7;
+                return float4(_GlowCol.rgb * f, 0);
+            }
             ENDHLSL
         }
     }

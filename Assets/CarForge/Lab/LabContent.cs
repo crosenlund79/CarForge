@@ -8,7 +8,7 @@ namespace CarForge.Lab
     /// <summary>Loads data files and turns definitions into draw lists and cached sprites.</summary>
     public class LabContent
     {
-        public const int StationFrames = 8, BeltFrames = 4;
+        public const int BeltFrames = 4, SparkFrames = 8, MistFrames = 4;
         public readonly Catalog Catalog;
         public readonly FactoryData Factory;
         public readonly Palette Palette;
@@ -18,6 +18,9 @@ namespace CarForge.Lab
         public ViewMode View = ViewMode.Isometric;
         public int Directions = 16;
 
+        readonly Dictionary<string, RigDef> rigs = new Dictionary<string, RigDef>();
+        readonly Dictionary<string, PropDef> props = new Dictionary<string, PropDef>();
+        readonly Palette works; // stations and stock: loose body parts are still in primer
         readonly Dictionary<string, Dictionary<string, Mesh>> meshes = new Dictionary<string, Dictionary<string, Mesh>>();
 
         public LabContent()
@@ -26,6 +29,10 @@ namespace CarForge.Lab
             Catalog = new Catalog(Load<CatalogData>("vehicles"));
             Factory = Load<FactoryData>("factory");
             FactorySim.Prepare(Factory);
+            foreach (var r in Factory.rigs) rigs[r.id] = r;
+            foreach (var p in Factory.props) props[p.id] = p;
+            works = Palette.Clone();
+            var primer = (Color)Palette.Color[Palette.Index("primer")]; works.Set("paint", primer); works.Set("paint2", primer * 0.88f); works.Set("glass", (Color)Palette.Color[Palette.Index("dark")], 0);
             Forge = new SpriteForge(Palette.Index("catcher"));
         }
 
@@ -47,9 +54,11 @@ namespace CarForge.Lab
 
         // ------------------------------------------------------------ vehicles
 
-        public Palette VehiclePalette(VehicleDefinition v, AssemblyState state)
+        public Palette VehiclePalette(VehicleDefinition v, AssemblyState state, bool primed = false)
         {
             var p = Palette.Clone();
+            p.Set("wpaint", Palette.Hex(Catalog.Paint(v.paint).hex)); p.Set("wpaint2", Palette.Hex(Catalog.Paint(v.paint2).hex)); // wheels arrive finished
+            if (primed) { p.Set("paint", works.Color[Palette.Index("paint")]); p.Set("paint2", works.Color[Palette.Index("paint2")]); return p; }
             if (state >= AssemblyState.Finished)
             {
                 p.Set("paint", Palette.Hex(Catalog.Paint(v.paint).hex)); p.Set("paint2", Palette.Hex(Catalog.Paint(v.paint2).hex));
@@ -68,7 +77,45 @@ namespace CarForge.Lab
             new Vector3(0, 0.1f, 1.6f), new Vector3(0.25f, 0.6f, 1.6f), new Vector3(0, -0.2f, 1.7f), new Vector3(0.75f, 0, 0)
         };
 
-        public List<DrawItem> VehicleItems(VehicleDefinition v, AssemblyState state, float heading, bool carrier = false, float explode = 0)
+        /// <summary>Groups of modules that a station moves on their own.</summary>
+        public enum Section { All, Body, Engine, WheelsLeft, WheelsRight, RunningGear, TrimFront, TrimRear, WithoutTrim }
+
+        static bool In(Section s, PlacedPart p, string group)
+        {
+            var slot = p.Module.Slot; bool trim = slot == Slot.Grille || slot == Slot.Lamps || slot == Slot.Bumper;
+            switch (s)
+            {
+                case Section.Body: return slot == Slot.Front || slot == Slot.Cabin || slot == Slot.Rear;
+                case Section.Engine: return slot == Slot.Engine;
+                case Section.WheelsLeft: return slot == Slot.Wheels && p.X < 0;
+                case Section.WheelsRight: return slot == Slot.Wheels && p.X > 0;
+                case Section.RunningGear: return slot == Slot.Chassis && group == MeshKit.Fit;
+                case Section.TrimFront: return trim && p.Z > 0;
+                case Section.TrimRear: return trim && p.Z < 0;
+                case Section.WithoutTrim: return !trim;
+                default: return true;
+            }
+        }
+
+        /// <summary>Measurements the stations need to line parts up with a design.</summary>
+        public class Facts { public Vector3 Engine = new Vector3(0, 0.5f, 1.15f); public float Front = 1.4f, Rear = -1.4f, Top = 1.6f; }
+        public static readonly Facts Typical = new Facts();
+        readonly Dictionary<string, Facts> facts = new Dictionary<string, Facts>();
+        public Facts FactsOf(VehicleDefinition v)
+        {
+            if (v == null) return Typical;
+            if (facts.TryGetValue(v.Key, out var f)) return f;
+            if (facts.Count > 200) facts.Clear();
+            f = facts[v.Key] = new Facts();
+            foreach (var p in VehicleAssembly.Build(Catalog, v, AssemblyState.Finished))
+                if (p.Module.Slot == Slot.Engine) f.Engine = new Vector3(p.X, p.Y, p.Z);
+                else if (p.Module.Slot == Slot.Wheels) { if (p.Z > 0) f.Front = p.Z; else f.Rear = p.Z; }
+            f.Top = 0;
+            foreach (var it in VehicleItems(v, AssemblyState.Finished, 0)) f.Top = Mathf.Max(f.Top, it.Matrix.MultiplyPoint3x4(it.Mesh.bounds.max).y);
+            return f;
+        }
+
+        public List<DrawItem> VehicleItems(VehicleDefinition v, AssemblyState state, float heading, bool carrier = false, float explode = 0, Section section = Section.All)
         {
             var items = new List<DrawItem>();
             var root = Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0));
@@ -86,6 +133,7 @@ namespace CarForge.Lab
                 var m = root * Matrix4x4.TRS(pos, Quaternion.Euler(0, p.Yaw, 0) * Quaternion.Euler(p.Tilt, 0, 0), new Vector3(p.ScaleX, p.ScaleY, p.ScaleZ));
                 foreach (var g in Meshes(p.Module.id, p.Module.shapes))
                 {
+                    if (!In(section, p, g.Key)) continue;
                     if (g.Key == MeshKit.Closed && state < AssemblyState.Finished) continue;
                     if (g.Key == MeshKit.Open && state >= AssemblyState.Finished) continue;
                     if (g.Key == MeshKit.Fit && state < AssemblyState.Chassis) continue;
@@ -106,9 +154,17 @@ namespace CarForge.Lab
                 Forge.Render(VehicleItems(v, state, heading, carrier), VehiclePalette(v, state), View, Style));
         }
 
+        /// <summary>Cached part of a vehicle, optionally still in primer. Solid and shadow can be separate so raised parts cast correct shadows.</summary>
+        public PixelSprite VehiclePart(VehicleDefinition v, AssemblyState state, float heading, Section section, Layers layers, bool primed = false)
+        {
+            heading = Snap(heading);
+            return Cache.Get($"p|{v.Key}|{(int)state}|{heading:0.#}|{(int)section}|{(int)layers}|{primed}|{LookKey}", () =>
+                Forge.Render(VehicleItems(v, state, heading, false, 0, section), VehiclePalette(v, state, primed), View, Style, layers));
+        }
+
         /// <summary>Uncached render for thumbnails, comparisons and free rotation. The caller owns the result.</summary>
         public PixelSprite VehicleOnce(VehicleDefinition v, AssemblyState state, float heading, ViewMode view, SpriteStyle style, float explode = 0, bool shadow = true) =>
-            Forge.Render(VehicleItems(v, state, heading, false, explode), VehiclePalette(v, state), view, style, shadow);
+            Forge.Render(VehicleItems(v, state, heading, false, explode), VehiclePalette(v, state), view, style, shadow ? Layers.Both : Layers.Solid);
 
         /// <summary>A module on its own, scaled to fill about 'size' pixels.</summary>
         public PixelSprite ModuleThumb(ModuleDef m, VehicleDefinition v, int size)
@@ -134,7 +190,7 @@ namespace CarForge.Lab
                     min = Vector2.Min(min, s); max = Vector2.Max(max, s);
                 }
             var st = new SpriteStyle { Density = Mathf.Clamp(Mathf.FloorToInt((size - 4) / Mathf.Max(max.x - min.x, max.y - min.y)), 8, 220) };
-            return Forge.Render(items, p, view, st, false);
+            return Forge.Render(items, p, view, st, Layers.Solid);
         }
 
         // ------------------------------------------------------------ factory props
@@ -157,16 +213,102 @@ namespace CarForge.Lab
                 }
                 var m = root * Matrix4x4.TRS(new Vector3(p.px, p.py, p.pz) + move, rot, Vector3.one);
                 foreach (var g in Meshes(key + i, p.shapes)) items.Add(new DrawItem(g.Value, m, partBase + i));
+                AddModules(items, p.modules, m);
             }
         }
 
-        public PixelSprite Station(StationDef d, int dir, int frame, bool active) =>
-            Cache.Get($"s|{d.id}|{dir}|{frame}|{active}|{LookKey}", () => Forge.Render(StationItems(d, dir * 90, frame, active), Palette, View, Style));
+        void AddModules(List<DrawItem> items, ModuleRef[] list, Matrix4x4 root)
+        {
+            for (int i = 0; i < list.Length; i++)
+            {
+                var r = list[i]; var def = Catalog.Get(r.id);
+                if (def == null) { Debug.LogWarning("[CarForge] unknown stock module " + r.id); continue; }
+                var m = root * Matrix4x4.TRS(new Vector3(r.x, r.y, r.z), Quaternion.Euler(0, r.yaw, 0), new Vector3(1, 1, r.sz));
+                foreach (var g in Meshes(def.id, def.shapes)) if (g.Key != MeshKit.Closed) items.Add(new DrawItem(g.Value, m, 12 + i % 28));
+            }
+        }
 
-        public List<DrawItem> StationItems(StationDef d, float heading, int frame, bool active)
+        // ------------------------------------------------------------ moving machinery, effects and decoration
+
+        public void AddRig(List<DrawItem> items, string id, Matrix4x4 m, int part)
+        {
+            foreach (var g in Meshes("rig_" + id, rigs[id].shapes)) items.Add(new DrawItem(g.Value, m, part));
+        }
+
+        public PixelSprite Rig(string id, float heading, Layers layers) => Cache.Get($"r|{id}|{Mathf.Repeat(heading, 360):0.#}|{(int)layers}|{LookKey}", () =>
         {
             var items = new List<DrawItem>();
-            AddParts(items, "st_" + d.id, d.parts, Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0)), frame / (float)StationFrames, 1, active);
+            AddRig(items, id, Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0)), 1);
+            return Forge.Render(items, works, View, Style, layers);
+        });
+
+        public PixelSprite Carrier(float heading) => Cache.Get($"c|{heading:0.#}|{LookKey}", () =>
+        {
+            var items = new List<DrawItem>(); AddParts(items, "carrier", Factory.carrier, Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0)), 0, 20);
+            return Forge.Render(items, Palette, View, Style);
+        });
+
+        public const float CableStep = 0.25f;
+        /// <summary>One stretch of hoist cable, always at least a pixel wide.</summary>
+        public PixelSprite Cable() => Cache.Get("cable|" + LookKey, () => Effect("cable", new[] { FormattableString.Invariant($"beam trim a=0,0,0 to=0,{CableStep},0 s={Mathf.Max(0.045f, 1.1f / Style.Density)}") }));
+
+        PixelSprite Effect(string id, IEnumerable<string> shapes)
+        {
+            var items = new List<DrawItem>(); var st = Style.Clone(); st.Outline = st.Inner = 0; st.Dither = 0;
+            foreach (var g in Meshes($"fx_{id}_{Style.Density}", shapes)) items.Add(new DrawItem(g.Value, Matrix4x4.identity, 1));
+            return Forge.Render(items, Palette, View, st, Layers.Solid);
+        }
+
+        /// <summary>Welding sparks: white at the arc, cooling to orange along ballistic paths. A short loop of cached frames.</summary>
+        public PixelSprite Sparks(int frame) => Cache.Get($"spark|{frame}|{LookKey}", () =>
+        {
+            var rng = new System.Random(41); float R(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+            float px = Mathf.Max(0.04f, 1.15f / Style.Density);
+            var s = new List<string> { FormattableString.Invariant($"box weld s={px * 2.2f},{px * 2.2f},{px * 2.2f} rot=45,45,0") };
+            for (int i = 0; i < 26; i++)
+            {
+                float age = Mathf.Repeat(frame / (float)SparkFrames + (float)i / 26, 1), t = age * 0.42f, turn = R(0, 6.283f), sp = R(0.5f, 2.0f);
+                var v = new Vector3(Mathf.Cos(turn) * sp, R(0.4f, 2.6f), Mathf.Sin(turn) * sp);
+                Vector3 At(float k) => v * k + Vector3.down * (4.9f * k * k);
+                Vector3 a = At(t), b = At(t + 0.035f); if (a.y < -0.5f) continue;
+                if ((b - a).magnitude < px) b = a + (b - a).normalized * px;
+                s.Add(FormattableString.Invariant($"beam {(age < 0.16f ? "weld" : age < 0.34f ? "spark" : "ember")} a={a.x:0.###},{a.y:0.###},{a.z:0.###} to={b.x:0.###},{b.y:0.###},{b.z:0.###} s={px:0.###}"));
+            }
+            return Effect("spark" + frame, s);
+        });
+
+        /// <summary>Paint mist leaving a gun towards the vehicle (local -X). Tinted with the paint colour when drawn.</summary>
+        public PixelSprite Mist(float heading, int frame) => Cache.Get($"mist|{heading:0}|{frame}|{LookKey}", () =>
+        {
+            var rng = new System.Random(7 + frame); float px = Mathf.Max(0.05f, 1.2f / Style.Density); var s = new List<string>(); var turn = Quaternion.Euler(0, heading, 0);
+            for (int i = 0; i < 30; i++)
+            {
+                float d = (float)rng.NextDouble(); var c = new Vector3(-0.42f - d * 0.24f, ((float)rng.NextDouble() - 0.5f) * (0.08f + d * 0.42f), ((float)rng.NextDouble() - 0.5f) * (0.08f + d * 0.5f)); c = turn * c;
+                s.Add(FormattableString.Invariant($"box light s={px:0.###},{px:0.###},{px:0.###} at={c.x:0.###},{c.y:0.###},{c.z:0.###}"));
+            }
+            return Effect($"mist{heading:0}_{frame}", s);
+        });
+
+        public PropDef PropInfo(string id) => props[id];
+
+        public PixelSprite Prop(string id, int turn) => Cache.Get($"d|{id}|{turn & 3}|{LookKey}", () =>
+        {
+            var items = new List<DrawItem>(); var d = props[id]; var root = Matrix4x4.Rotate(Quaternion.Euler(0, turn * 90, 0));
+            foreach (var g in Meshes("prop_" + id, d.shapes)) items.Add(new DrawItem(g.Value, root, 1));
+            AddModules(items, d.modules, root);
+            return Forge.Render(items, works, View, Style);
+        });
+
+        // ------------------------------------------------------------ stations
+
+        /// <summary>The fixed structure of a station. Everything that moves is a rig placed by StationShow.</summary>
+        public PixelSprite Station(StationDef d, int dir) =>
+            Cache.Get($"s|{d.id}|{dir}|{LookKey}", () => Forge.Render(StationItems(d, dir * 90), works, View, Style));
+
+        public List<DrawItem> StationItems(StationDef d, float heading)
+        {
+            var items = new List<DrawItem>();
+            AddParts(items, "st_" + d.id, d.parts, Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0)), 0, 1);
             return items;
         }
 
@@ -174,7 +316,8 @@ namespace CarForge.Lab
         public PixelSprite StationThumb(StationDef d, VehicleDefinition v, int size)
         {
             var state = d.Out < 0 ? AssemblyState.Finished : (AssemblyState)d.Out;
-            var items = StationItems(d, 270, 0, false);
+            var items = StationItems(d, 270); var turn = Matrix4x4.Rotate(Quaternion.Euler(0, 270, 0));
+            StationShow.Rigs(d.id, 0, 0, Typical, (id, at, yaw) => { if (id != "cable") AddRig(items, id, turn * Matrix4x4.TRS(at, Quaternion.Euler(0, yaw, 0), Vector3.one), 29); });
             foreach (var g in Meshes("belt3", new[] { "box belt s=1.92,0.08,6 at=0,0.04,0", "box steel s=0.10,0.16,6 at=0.98,0.08,0 mirror" }))
                 items.Add(new DrawItem(g.Value, Matrix4x4.Rotate(Quaternion.Euler(0, 270, 0)), 30));
             foreach (var it in VehicleItems(v, state, 270)) items.Add(new DrawItem(it.Mesh, Matrix4x4.Translate(Vector3.up * 0.1f) * it.Matrix, it.Part + 30));
@@ -208,7 +351,7 @@ namespace CarForge.Lab
                 var slide = Matrix4x4.Translate(new Vector3(0, 0, frame * 0.5f / BeltFrames));
                 foreach (var g in Meshes("slat", SlatShapes)) items.Add(new DrawItem(g.Value, root * slide, 1));
             }
-            return Forge.Render(items, Palette, View, Style, false);
+            return Forge.Render(items, Palette, View, Style, Layers.Solid);
         });
 
         /// <summary>Flat frame marking a station footprint.</summary>
@@ -217,7 +360,7 @@ namespace CarForge.Lab
             var items = new List<DrawItem>();
             foreach (var g in Meshes("marker", new[] { "box light s=0.14,0.03,6.1 at=2.98,0.03,0 mirror", "box light s=6.1,0.03,0.14 at=0,0.03,-2.98 rep=2,0,0,5.96" }))
                 items.Add(new DrawItem(g.Value, Matrix4x4.identity, 1));
-            return Forge.Render(items, Palette, View, Style, false);
+            return Forge.Render(items, Palette, View, Style, Layers.Solid);
         });
 
         /// <summary>Whole hall as one sprite, anchored at the grid origin. Only the walls away from the camera are drawn.</summary>
@@ -249,7 +392,7 @@ namespace CarForge.Lab
             if (View.Yaw > 1) Wall(d, w, 0, false);
             var items = new List<DrawItem>();
             foreach (var g in MeshKit.Build(s, Palette.Index, "hall")) items.Add(new DrawItem(g.Value, Matrix4x4.identity, 1));
-            var sprite = Forge.Render(items, Palette, View, Style, false, 2);
+            var sprite = Forge.Render(items, Palette, View, Style, Layers.Solid, 2);
             foreach (var it in items) UnityEngine.Object.Destroy(it.Mesh);
             return sprite;
         });

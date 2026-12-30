@@ -84,6 +84,7 @@ namespace CarForge.Lab
         public RenderTexture Color, Depth;
         public int Width, Height;
         public Vector2Int Pivot; // anchor pixel measured from the bottom-left corner
+        public bool Solid = true, Shadow = true; // which layers it contains
         public long Bytes => (long)Width * Height * 8;
         public bool Alive => Color != null && Color.IsCreated();
         public void Release()
@@ -101,6 +102,20 @@ namespace CarForge.Lab
             RenderTexture.active = old;
             return t;
         }
+    }
+
+    [Flags] public enum Layers { Solid = 1, Shadow = 2, Both = 3 }
+
+    /// <summary>How a placed sprite is shown. The default value shows it unchanged.</summary>
+    public struct Look
+    {
+        public Color Tint;
+        public float Threshold; public bool Below;   // dither dissolve
+        public float Height; public int Side;        // 1 keeps pixels below Height metres, -1 those above
+        public static Look In(float t) => new Look { Threshold = Mathf.Clamp01(t), Below = true };
+        public static Look Out(float t) => new Look { Threshold = Mathf.Clamp01(t) };
+        public static Look Cut(float height, bool below) => new Look { Height = height, Side = below ? 1 : -1 };
+        public Look With(Color tint) { var l = this; l.Tint = tint; return l; }
     }
 
     public struct DrawItem
@@ -125,7 +140,13 @@ namespace CarForge.Lab
             IdVP = Shader.PropertyToID("_SpriteVP"), IdLightVP = Shader.PropertyToID("_LightVP"),
             IdSurf = Shader.PropertyToID("_Surf"), IdInfo = Shader.PropertyToID("_Info"), IdDepth = Shader.PropertyToID("_DepthTex"),
             IdSpriteCol = Shader.PropertyToID("_SpriteCol"), IdSpriteDepth = Shader.PropertyToID("_SpriteDepth"), IdRect = Shader.PropertyToID("_Rect"),
-            IdTexSize = Shader.PropertyToID("_TexSize"), IdAnchor = Shader.PropertyToID("_AnchorDepth"), IdTint = Shader.PropertyToID("_Tint");
+            IdTexSize = Shader.PropertyToID("_TexSize"), IdAnchor = Shader.PropertyToID("_AnchorDepth"), IdTint = Shader.PropertyToID("_Tint"),
+            IdFade = Shader.PropertyToID("_Fade"), IdCut = Shader.PropertyToID("_Cut"), IdPivot = Shader.PropertyToID("_Anchor"),
+            IdCanvasZ = Shader.PropertyToID("_CanvasZ"), IdGlow = Shader.PropertyToID("_Glow"), IdGlowCol = Shader.PropertyToID("_GlowCol");
+        const float SprayBand = 0.24f; // metres over which fresh paint is dithered into primer
+
+        /// <summary>Direction the light travels in, shared by sprite shading and moving shadows.</summary>
+        public static Vector3 LightDir(ViewMode view, SpriteStyle style) => Quaternion.Euler(style.LightHeight, view.Yaw + style.LightAngle, 0) * Vector3.forward;
 
         public SpriteForge(int catcherMaterial)
         {
@@ -155,9 +176,9 @@ namespace CarForge.Lab
         }
 
         /// <summary>Renders the items into a new sprite anchored at the world origin.</summary>
-        public PixelSprite Render(List<DrawItem> items, Palette palette, ViewMode view, SpriteStyle style, bool castShadow = true, int maxSuper = 4)
+        public PixelSprite Render(List<DrawItem> items, Palette palette, ViewMode view, SpriteStyle style, Layers layers = Layers.Both, int maxSuper = 4)
         {
-            float ppm = style.Density;
+            float ppm = style.Density; bool castShadow = (layers & Layers.Shadow) != 0, solid = (layers & Layers.Solid) != 0;
             var light = Quaternion.Euler(style.LightHeight, view.Yaw + style.LightAngle, 0);
             Vector3 ld = light * Vector3.forward, lr = light * Vector3.right, lu = light * Vector3.up;
 
@@ -169,7 +190,7 @@ namespace CarForge.Lab
                 for (int c = 0; c < 8; c++)
                 {
                     var p = it.Matrix.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents, new Vector3((c & 1) * 2 - 1, (c & 2) - 1, (c >> 2) * 2 - 1)));
-                    var s = view.Project(p); min = Vector2.Min(min, s); max = Vector2.Max(max, s);
+                    var s = view.Project(p); if (solid) { min = Vector2.Min(min, s); max = Vector2.Max(max, s); }
                     if (castShadow) { s = view.Project(p + ld * (Mathf.Max(0, p.y) / -ld.y)); min = Vector2.Min(min, s); max = Vector2.Max(max, s); }
                     var l = new Vector2(Vector3.Dot(p, lr), Vector3.Dot(p, lu)); lmin = Vector2.Min(lmin, l); lmax = Vector2.Max(lmax, l);
                 }
@@ -193,7 +214,7 @@ namespace CarForge.Lab
             var r0 = Temp(w, h, RenderTextureFormat.ARGB32); var r1 = Temp(w, h, RenderTextureFormat.ARGBHalf); var r2 = Temp(w, h, RenderTextureFormat.RFloat);
             var sprite = new PixelSprite
             {
-                Width = w, Height = h, Pivot = new Vector2Int(-x0, -y0),
+                Width = w, Height = h, Pivot = new Vector2Int(-x0, -y0), Solid = solid, Shadow = castShadow,
                 Color = Keep(w, h, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB),
                 Depth = Keep(w, h, RenderTextureFormat.RFloat, RenderTextureReadWrite.Linear)
             };
@@ -216,7 +237,7 @@ namespace CarForge.Lab
             cmd.SetGlobalTexture("_ShadowMap", shadow);
             cmd.SetRenderTarget(new RenderTargetIdentifier[] { g0, g1, g2 }, g0);
             cmd.ClearRenderTarget(true, true, Color.clear, 1);
-            foreach (var it in items) Draw(it, 1);
+            if (solid) foreach (var it in items) Draw(it, 1);
             if (castShadow) Draw(new DrawItem(ground, Matrix4x4.Scale(new Vector3(60, 1, 60)), 0), 1);
 
             block.Clear();
@@ -257,36 +278,59 @@ namespace CarForge.Lab
 
         // ------------------------------------------------------------ composition
 
-        struct Placed { public PixelSprite Sprite; public int X, Y; public float Depth; public Color Tint; }
+        struct Placed { public PixelSprite Sprite; public int X, Y; public float Depth; public Look Look; }
+        struct Light { public Vector4 At; public Color Color; }
+        readonly List<Light> lights = new List<Light>();
         readonly List<Placed> placed = new List<Placed>();
 
         /// <summary>Queues a sprite with its anchor at the given canvas pixel. Order does not matter.</summary>
-        public void Place(PixelSprite s, int x, int y, float depth, Color tint = default)
+        public void Place(PixelSprite s, int x, int y, float depth, Look look = default)
         {
-            if (s != null && s.Alive) placed.Add(new Placed { Sprite = s, X = x - s.Pivot.x, Y = y - s.Pivot.y, Depth = depth, Tint = tint });
+            if (s != null && s.Alive) placed.Add(new Placed { Sprite = s, X = x - s.Pivot.x, Y = y - s.Pivot.y, Depth = depth, Look = look });
         }
+
+        /// <summary>Queues a light for the next Compose: canvas pixel, depth and reach in metres.</summary>
+        public void Glow(float x, float y, float depth, float radius, Color color) => lights.Add(new Light { At = new Vector4(x, y, depth, radius), Color = color });
 
         public int PlacedCount { get; private set; }
 
         /// <summary>Draws everything queued since the last call into the canvas.</summary>
-        public void Compose(RenderTexture canvas, Color background, float depthRange = 240)
+        public void Compose(RenderTexture canvas, RenderTexture canvasZ, Color background, ViewMode view, float density, float depthRange = 240)
         {
             cmd.Clear();
-            cmd.SetRenderTarget(canvas);
+            cmd.SetRenderTarget(new RenderTargetIdentifier[] { canvas, canvasZ }, canvas);
             cmd.ClearRenderTarget(true, true, background, 1);
             cmd.SetGlobalMatrix(IdVP, GL.GetGPUProjectionMatrix(Matrix4x4.Ortho(0, canvas.width, 0, canvas.height, -1, 1), true));
             cmd.SetGlobalFloat("_DepthRange", depthRange);
             for (int pass = 4; pass <= 5; pass++)
                 foreach (var p in placed)
                 {
+                    if (pass == 4 ? !p.Sprite.Solid : !p.Sprite.Shadow) continue;
                     if (p.X >= canvas.width || p.Y >= canvas.height || p.X + p.Sprite.Width <= 0 || p.Y + p.Sprite.Height <= 0) continue;
                     block.Clear();
                     block.SetTexture(IdSpriteCol, p.Sprite.Color); block.SetTexture(IdSpriteDepth, p.Sprite.Depth);
                     block.SetVector(IdRect, new Vector4(p.X, p.Y, p.Sprite.Width, p.Sprite.Height));
                     block.SetVector(IdTexSize, new Vector4(p.Sprite.Width, p.Sprite.Height));
-                    block.SetFloat(IdAnchor, p.Depth); block.SetColor(IdTint, p.Tint);
+                    block.SetFloat(IdAnchor, p.Depth); block.SetColor(IdTint, p.Look.Tint);
+                    block.SetVector(IdFade, new Vector4(p.Look.Threshold, p.Look.Below ? 1 : 0));
+                    block.SetVector(IdCut, new Vector4(p.Look.Height, p.Look.Side, SprayBand, 1 / density));
+                    block.SetVector(IdPivot, new Vector4(p.Sprite.Pivot.x, p.Sprite.Pivot.y, view.Up.y, view.Forward.y));
                     cmd.DrawProcedural(Matrix4x4.identity, mat, pass, MeshTopology.Triangles, 6, 1, block);
                 }
+            if (lights.Count > 0)
+            {
+                cmd.SetRenderTarget(canvas);
+                cmd.SetGlobalTexture(IdCanvasZ, canvasZ); cmd.SetGlobalFloat("_Density", density);
+                foreach (var l in lights)
+                {
+                    float r = Mathf.Ceil(l.At.w * density);
+                    block.Clear();
+                    block.SetVector(IdRect, new Vector4(Mathf.Floor(l.At.x) - r, Mathf.Floor(l.At.y) - r, 2 * r, 2 * r));
+                    block.SetVector(IdGlow, l.At); block.SetVector(IdGlowCol, l.Color);
+                    cmd.DrawProcedural(Matrix4x4.identity, mat, 6, MeshTopology.Triangles, 6, 1, block);
+                }
+                lights.Clear();
+            }
             Graphics.ExecuteCommandBuffer(cmd);
             PlacedCount = placed.Count;
             placed.Clear();

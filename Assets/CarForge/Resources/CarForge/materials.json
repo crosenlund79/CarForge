@@ -36,5 +36,10 @@
   { "name": "spark",    "hex": "FFE07A", "kind": 3, "priority": 2.5 },
   { "name": "green",    "hex": "4FA85A", "gloss": 0.2 },
   { "name": "primer",   "hex": "9B6A58" },
+  { "name": "wpaint",   "hex": "E8DCC0", "gloss": 0.55 },
+  { "name": "wpaint2",  "hex": "8E2430", "gloss": 0.55 },
+  { "name": "weld",     "hex": "F4FAFF", "kind": 3, "priority": 2.5 },
+  { "name": "ember",    "hex": "FF7414", "kind": 3, "gloss": 0.78, "priority": 2.2 },
+  { "name": "carton",   "hex": "C9A26C", "noise": 0.05 },
   { "name": "catcher",  "hex": "000000", "kind": 4 }
 ] }

@@ -48,16 +48,47 @@ namespace CarForge.Lab
             App.SetView(false); yield return Shot("factory_topdown");
             App.SetZoom(1); yield return Shot("factory_topdown_far");
             App.SetView(true); yield return Shot("factory_iso_far"); App.SetZoom(2);
+            yield return Refinements();
             App.ToggleDev(); yield return Shot("dev");
             App.ToggleDev();
 
+            for (float w = Time.realtimeSinceStartup; Time.realtimeSinceStartup - w < 12;) yield return null; // every sprite of the line in use
+            int missesBefore = App.Content.Cache.Misses;
             float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount; QualitySettings.vSyncCount = 0;
             while (Time.realtimeSinceStartup - t0 < 4) yield return null;
-            log.AppendLine($"Factory frame rate, no vsync: {(Time.frameCount - f0) / (Time.realtimeSinceStartup - t0):0} fps; cache {App.Content.Cache.Count} sprites, {App.Content.Cache.Bytes / 1048576f:0.0} MB, hits {App.Content.Cache.Hits}, generated {App.Content.Cache.Misses}, mean {App.Content.Cache.TotalMs / Mathf.Max(1, App.Content.Cache.Misses):0.00} ms CPU");
-            foreach (int d in new[] { 16, 32, 64 }) { App.Content.Style.Density = d; log.AppendLine(App.Benchmark(24)); }
+            log.AppendLine($"Factory frame rate, no vsync: {(Time.frameCount - f0) / (Time.realtimeSinceStartup - t0):0} fps; cache {App.Content.Cache.Count} sprites, {App.Content.Cache.Bytes / 1048576f:0.0} MB, hits {App.Content.Cache.Hits}, generated {App.Content.Cache.Misses}, new in the last 4 s {App.Content.Cache.Misses - missesBefore}, mean {App.Content.Cache.TotalMs / Mathf.Max(1, App.Content.Cache.Misses):0.00} ms CPU");
+            foreach (int d in new[] { 16, 32, 64 }) { App.SetDensity(d); log.AppendLine(App.Benchmark(24)); }
             log.AppendLine($"Warnings and errors: {errors}");
             File.WriteAllText(Path.Combine(dir, "report.txt"), log.ToString());
             Application.Quit(errors > 0 ? 1 : 0);
+        }
+
+        /// <summary>Freezes the line at set points of every station's cycle, and switches density without disturbing anything.</summary>
+        IEnumerator Refinements()
+        {
+            var f = App.FactoryScreen; var sim = f.Sim;
+            while (true) { bool full = true; foreach (var s in sim.Stations) full &= s.Unit != null; if (full) break; sim.Tick(); }
+            sim.Running = false; App.SetZoom(3);
+            foreach (bool iso in new[] { true, false })
+            {
+                App.SetView(iso);
+                foreach (float p in new[] { 0.09f, 0.2f, 0.35f, 0.5f, 0.65f, 0.8f, 0.93f })
+                {
+                    foreach (var s in sim.Stations) { s.Progress = p; if (s.Def.Out >= 0) s.Unit.State = (AssemblyState)Mathf.Max(0, s.Def.In); }
+                    foreach (int k in new[] { 0, 1, 2, 3, 4 }) { f.LookAt(sim.Stations[k]); yield return Crop($"step_{(iso ? "iso" : "top")}_{sim.Stations[k].Def.id}_{Mathf.RoundToInt(p * 100):00}"); }
+                }
+            }
+            App.SetView(true); App.SetZoom(2); f.LookAt(sim.Stations[1]); yield return Wait(3);
+            string State() { var b = new StringBuilder(App.Current.Key + App.Stage.Scale.ToString("0.00") + (App.Stage.Centre * 100).ToString("0") + sim.Time + "/" + sim.Produced); foreach (var s in sim.Stations) b.Append($"|{s.X},{s.Z},{s.Dir},{s.Progress},{s.Unit?.Id}"); return b.ToString(); }
+            string before = State(); var clock = new System.Diagnostics.Stopwatch();
+            foreach (int d in new[] { 16, 24, 48, 32 })
+            {
+                clock.Restart(); App.SetDensity(d); yield return null; yield return null; float ms = (float)clock.Elapsed.TotalMilliseconds;
+                yield return Shot("density_" + d); Expect(State() == before, $"density {d} leaves design, layout, camera, zoom and production alone");
+                log.AppendLine($"Density {d}: factory redrawn in {ms:0} ms, cache {App.Content.Cache.Bytes / 1048576f:0} MB");
+            }
+            App.SetMode(LabApp.Mode.Workshop); foreach (int d in new[] { 16, 24, 48, 32 }) { App.SetDensity(d); yield return Shot("workshop_density_" + d); }
+            App.SetMode(LabApp.Mode.Factory); sim.Running = true;
         }
 
         // ------------------------------------------------------------ real input through a virtual mouse and keyboard
@@ -167,6 +198,15 @@ namespace CarForge.Lab
         void Expect(bool ok, string what) { if (ok) return; errors++; log.AppendLine("FAILED: " + what); }
 
         IEnumerator Wait(int frames) { for (int i = 0; i < frames; i++) yield return null; }
+
+        /// <summary>Middle of the screen only, as a small file.</summary>
+        IEnumerator Crop(string name)
+        {
+            yield return Wait(2); yield return new WaitForEndOfFrame();
+            int w = Mathf.Min(720, Screen.width), h = Mathf.Min(640, Screen.height); var t = new Texture2D(w, h, TextureFormat.RGB24, false);
+            t.ReadPixels(new Rect((Screen.width - w) / 2, (Screen.height - h) / 2, w, h), 0, 0); t.Apply();
+            File.WriteAllBytes(Path.Combine(dir, name + ".jpg"), t.EncodeToJPG(92)); Destroy(t);
+        }
 
         IEnumerator Shot(string name)
         {
