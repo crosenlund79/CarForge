@@ -1,0 +1,997 @@
+{
+ "startYear": 1908,
+ "startMonth": 3,
+ "cash": 2600,
+ "ticksPerDay": 60,
+ "moveSpeed": 3.6,
+ "components": [
+  {
+   "id": "ch08l",
+   "cost": 95,
+   "weight": 180,
+   "work": 0.9,
+   "tip": "Light and cheap. Made for small engines",
+   "hp": 0,
+   "rated": 14,
+   "reliability": 0,
+   "comfort": 0.0,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "ch08t",
+   "cost": 150,
+   "weight": 260,
+   "work": 1.0,
+   "tip": "Room for a second row of seats",
+   "hp": 0,
+   "rated": 26,
+   "reliability": 0,
+   "comfort": 0.05,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "ch08h",
+   "cost": 215,
+   "weight": 310,
+   "work": 1.1,
+   "tip": "Strong enough for the largest engines and rides better",
+   "hp": 0,
+   "rated": 45,
+   "reliability": 0,
+   "comfort": 0.1,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "fr08k",
+   "cost": 24,
+   "weight": 30,
+   "work": 0.7,
+   "tip": "No bonnet at all: the engine sits under the seat, so only the shortest fits",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.02,
+   "room": 0
+  },
+  {
+   "id": "fr08b",
+   "cost": 42,
+   "weight": 55,
+   "work": 1.0,
+   "tip": "Plain folded panels",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.08,
+   "room": 0
+  },
+  {
+   "id": "fr08r",
+   "cost": 58,
+   "weight": 62,
+   "work": 1.1,
+   "tip": "Rounded sheet work, a little more to make",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.13,
+   "room": 0
+  },
+  {
+   "id": "fr08l",
+   "cost": 82,
+   "weight": 85,
+   "work": 1.15,
+   "tip": "Room for four cylinders in line",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.2,
+   "room": 0
+  },
+  {
+   "id": "cb08r",
+   "cost": 55,
+   "weight": 60,
+   "work": 0.8,
+   "tip": "One bench in the open air",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.2,
+   "finish": 0.04,
+   "room": 0.25
+  },
+  {
+   "id": "cb08h",
+   "cost": 88,
+   "weight": 80,
+   "work": 1.0,
+   "tip": "Keeps the rain off",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.36,
+   "finish": 0.07,
+   "room": 0.28
+  },
+  {
+   "id": "cb08d",
+   "cost": 215,
+   "weight": 170,
+   "work": 1.6,
+   "tip": "Closed and dry: a bodybuilder's job",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.54,
+   "finish": 0.14,
+   "room": 0.3
+  },
+  {
+   "id": "cb08t",
+   "cost": 115,
+   "weight": 140,
+   "work": 1.1,
+   "tip": "Two rows for the whole family",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.42,
+   "finish": 0.1,
+   "room": 0.75
+  },
+  {
+   "id": "cb08c",
+   "cost": 170,
+   "weight": 165,
+   "work": 1.3,
+   "tip": "Weather protection for five",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.5,
+   "finish": 0.12,
+   "room": 0.8
+  },
+  {
+   "id": "cb08l",
+   "cost": 330,
+   "weight": 290,
+   "work": 2.0,
+   "tip": "The chauffeur sits outside, the owner does not",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.64,
+   "finish": 0.17,
+   "room": 0.78
+  },
+  {
+   "id": "rr08d",
+   "cost": 20,
+   "weight": 25,
+   "work": 0.7,
+   "tip": "A lid over the axle",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.02,
+   "room": 0.02
+  },
+  {
+   "id": "rr08r",
+   "cost": 40,
+   "weight": 35,
+   "work": 1.0,
+   "tip": "Beaten panels that finish the line of the body",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.09,
+   "room": 0.04
+  },
+  {
+   "id": "rr08k",
+   "cost": 46,
+   "weight": 45,
+   "work": 1.0,
+   "tip": "A leather trunk for long journeys",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.03,
+   "finish": 0.07,
+   "room": 0.12
+  },
+  {
+   "id": "rr08p",
+   "cost": 42,
+   "weight": 60,
+   "work": 1.0,
+   "tip": "Carries samples, tools or deliveries",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.0,
+   "room": 0.3
+  },
+  {
+   "id": "en08s",
+   "cost": 75,
+   "weight": 85,
+   "work": 0.7,
+   "tip": "Simple and hard to kill, but slow",
+   "hp": 7,
+   "rated": 0,
+   "reliability": 0.82,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "en08t",
+   "cost": 125,
+   "weight": 125,
+   "work": 0.9,
+   "tip": "Lively in a light car",
+   "hp": 12,
+   "rated": 0,
+   "reliability": 0.76,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "en08f",
+   "cost": 205,
+   "weight": 180,
+   "work": 1.1,
+   "tip": "Smooth, proven and dearer",
+   "hp": 20,
+   "rated": 0,
+   "reliability": 0.8,
+   "comfort": 0.05,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "en08g",
+   "cost": 365,
+   "weight": 275,
+   "work": 1.4,
+   "tip": "Fast. Highly strung in a weak frame",
+   "hp": 36,
+   "rated": 0,
+   "reliability": 0.7,
+   "comfort": 0.03,
+   "finish": 0.06,
+   "room": 0
+  },
+  {
+   "id": "gr08p",
+   "cost": 14,
+   "weight": 12,
+   "work": 0.8,
+   "tip": "A bent pipe. It works",
+   "hp": 0,
+   "rated": 0,
+   "reliability": -0.03,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "gr08t",
+   "cost": 24,
+   "weight": 18,
+   "work": 0.9,
+   "tip": "Cools properly on hills",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.01,
+   "comfort": 0,
+   "finish": 0.03,
+   "room": 0
+  },
+  {
+   "id": "gr08b",
+   "cost": 40,
+   "weight": 24,
+   "work": 1.1,
+   "tip": "The face of an expensive motor car",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0,
+   "finish": 0.13,
+   "room": 0
+  },
+  {
+   "id": "lp08o",
+   "cost": 12,
+   "weight": 6,
+   "work": 0.8,
+   "tip": "Enough to be seen by",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.01,
+   "room": 0
+  },
+  {
+   "id": "lp08a",
+   "cost": 36,
+   "weight": 12,
+   "work": 1.0,
+   "tip": "Bright enough to drive at night",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.03,
+   "finish": 0.08,
+   "room": 0
+  },
+  {
+   "id": "bp08i",
+   "cost": 6,
+   "weight": 6,
+   "work": 0.6,
+   "tip": "The bare frame ends",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "bp08b",
+   "cost": 22,
+   "weight": 14,
+   "work": 0.8,
+   "tip": "Handsome, and saves the lamps in town",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.05,
+   "room": 0
+  },
+  {
+   "id": "wh08a",
+   "cost": 44,
+   "weight": 60,
+   "work": 1.0,
+   "tip": "Cheap and strong",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.01,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0
+  },
+  {
+   "id": "wh08w",
+   "cost": 62,
+   "weight": 42,
+   "work": 1.2,
+   "tip": "Light and lively, needs care",
+   "hp": 0,
+   "rated": 0,
+   "reliability": -0.02,
+   "comfort": 0.04,
+   "finish": 0.05,
+   "room": 0
+  },
+  {
+   "id": "wh08l",
+   "cost": 78,
+   "weight": 72,
+   "work": 1.2,
+   "tip": "Roll over ruts and look the part",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.08,
+   "finish": 0.09,
+   "room": 0
+  }
+ ],
+ "halls": [
+  {
+   "name": "Garage",
+   "width": 10,
+   "depth": 6,
+   "cost": 0,
+   "rent": 25,
+   "floor": "canvas",
+   "tip": "A rented shed behind the house",
+   "dressing": [
+    {
+     "prop": "shelf",
+     "x": 2.3,
+     "z": 11.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 6.4,
+     "z": 11.45,
+     "turn": 0
+    },
+    {
+     "prop": "stove",
+     "x": 9.45,
+     "z": 11.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 13.0,
+     "z": 11.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 18.1,
+     "z": 11.45,
+     "turn": 0
+    },
+    {
+     "prop": "desk",
+     "x": 19.3,
+     "z": 6.5,
+     "turn": 1
+    },
+    {
+     "prop": "oldcrates",
+     "x": 19.15,
+     "z": 3.3,
+     "turn": 1
+    }
+   ]
+  },
+  {
+   "name": "Workshop",
+   "width": 14,
+   "depth": 10,
+   "cost": 1400,
+   "rent": 60,
+   "floor": "wood",
+   "tip": "Room for separate frame, assembly and paint shops",
+   "dressing": [
+    {
+     "prop": "shelf",
+     "x": 2.3,
+     "z": 19.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 6.4,
+     "z": 19.45,
+     "turn": 0
+    },
+    {
+     "prop": "stove",
+     "x": 9.45,
+     "z": 19.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 13.0,
+     "z": 19.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 18.1,
+     "z": 19.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 22.2,
+     "z": 19.45,
+     "turn": 0
+    },
+    {
+     "prop": "desk",
+     "x": 27.3,
+     "z": 14.5,
+     "turn": 1
+    },
+    {
+     "prop": "oldcrates",
+     "x": 27.15,
+     "z": 11.3,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 27.45,
+     "z": 7.6,
+     "turn": 1
+    },
+    {
+     "prop": "oilcans",
+     "x": 27.35,
+     "z": 4.05,
+     "turn": 1
+    }
+   ]
+  },
+  {
+   "name": "Works",
+   "width": 20,
+   "depth": 12,
+   "cost": 3600,
+   "rent": 130,
+   "floor": "concrete",
+   "tip": "Room for a full line of specialised shops",
+   "dressing": [
+    {
+     "prop": "shelf",
+     "x": 2.3,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 6.4,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "stove",
+     "x": 9.45,
+     "z": 23.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 13.0,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 18.1,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 22.2,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "oldcrates",
+     "x": 25.6,
+     "z": 23.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 29.5,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 34.6,
+     "z": 23.45,
+     "turn": 0
+    },
+    {
+     "prop": "desk",
+     "x": 39.3,
+     "z": 18.5,
+     "turn": 1
+    },
+    {
+     "prop": "oldcrates",
+     "x": 39.15,
+     "z": 15.3,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 39.45,
+     "z": 11.6,
+     "turn": 1
+    },
+    {
+     "prop": "oilcans",
+     "x": 39.35,
+     "z": 8.05,
+     "turn": 1
+    },
+    {
+     "prop": "bench8",
+     "x": 39.45,
+     "z": 5.0,
+     "turn": 1
+    },
+    {
+     "prop": "coal",
+     "x": 39.2,
+     "z": 1.85,
+     "turn": 1
+    }
+   ]
+  },
+  {
+   "name": "Factory",
+   "width": 26,
+   "depth": 16,
+   "cost": 8500,
+   "rent": 260,
+   "floor": "concrete",
+   "tip": "Room for parallel lines",
+   "dressing": [
+    {
+     "prop": "shelf",
+     "x": 2.3,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 6.4,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "stove",
+     "x": 9.45,
+     "z": 31.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 13.0,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 18.1,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 22.2,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "oldcrates",
+     "x": 25.6,
+     "z": 31.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 29.5,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 34.6,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 39.2,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 43.3,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "stove",
+     "x": 46.35,
+     "z": 31.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 49.9,
+     "z": 31.45,
+     "turn": 0
+    },
+    {
+     "prop": "desk",
+     "x": 51.3,
+     "z": 26.5,
+     "turn": 1
+    },
+    {
+     "prop": "oldcrates",
+     "x": 51.15,
+     "z": 23.3,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 51.45,
+     "z": 19.6,
+     "turn": 1
+    },
+    {
+     "prop": "oilcans",
+     "x": 51.35,
+     "z": 16.05,
+     "turn": 1
+    },
+    {
+     "prop": "bench8",
+     "x": 51.45,
+     "z": 13.0,
+     "turn": 1
+    },
+    {
+     "prop": "coal",
+     "x": 51.2,
+     "z": 9.85,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 51.45,
+     "z": 6.2,
+     "turn": 1
+    }
+   ]
+  }
+ ],
+ "grades": [
+  {
+   "name": "Economy",
+   "tip": "Cheapest supplier. Wears out sooner",
+   "cost": 0.8,
+   "reliability": -0.13,
+   "finish": -0.08,
+   "comfort": -0.05,
+   "work": 0.95,
+   "faults": 1.35
+  },
+  {
+   "name": "Standard",
+   "tip": "Sound trade quality",
+   "cost": 1.0,
+   "reliability": 0,
+   "finish": 0,
+   "comfort": 0,
+   "work": 1.0,
+   "faults": 1.0
+  },
+  {
+   "name": "Fine",
+   "tip": "Selected materials, closely fitted",
+   "cost": 1.3,
+   "reliability": 0.07,
+   "finish": 0.15,
+   "comfort": 0.08,
+   "work": 1.15,
+   "faults": 0.8
+  }
+ ],
+ "tests": [
+  {
+   "name": "Drawing board only",
+   "tip": "Straight into production. Teething troubles go to the customers",
+   "days": 4,
+   "cost": 40,
+   "reliability": -0.08
+  },
+  {
+   "name": "Road trials",
+   "tip": "Two weeks on country roads",
+   "days": 8,
+   "cost": 130,
+   "reliability": 0
+  },
+  {
+   "name": "Endurance trials",
+   "tip": "Drive it until it breaks, then mend the design",
+   "days": 26,
+   "cost": 320,
+   "reliability": 0.07
+  }
+ ],
+ "paces": [
+  {
+   "name": "Careful",
+   "tip": "Slower, with fewer mistakes",
+   "speed": 0.82,
+   "faults": 0.55
+  },
+  {
+   "name": "Normal",
+   "tip": "A fair day's work",
+   "speed": 1.0,
+   "faults": 1.0
+  },
+  {
+   "name": "Rushed",
+   "tip": "Faster, with twice the mistakes",
+   "speed": 1.22,
+   "faults": 2.0
+  }
+ ],
+ "segments": [
+  {
+   "id": "thrift",
+   "name": "Thrifty buyers",
+   "icon": "purse",
+   "tip": "Farmers and shopkeepers buying their first motor car. Price first, then whether it keeps running",
+   "buyers": 17,
+   "growth": 0.026,
+   "budget": 640,
+   "sense": 6.4,
+   "want": 0.36,
+   "reliability": 0.4,
+   "performance": 0.1,
+   "comfort": 0.1,
+   "finish": 0.05,
+   "room": 0.35
+  },
+  {
+   "id": "trade",
+   "name": "Doctors and trades",
+   "icon": "bag",
+   "tip": "They earn a living with it, so it must start every morning",
+   "buyers": 11,
+   "growth": 0.02,
+   "budget": 1050,
+   "sense": 5.0,
+   "want": 0.45,
+   "reliability": 0.42,
+   "performance": 0.18,
+   "comfort": 0.17,
+   "finish": 0.08,
+   "room": 0.15
+  },
+  {
+   "id": "wealth",
+   "name": "Well-to-do",
+   "icon": "hat",
+   "tip": "Comfort, finish and speed. A low price does not impress them",
+   "buyers": 7,
+   "growth": 0.016,
+   "budget": 2500,
+   "sense": 4.6,
+   "want": 0.6,
+   "reliability": 0.15,
+   "performance": 0.22,
+   "comfort": 0.3,
+   "finish": 0.28,
+   "room": 0.05
+  }
+ ],
+ "rivals": [
+  {
+   "id": "harrow",
+   "name": "Harrow & Sons",
+   "motto": "Motors for everyman",
+   "color": "B8642C",
+   "cash": 2600,
+   "capacity": 5,
+   "lean": 0,
+   "grades": [
+    0,
+    1
+   ],
+   "names": [
+    "Plover",
+    "Wren",
+    "Swift",
+    "Lark",
+    "Starling",
+    "Rook"
+   ],
+   "modules": [
+    "ch08l",
+    "fr08b",
+    "cb08r",
+    "rr08d",
+    "en08s",
+    "gr08t",
+    "lp08o",
+    "bp08i",
+    "wh08a"
+   ],
+   "paint": "black",
+   "paint2": "black"
+  },
+  {
+   "id": "belmont",
+   "name": "Belmont Carriage Company",
+   "motto": "Coachbuilders since 1871",
+   "color": "6E3A6E",
+   "cash": 6500,
+   "capacity": 3,
+   "lean": 2,
+   "grades": [
+    1,
+    2
+   ],
+   "names": [
+    "Regent",
+    "Consul",
+    "Sovereign",
+    "Ambassador",
+    "Chancellor",
+    "Viceroy"
+   ],
+   "modules": [
+    "ch08h",
+    "fr08l",
+    "cb08c",
+    "rr08r",
+    "en08f",
+    "gr08b",
+    "lp08a",
+    "bp08b",
+    "wh08l"
+   ],
+   "paint": "maroon",
+   "paint2": "black"
+  }
+ ],
+ "people": [
+  "Ada Marsh",
+  "Tom Birch",
+  "Will Garrow",
+  "Ned Pike",
+  "Rose Calder",
+  "Ivor Lund",
+  "Sam Tully",
+  "Edith Frome",
+  "Jack Orrin",
+  "Bert Sallow",
+  "Maud Hollis",
+  "Frank Weir",
+  "Percy Dunn",
+  "Clara Voss",
+  "Hugh Tamar",
+  "Olive Reed",
+  "Alf Bramble",
+  "George Nash",
+  "Nell Archer",
+  "Walt Kemp",
+  "Dora Finch",
+  "Amos Quill",
+  "Harry Stroud",
+  "Ida Lowe",
+  "Joe Cutler",
+  "Mabel Thorne",
+  "Reg Hobb",
+  "Stan Eddy",
+  "Vera Lyle",
+  "Oscar Penn"
+ ]
+}

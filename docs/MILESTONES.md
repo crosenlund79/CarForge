@@ -5,17 +5,16 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 ## Current
 
-### M000 - Visual Lab
-- Status: Delivered 2026-12-30 with the commissioned visual refinements, awaiting owner testing (original lab approved by the owner 2026-12-30)
+### M001 - From Garage to Factory
+- Status: Delivered 2026-12-30, awaiting owner playtest (approved by the owner 2026-12-30)
 - Target version: 0.1.0, set when the owner accepts
-- Scope: modular vehicle construction (1930s/1950s/1970s), 3D-to-2D sprite generation with developer controls and cache, switchable isometric / angled top-down presentation, small interactive production line, icon-first interface, technical assessment.
-- Out of scope: corporate simulation, finance, markets, competitor AI, campaign, research; proprietary engine development and production, era-specific equipment/staffing progression and real office/storage systems; Unity version or render pipeline changes.
-- Acceptance (owner tests): build and randomise vehicles; compare both views and densities; run, edit and unblock the factory line; see `docs/M000_VISUAL_LAB.md`.
-- Owner review findings (2026-12-30): approves the existing pixel-art direction and keeping both projections (future Planning/Live roles). Density remains undecided. Requested limited final visual refinements are recorded in [M000_VISUAL_LAB.md](M000_VISUAL_LAB.md#owner-review-and-final-m000-refinements-2026-12-30): density selector in operating views, five progress-driven station effects, decorative storage/clutter. Implemented under the owner's refinement commission (2026-12-30); see the handover. M000 is not yet Accepted and M001 is not activated.
+- Scope: complete playable vertical slice, 1908 onwards. Main menu, new company, design, purchasing, production, workforce, one regional market with three buyer groups, two autonomous rivals, reliability consequences, period newspaper, financial reports, save and load. Factory Planning and Live at 24 px/m, design workshop at 32 px/m; the Visual Lab stays available from the main menu.
+- Out of scope (directions preserved, not started): own engine development, component manufacturing, later eras and automation, international markets, visual offices, R&D, hybrid/electric/hydrogen, detailed recalls and investigations, later-era media.
+- Acceptance (owner tests): the loop design > buy > configure > build > sell > review > reinvest for 30-60 minutes; both an affordable and an expensive strategy; checklist in [M001_GARAGE_TO_FACTORY.md](M001_GARAGE_TO_FACTORY.md#playtest-checklist).
 - Build required: yes (Win64)
 
 <!-- Template - copy above this comment when a milestone is approved:
-### M001 - <title>
+### M002 - <title>
 - Status: Approved (YYYY-MM-DD)
 - Target version: 0.1.0
 - Scope:
@@ -28,3 +27,4 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 | ID | Title | Status | Version | Date | Notes |
 | --- | --- | --- | --- | --- | --- |
+| M000 | Visual Lab | Accepted | - | 2026-12-30 | Owner accepted the refined lab and approved the visual direction. Commit `18d796c`, branch `m000-visual-lab`. Handover: [M000_VISUAL_LAB.md](M000_VISUAL_LAB.md) |

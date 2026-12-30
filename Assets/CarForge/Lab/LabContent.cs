@@ -23,11 +23,15 @@ namespace CarForge.Lab
         readonly Palette works; // stations and stock: loose body parts are still in primer
         readonly Dictionary<string, Dictionary<string, Mesh>> meshes = new Dictionary<string, Dictionary<string, Mesh>>();
 
-        public LabContent()
+        /// <summary>True for the pioneering era: timber tracks pushed by hand instead of powered conveyors.</summary>
+        public readonly bool Manual;
+
+        public LabContent(string vehicles = "vehicles", string factory = "factory", bool manual = false)
         {
+            Manual = manual;
             Palette = new Palette(Load<MaterialFile>("materials").materials);
-            Catalog = new Catalog(Load<CatalogData>("vehicles"));
-            Factory = Load<FactoryData>("factory");
+            Catalog = new Catalog(Load<CatalogData>(vehicles));
+            Factory = Load<FactoryData>(factory);
             FactorySim.Prepare(Factory);
             foreach (var r in Factory.rigs) rigs[r.id] = r;
             foreach (var p in Factory.props) props[p.id] = p;
@@ -36,7 +40,7 @@ namespace CarForge.Lab
             Forge = new SpriteForge(Palette.Index("catcher"));
         }
 
-        static T Load<T>(string name)
+        public static T Load<T>(string name)
         {
             var text = Resources.Load<TextAsset>("CarForge/" + name);
             if (text == null) throw new InvalidOperationException("Missing content file " + name);
@@ -317,17 +321,17 @@ namespace CarForge.Lab
         {
             var state = d.Out < 0 ? AssemblyState.Finished : (AssemblyState)d.Out;
             var items = StationItems(d, 270); var turn = Matrix4x4.Rotate(Quaternion.Euler(0, 270, 0));
-            StationShow.Rigs(d.id, 0, 0, Typical, (id, at, yaw) => { if (id != "cable") AddRig(items, id, turn * Matrix4x4.TRS(at, Quaternion.Euler(0, yaw, 0), Vector3.one), 29); });
+            foreach (var op in d.work.Length > 0 ? d.work : new[] { d.id }) StationShow.Rigs(op, 0, 0, Typical, (id, at, yaw) => { if (id != "cable") AddRig(items, id, turn * Matrix4x4.TRS(at, Quaternion.Euler(0, yaw, 0), Vector3.one), 29); });
             foreach (var g in Meshes("belt3", new[] { "box belt s=1.92,0.08,6 at=0,0.04,0", "box steel s=0.10,0.16,6 at=0.98,0.08,0 mirror" }))
                 items.Add(new DrawItem(g.Value, Matrix4x4.Rotate(Quaternion.Euler(0, 270, 0)), 30));
             foreach (var it in VehicleItems(v, state, 270)) items.Add(new DrawItem(it.Mesh, Matrix4x4.Translate(Vector3.up * 0.1f) * it.Matrix, it.Part + 30));
             return Fitted(items, VehiclePalette(v, state), ViewMode.Isometric, size);
         }
 
-        public PixelSprite Worker(float heading, int frame) => Cache.Get($"w|{heading:0}|{frame}|{LookKey}", () =>
+        public PixelSprite Worker(float heading, int frame, bool founder = false) => Cache.Get($"w|{heading:0}|{frame}|{founder}|{LookKey}", () =>
         {
             var items = new List<DrawItem>();
-            AddParts(items, "worker", Factory.worker, Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0)), frame / 4f, 1);
+            AddParts(items, founder ? "founder" : "worker", founder ? Factory.founder : Factory.worker, Matrix4x4.Rotate(Quaternion.Euler(0, heading, 0)), frame / 4f, 1);
             return Forge.Render(items, Palette, View, Style);
         });
 
@@ -336,18 +340,37 @@ namespace CarForge.Lab
             "box belt s=1.92,0.08,2.06 at=0,0.04,0", "box steel s=0.10,0.16,2.06 at=0.98,0.08,0 mirror",
             "beam hazard a=-0.40,0.105,-0.08 to=0,0.105,0.12 s=0.10,0.02 mirror"
         };
+        static readonly string[] TrackShapes = { "box oak s=1.50,0.05,0.22 at=0,0.025,-0.75 rep=4,0,0,0.5", "box iron s=0.09,0.09,2.02 at=0.40,0.075,0 mirror" };
+        static readonly string[] TrackTurn = { "lathe wood p=0.0,0.98;0.07,0.98;0.07,0 seg=20 rot=0,0,90", "lathe iron p=0.071,0.95;0.09,0.95;0.09,0.88;0.071,0.88 seg=20 rot=0,0,90", "box iron s=0.09,0.05,1.7 at=0.40,0.09,0 mirror", "box iron s=1.7,0.05,0.09 at=0,0.09,0.40 rep=2,0,0,-0.80" };
+
+        /// <summary>Planning overlay: direction of travel.</summary>
+        public PixelSprite Arrow(int dir) => Cache.Get($"arrow|{dir}|{LookKey}", () =>
+        {
+            var items = new List<DrawItem>(); foreach (var g in Meshes("arrow", new[] { "beam light a=-0.50,0.30,-0.30 to=0,0.30,0.30 s=0.20,0.03 mirror" })) items.Add(new DrawItem(g.Value, Matrix4x4.Rotate(Quaternion.Euler(0, dir * 90, 0)), 1));
+            return Forge.Render(items, Palette, View, Style, Layers.Solid);
+        });
+
+        /// <summary>Planning overlay: the 2 m building grid.</summary>
+        public PixelSprite Grid(int width, int depth) => Cache.Get($"grid|{width}x{depth}|{LookKey}", () =>
+        {
+            float w = width * 2, d = depth * 2, t = Mathf.Max(0.03f, 0.8f / Style.Density); var items = new List<DrawItem>();
+            foreach (var g in Meshes($"grid{width}x{depth}_{Style.Density}", new[] { FormattableString.Invariant($"box white s={w},0.01,{t} at={w / 2},0.012,0 rep={depth + 1},0,0,2"), FormattableString.Invariant($"box white s={t},0.01,{d} at=0,0.012,{d / 2} rep={width + 1},2,0,0") })) items.Add(new DrawItem(g.Value, Matrix4x4.identity, 1));
+            var st = Style.Clone(); st.Outline = st.Inner = 0; return Forge.Render(items, Palette, View, st, Layers.Solid, 2);
+        });
+
         static readonly string[] SlatShapes = { "box slat s=1.80,0.02,0.07 at=0,0.085,-0.90 rep=4,0,0,0.5" };
         static readonly string[] TurnShapes = { "box belt s=2.0,0.08,2.0 at=0,0.04,0", "lathe slat p=0.05,0.86;0.10,0.84;0.10,0.70;0.09,0.68;0.09,0 seg=24 rot=0,0,90", "box belt s=0.10,0.02,1.4 at=-0.35,0.10,0 rep=3,0.35,0,0", "box hazard s=0.14,0.12,0.14 at=0.90,0.06,0.90 mirror", "box hazard s=0.14,0.12,0.14 at=0.90,0.06,-0.90 mirror" };
 
         /// <summary>dir 0-3 = straight belt, 4 = turntable used at corners, merges and splits.</summary>
-        public PixelSprite Belt(int dir, int frame) => Cache.Get($"b|{dir}|{(dir == 4 ? 0 : frame)}|{LookKey}", () =>
+        public PixelSprite Belt(int dir, int frame) => Cache.Get($"b|{dir}|{(dir == 4 || Manual ? 0 : frame)}|{LookKey}", () =>
         {
             var items = new List<DrawItem>();
             var root = Matrix4x4.Rotate(Quaternion.Euler(0, dir == 4 ? 0 : dir * 90, 0));
-            if (dir == 4) foreach (var g in Meshes("turn", TurnShapes)) items.Add(new DrawItem(g.Value, root, 1));
+            if (dir == 4) foreach (var g in Meshes("turn", Manual ? TrackTurn : TurnShapes)) items.Add(new DrawItem(g.Value, root, 1));
             else
             {
-                foreach (var g in Meshes("belt", BeltShapes)) items.Add(new DrawItem(g.Value, root, 1));
+                foreach (var g in Meshes("belt", Manual ? TrackShapes : BeltShapes)) items.Add(new DrawItem(g.Value, root, 1));
+                if (Manual) return Forge.Render(items, Palette, View, Style, Layers.Solid);
                 var slide = Matrix4x4.Translate(new Vector3(0, 0, frame * 0.5f / BeltFrames));
                 foreach (var g in Meshes("slat", SlatShapes)) items.Add(new DrawItem(g.Value, root * slide, 1));
             }
@@ -364,14 +387,15 @@ namespace CarForge.Lab
         });
 
         /// <summary>Whole hall as one sprite, anchored at the grid origin. Only the walls away from the camera are drawn.</summary>
-        public PixelSprite Hall(int width, int depth) => Cache.Get($"hall|{width}x{depth}|{LookKey}", () =>
+        public PixelSprite Hall(int width, int depth, string floor = "concrete") => Cache.Get($"hall|{width}x{depth}|{floor}|{LookKey}", () =>
         {
             float w = width * 2, d = depth * 2;
-            var s = new List<string> { FormattableString.Invariant($"box joint s={w},0.1,{d} at={w / 2},-0.09,{d / 2}") };
+            string seam = floor == "concrete" ? "joint" : "oak", b1 = floor == "wood" ? "wood" : floor, b2 = floor == "concrete" ? "concrete2" : floor == "wood" ? "crate" : floor;
+            var s = new List<string> { FormattableString.Invariant($"box {seam} s={w},0.1,{d} at={w / 2},-0.09,{d / 2}") };
             for (int x = 0; x < width; x++)
             {
-                s.Add(FormattableString.Invariant($"box concrete s=1.95,0.1,1.95 at={x * 2 + 1},-0.05,{(x & 1) * 2 + 1} rep={depth / 2},0,0,4"));
-                s.Add(FormattableString.Invariant($"box concrete2 s=1.95,0.1,1.95 at={x * 2 + 1},-0.05,{3 - (x & 1) * 2} rep={depth / 2},0,0,4"));
+                s.Add(FormattableString.Invariant($"box {b1} s=1.95,0.1,1.95 at={x * 2 + 1},-0.05,{(x & 1) * 2 + 1} rep={depth / 2},0,0,4"));
+                s.Add(FormattableString.Invariant($"box {b2} s=1.95,0.1,1.95 at={x * 2 + 1},-0.05,{3 - (x & 1) * 2} rep={depth / 2},0,0,4"));
             }
             void Wall(float length, float ox, float oz, bool alongX)
             {

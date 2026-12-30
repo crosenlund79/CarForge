@@ -21,9 +21,7 @@ namespace CarForge.Lab
         readonly UnityEngine.UI.RawImage neckIcon;
         Tool tool; StationDef placing; int placeDir = 1; Station selected, connectFrom; string detailKey = "";
         Vector2 pan = new Vector2(float.NaN, 0); int speed = 1, mix; bool panning; float anim;
-        readonly Dictionary<(int, int), int> belts = new Dictionary<(int, int), int>(); // cell -> direction, 4 = turntable
-
-        readonly StationShow show; readonly List<Rect> taken = new List<Rect>(); (int x, int z)? ghost;
+        readonly FloorPainter painter;
 
         class Overlay { public RectTransform Root; public UnityEngine.UI.RawImage Icon; public RectTransform Bar; public UnityEngine.UI.Image BarImage, Frame; public string IconName; }
 
@@ -32,7 +30,7 @@ namespace CarForge.Lab
             this.app = app; content = app.Content;
             root = Ui.Node(app.UiRoot, "Factory"); root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.sizeDelta = Vector2.zero;
             overlay = Ui.Node(root, "StationMarks"); overlay.anchorMin = overlay.anchorMax = overlay.pivot = Vector2.zero;
-            Sim.NextDesign = NextDesign; show = new StationShow(app);
+            Sim.NextDesign = NextDesign; painter = new FloorPainter(content, app.Stage, Sim);
 
             var side = Ui.Box(root, "Stations").Pin(0, 1, 12, -80, 116, 118 * 6 + 14 + 60);
             for (int i = 0; i < content.Factory.stations.Length; i++)
@@ -143,7 +141,7 @@ namespace CarForge.Lab
 
             app.Stage.Centre = content.View.Project(new Vector3(pan.x, 0, pan.y));
             app.Stage.Begin();
-            DrawWorld();
+            painter.Draw(selected, anim);
             Interact(mouse);
             app.Stage.End(new Color(0.03f, 0.034f, 0.05f));
             UpdateMarks(); UpdateStats(); UpdateDetail();
@@ -156,88 +154,7 @@ namespace CarForge.Lab
             pan = new Vector2(Mathf.Clamp(g.x, 0, Width * 2), Mathf.Clamp(g.z, 0, Depth * 2));
         }
 
-        static Vector3 At(int cx, int cz) { var c = FactorySim.Centre(cx, cz); return new Vector3(c.x, 0, c.z); }
-        static Vector3 Fwd(int dir) => new Vector3(FactorySim.DX[dir], 0, FactorySim.DZ[dir]);
-
-        void DrawWorld()
-        {
-            var st = app.Stage;
-            st.Draw(content.Hall(Width, Depth), Vector3.zero);
-            belts.Clear();
-            foreach (var r in Sim.Routes)
-            {
-                if (!r.Valid) continue;
-                int inDir = r.From.Dir;
-                for (int i = 0; i < r.Cells.Count; i++)
-                {
-                    var c = r.Cells[i]; int outDir = r.To.Dir;
-                    if (i + 1 < r.Cells.Count) { var n = r.Cells[i + 1]; for (int k = 0; k < 4; k++) if (c.x + FactorySim.DX[k] == n.x && c.z + FactorySim.DZ[k] == n.z) outDir = k; }
-                    int kind = inDir == outDir ? inDir : 4;
-                    belts[c] = belts.TryGetValue(c, out int old) && old != kind ? 4 : kind;
-                    inDir = outDir;
-                }
-            }
-            int beltFrame = (int)(anim * 10) % LabContent.BeltFrames;
-            foreach (var b in belts) st.Draw(content.Belt(b.Value, beltFrame), At(b.Key.Item1, b.Key.Item2));
-
-            foreach (var s in Sim.Stations)
-            {
-                var tint = s == selected ? new Color(1, 0.85f, 0.5f, 0.05f) : default; float p = Sim.VisualProgress(s);
-                DrawStation(s.Def, s.X, s.Z, s.Dir, s.Status == StationStatus.Working, s.Crew, tint, beltFrame);
-                if (s.Def.Out >= 0) show.Draw(s.Def, At(s.X, s.Z), s.Dir, p, Sim.Arrival(s), s.Unit?.Design, s.Reserved?.Design, anim, tint);
-                else if (s.Unit != null) DrawVehicle(s.Unit, At(s.X, s.Z) + Fwd(s.Dir) * (Mathf.SmoothStep(0, 1, (p - 0.3f) / 0.7f) * 4.6f), s.Dir * 90);
-            }
-            DrawProps();
-            foreach (var r in Sim.Routes)
-                foreach (var u in r.Units)
-                {
-                    var a = r.At(u.S - 1.3f); var b = r.At(u.S + 1.3f);
-                    DrawVehicle(u, new Vector3((a.x + b.x) / 2, 0, (a.z + b.z) / 2), Mathf.Atan2(b.x - a.x, b.z - a.z) * Mathf.Rad2Deg);
-                }
-            if (selected != null) st.Draw(content.Marker(), At(selected.X, selected.Z));
-        }
-
-        /// <summary>Decoration gives way: anything touching a station, a conveyor or the placement ghost is not drawn.</summary>
-        void DrawProps()
-        {
-            taken.Clear();
-            void Block(float x, float z, float half) => taken.Add(new Rect(x - half, z - half, half * 2, half * 2));
-            foreach (var s in Sim.Stations) { var c = At(s.X, s.Z); Block(c.x, c.z, 2.95f); }
-            foreach (var b in belts.Keys) { var c = At(b.Item1, b.Item2); Block(c.x, c.z, 1.05f); }
-            if (ghost.HasValue) { var c = At(ghost.Value.x, ghost.Value.z); Block(c.x, c.z, 2.95f); }
-            foreach (var s in Sim.Stations)
-            {
-                var f = Fwd(s.Dir); var right = Fwd((s.Dir + 1) & 3); var c = At(s.X, s.Z);
-                foreach (var n in s.Def.nearby) { var p = c + right * n.x + f * n.z; DrawProp(n.prop, p.x, p.z, n.turn + s.Dir); }
-            }
-            foreach (var n in content.Factory.dressing) DrawProp(n.prop, n.x, n.z, n.turn);
-            ghost = null;
-        }
-
-        void DrawProp(string id, float x, float z, int turn)
-        {
-            var d = content.PropInfo(id); bool side = (turn & 1) == 1; float w = side ? d.d : d.w, l = side ? d.w : d.d;
-            var area = new Rect(x - w / 2, z - l / 2, w, l);
-            if (area.xMin < 0.1f || area.yMin < 0.1f || area.xMax > Width * 2 - 0.05f || area.yMax > Depth * 2 - 0.05f) return;
-            foreach (var t in taken) if (t.Overlaps(area)) return;
-            taken.Add(area);
-            app.Stage.Draw(content.Prop(id, turn), new Vector3(x, 0, z));
-        }
-
-        void DrawStation(StationDef d, int x, int z, int dir, bool working, int crew, Color tint, int beltFrame)
-        {
-            var p = At(x, z); var f = Fwd(dir);
-            for (int i = -1; i <= 1; i++) app.Stage.Draw(content.Belt(dir, beltFrame), p + f * (i * 2), tint);
-            app.Stage.Draw(content.Station(d, dir), p, tint);
-            var right = Fwd((dir + 1) & 3);
-            for (int i = 0; i < crew; i++)
-            {
-                float side = d.crew[i * 2], along = d.crew[i * 2 + 1];
-                app.Stage.Draw(content.Worker(dir * 90 + (side < 0 ? 90 : -90), working ? (int)(anim * 6 + i * 2 + x) & 3 : 0), p + right * side + f * along, tint);
-            }
-        }
-
-        void DrawVehicle(Unit u, Vector3 p, float heading) => app.Stage.Draw(content.Vehicle(u.Design, u.State, heading, u.State < AssemblyState.Finished), p + Vector3.up * 0.10f);
+        static Vector3 At(int cx, int cz) => FloorPainter.At(cx, cz);
 
         // ------------------------------------------------------------ tools
 
@@ -255,9 +172,8 @@ namespace CarForge.Lab
                     var moving = tool == Tool.Move ? selected : null; var d = moving != null ? moving.Def : placing;
                     if (d == null) { SetTool(Tool.Select); break; }
                     string problem = Sim.PlacementProblem(cx, cz, moving);
-                    var tint = problem == null ? new Color(0.3f, 1, 0.4f, 0.4f) : new Color(1, 0.15f, 0.1f, 0.55f); ghost = (cx, cz);
-                    DrawStation(d, cx, cz, placeDir, false, 0, tint, 0);
-                    show.Draw(d, At(cx, cz), placeDir, 0, 0, null, null, 0, tint);
+                    var tint = problem == null ? new Color(0.3f, 1, 0.4f, 0.4f) : new Color(1, 0.15f, 0.1f, 0.55f);
+                    painter.Ghost(d, cx, cz, placeDir, tint);
                     app.Stage.Draw(content.Marker(), At(cx, cz), problem == null ? new Color(0.2f, 1, 0.3f, 0.8f) : new Color(1, 0.1f, 0.1f, 0.8f));
                     app.FactoryTip = problem ?? "Click to build, [R] turns, [Esc] cancels";
                     if (!click || problem != null) break;
@@ -313,8 +229,8 @@ namespace CarForge.Lab
 
         // ------------------------------------------------------------ readouts
 
-        static readonly string[] StatusIcon = { "pause", "work", "wait", "block", "unplug" };
-        static readonly string[] StatusText = { "Production stopped", "Working", "Waiting for vehicles", "Blocked: the next step has no room", "Not connected" };
+        static readonly string[] StatusIcon = { "pause", "work", "wait", "block", "unplug", "worker", "crate", "clock" };
+        static readonly string[] StatusText = { "Production stopped", "Working", "Waiting for vehicles", "Blocked: the next step has no room", "Not connected", "No worker", "No parts", "No order" };
 
         string Describe(Station s) => $"<b>{s.Def.name}</b>\n{StatusText[(int)s.Status]}\nBusy {s.Busy:P0}, blocked {s.Blocked:P0}, waiting {s.Starved:P0}\n{s.CycleSeconds:0.0} s per vehicle, {Sim.Queue(s)} approaching, {s.Completed} done" +
             (Sim.Bottleneck() == s ? "\n<color=#ec6858>Bottleneck: every other step has time to spare</color>" : "");

@@ -10,6 +10,8 @@ namespace CarForge.Lab
     /// <summary>Entry point of the M000 visual lab: shared state, top bar, developer panel, tooltips.</summary>
     public class LabApp : MonoBehaviour
     {
+        /// <summary>Set by the game: leaves the lab instead of quitting the program.</summary>
+        public static Action Leave;
         public enum Mode { Workshop, Factory, Compare }
 
         [Serializable] class GarageFile { public List<VehicleDefinition> designs = new List<VehicleDefinition>(); public List<string> inProduction = new List<string>(); }
@@ -175,7 +177,7 @@ namespace CarForge.Lab
             Ui.Label(bar, "CARFORGE  <color=#9ea4b2>visual lab</color>", 22, TextAnchor.MiddleCenter).Pin(0.5f, 0.5f, 0, 0, 400, 40);
             float x = -10;
             IconButton R(string icon, Func<string> tip, Action act) { var b = Ui.Button(bar, icon, tip, act); b.Root.transform.Pin(1, 0.5f, x, 0, 52, 52); x -= 58; return b; }
-            R("quit", () => "Quit", Application.Quit);
+            R("quit", () => Leave != null ? "Back to the main menu" : "Quit", () => { if (Leave != null) Leave(); else Application.Quit(); });
             R("screen", () => "Window / full screen  [F11]", ToggleFullscreen);
             devButton = R("dev", () => "Developer controls  [F1]", ToggleDev);
             x -= 14;

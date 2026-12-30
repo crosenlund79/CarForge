@@ -4,7 +4,7 @@ Interactive prototype for modular vehicles, generated pixel art and a visible pr
 
 ## Try it
 
-Run `CarForge.exe`. Hover anything for a tooltip.
+Since M001 the lab opens from the main menu (Visual Lab); its close button returns there. Run `CarForge.exe`. Hover anything for a tooltip.
 
 | Area | What to do |
 | --- | --- |

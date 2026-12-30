@@ -30,15 +30,19 @@ If a later approved milestone or owner decision disagrees with this document, re
 | Icon-first and image-led controls where meaningful; hover tooltips instead of excessive button text; reports remain readable text | Confirmed |
 | Independent competing car manufacturers are essential participants in the economy | Confirmed |
 | International markets, historical progression, research, competition, finances, brand identity and corporate growth | Direction |
-| Original pixel-art presentation generated from modular 3D assets, as demonstrated in M000 | Confirmed visual direction; individual assets and final density still subject to refinement |
+| Original pixel-art presentation generated from modular 3D assets, as demonstrated in M000 | Confirmed; accepted with M000 |
 | Angled top-down Planning mode and isometric Live mode serve different purposes in the same factory | Confirmed; retain both projections |
-| Pixel density: compare 16, 24, 32 and 48 px/m in the workshop and operating factory | Open; 32 px/m is a working candidate, not an owner selection |
+| Pixel density: factory Planning and Live 24 px/m, design workshop and showroom 32 px/m; the Visual Lab keeps all four densities as a permanent developer tool | Confirmed (M001) |
+| Planning hides vehicles and people, shows grid, footprints and routes, and works while paused. Live shows everything and allows inspection. Both show one simulation; switching never changes it | Confirmed (M001) |
+| First playable period: a founder in a garage, about 1905-1910 (implemented: March 1908), fictional makers and designs | Confirmed (M001) |
+| Important news as a period newspaper with the actual car pictured, and an archive; media evolve with later eras | Confirmed (M001: newspaper only) |
+| No manual character control or repetitive crafting; no individual personalities or needs | Confirmed (M001) |
 | Self-contained simulation core, data-driven content, explainable outcomes | Proposed architecture |
 | Campaign spanning the birth of the automobile to around 2050, starting as a garage-scale founder | Direction endorsed by owner; approximately 1890–2050 is a planning target, exact dates/pacing open |
 | Develop proprietary engine/powertrain families, with later hybrid and battery-electric technologies and possible hydrogen | Direction; future gameplay, not M000 |
 | Factories, stations, workforce and visible office departments evolve with era, staffing and investment | Direction; future gameplay, not M000 |
 | PC single-player first, with optional scenario modes | Proposal |
-| M000 visual and technical exploration, then staged gameplay milestones | Proposal; none approved by this document |
+| M000 visual and technical exploration, then staged gameplay milestones | M000 accepted, M001 delivered; later milestones not approved |
 
 ---
 
@@ -570,6 +574,8 @@ M000 demonstrated modular car generation, both projections and a visible interac
 
 ### 13.2 First complete vertical slice (M001 concept)
 
+Implemented as M001; what was actually built, with its rules and numbers, is in [M001_GARAGE_TO_FACTORY.md](M001_GARAGE_TO_FACTORY.md). The concept below is kept for reference.
+
 Suggested limited period/setting, to be approved later: one company, a small factory, a few original vehicle modules, 1–2 customer cohorts/markets, limited production processes, a small number of simplified autonomous competing manufacturers, price and quality choices, limited capital and inventory, a short repeatable campaign. Historical dates and specifications may be fictional placeholders labelled accordingly.
 
 Player should be able to make a product, see it built, sell it, inspect the outcome and make a better next decision. Show both an inexpensive and a higher-quality viable strategy in suitable circumstances. A factory modification must alter actual output or cost. A price change must alter plausible demand; no arbitrary UI-only profitability. A competing manufacturer's model/price/availability decision must change actual buyer choices or market pressure, not simply act as decorative background. Demonstrate that unsold stock ties up cash. Every feature must be connected to the same simulation, even if simplified.
@@ -615,7 +621,6 @@ Do not spend heavily on final visuals before proving asset generation and gamepl
 
 ## 15. Open decisions and owner review
 
-- Final pixel density/look preset at normal zoom, camera scale/zoom and workshop 3D preview versus sprites. Pixel-art visual direction and both purposeful projections are selected; do not reopen them without new evidence.
 - How free/formal the modular vehicle customization is, and exact module families.
 - Production grid, station placement, routing granularity, buffer and workforce visualization.
 - Exact strategic/factory time relationship and speed controls.

@@ -41,5 +41,9 @@
   { "name": "weld",     "hex": "F4FAFF", "kind": 3, "priority": 2.5 },
   { "name": "ember",    "hex": "FF7414", "kind": 3, "gloss": 0.78, "priority": 2.2 },
   { "name": "carton",   "hex": "C9A26C", "noise": 0.05 },
-  { "name": "catcher",  "hex": "000000", "kind": 4 }
+  { "name": "catcher",  "hex": "000000", "kind": 4 },
+  { "name": "brass",    "hex": "D8A83C", "kind": 1, "priority": 1.7 },
+  { "name": "canvas",   "hex": "C9B48A", "noise": 0.06 },
+  { "name": "oak",      "hex": "6E4A2C", "noise": 0.12 },
+  { "name": "tweed",    "hex": "5B4A3E" }
 ] }

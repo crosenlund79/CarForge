@@ -11,9 +11,9 @@ namespace CarForge.Lab
     /// </summary>
     public class StationShow
     {
-        readonly LabApp app; readonly LabContent content;
-        Vector3 origin; Quaternion turn; float heading, anim; Color tint; VehicleDefinition car; LabContent.Facts facts;
-        public StationShow(LabApp app) { this.app = app; content = app.Content; }
+        readonly Stage stage; readonly LabContent content;
+        Vector3 origin; Quaternion turn; float heading, anim; bool manual; Color tint; VehicleDefinition car; LabContent.Facts facts;
+        public StationShow(LabContent content, Stage stage) { this.content = content; this.stage = stage; }
 
         // ------------------------------------------------------------ timing (fractions of the station cycle)
 
@@ -116,10 +116,10 @@ namespace CarForge.Lab
         void DrawRig(string id, Vector3 at, float yaw)
         {
             var look = new Look { Tint = tint }; var w = World(at);
-            if (id == "cable") { app.Stage.Draw(content.Cable(), w, look); return; }
-            if (at.y < 0.001f) { app.Stage.Draw(content.Rig(id, heading + yaw, Layers.Both), w, look); return; }
-            app.Stage.Draw(content.Rig(id, heading + yaw, Layers.Solid), w, look);
-            app.Stage.Draw(content.Rig(id, heading + yaw, Layers.Shadow), Grounded(at, 0), look);
+            if (id == "cable") { stage.Draw(content.Cable(), w, look); return; }
+            if (at.y < 0.001f) { stage.Draw(content.Rig(id, heading + yaw, Layers.Both), w, look); return; }
+            stage.Draw(content.Rig(id, heading + yaw, Layers.Solid), w, look);
+            stage.Draw(content.Rig(id, heading + yaw, Layers.Shadow), Grounded(at, 0), look);
         }
 
         Vector3 World(Vector3 local) => origin + turn * local;
@@ -134,26 +134,33 @@ namespace CarForge.Lab
 
         const float Bed = 0.10f; // carrier height above the floor
 
-        void Whole(AssemblyState s, Look look = default) => app.Stage.Draw(content.Vehicle(car, s, heading, true), World(Vector3.up * Bed), look);
+        void Whole(AssemblyState s, Look look = default) => stage.Draw(content.Vehicle(car, s, heading, true), World(Vector3.up * Bed), look);
         void Part(AssemblyState s, Section part, Vector3 offset, Look look = default, bool primed = false)
         {
-            app.Stage.Draw(content.VehiclePart(car, s, heading, part, Layers.Solid, primed), World(offset + Vector3.up * Bed), look);
-            app.Stage.Draw(content.VehiclePart(car, s, heading, part, Layers.Shadow, primed), Grounded(offset, Bed), look);
+            stage.Draw(content.VehiclePart(car, s, heading, part, Layers.Solid, primed), World(offset + Vector3.up * Bed), look);
+            stage.Draw(content.VehiclePart(car, s, heading, part, Layers.Shadow, primed), Grounded(offset, Bed), look);
         }
 
         /// <summary>
         /// Draws machinery, parts being fitted and the vehicle itself. 'arrive' is how far the next vehicle has rolled in:
         /// its body, engine or wheels are made ready meanwhile.
         /// </summary>
-        public void Draw(StationDef d, Vector3 at, int dir, float p, float arrive, VehicleDefinition inside, VehicleDefinition next, float anim, Color tint)
+        public void Draw(StationDef d, Vector3 at, int dir, float p, float arrive, VehicleDefinition inside, VehicleDefinition next, float anim, Color tint, bool cars = true)
         {
             origin = at; heading = dir * 90; turn = Quaternion.Euler(0, heading, 0); this.anim = anim; this.tint = tint;
             car = inside ?? next; facts = content.FactsOf(car); if (inside == null) p = 0;
-            Rigs(d.id, p, arrive, facts, DrawRig);
-            if (car == null) return;
-            bool here = inside != null, busy = here && p < 1; var ready = here ? default : Look.In(arrive / 0.6f);
-            if (here && p >= 1) { if (d.Out >= 0) app.Stage.Draw(content.Vehicle(car, (AssemblyState)d.Out, heading, d.Out < (int)AssemblyState.Finished), World(Vector3.up * Bed)); return; }
-            switch (d.id)
+            manual = d.work.Length > 0; string op = d.id; bool later = false;
+            if (manual)
+            {   // hand-work stations do several operations in turn; the tools of the others hang ready
+                int k = CompanySim.OpIndex(d, p, out float part); if (inside == null) part = 0;
+                for (int i = 0; i < d.work.Length; i++) Rigs(d.work[i], i == k ? part : 0, i == 0 ? arrive : 0, facts, DrawRig);
+                op = d.work[k]; later = k > 0; if (p < 1) p = Mathf.Min(part, 0.999f);
+            }
+            else Rigs(op, p, arrive, facts, DrawRig);
+            if (car == null || !cars) return;
+            bool here = inside != null, busy = here && p < 1; var ready = here ? later && p < 0.08f ? Look.In(p / 0.08f) : default : Look.In(arrive / 0.6f);
+            if (here && p >= 1) { if (d.Out >= 0) stage.Draw(content.Vehicle(car, (AssemblyState)d.Out, heading, d.Out < (int)AssemblyState.Finished), World(Vector3.up * Bed)); return; }
+            switch (op)
             {
                 case "prep": if (busy) Prep(p); break;
                 case "body":
@@ -172,6 +179,7 @@ namespace CarForge.Lab
                     Part(AssemblyState.Wheels, Section.WheelsRight, Vector3.right * WheelOffset(p), ready); Part(AssemblyState.Wheels, Section.WheelsLeft, Vector3.left * WheelOffset(p), ready);
                     break;
                 case "finish": if (busy) Finish(p); break;
+                case "inspect": if (busy) stage.Draw(content.Vehicle(car, AssemblyState.Finished, heading), World(Vector3.up * Bed)); break;
                 default: if (busy) Whole((AssemblyState)d.In); break;
             }
         }
@@ -190,14 +198,14 @@ namespace CarForge.Lab
                 float yaw = Torch(p, i, out bool arc) + i * 180;
                 if (!arc) continue;
                 var tip = RobotBase[i] + Quaternion.Euler(0, yaw, 0) * TorchTip; int f = (int)(anim * 14) + i * 3;
-                app.Stage.Draw(content.Sparks(f % LabContent.SparkFrames), World(tip));
-                app.Stage.Glow(World(tip + Vector3.up * 0.12f), 1.9f, new Color(1.9f, 3.1f, 5.2f) * (0.8f + 0.2f * Mathf.Sin(anim * 11 + i * 2)));
+                stage.Draw(content.Sparks(f % LabContent.SparkFrames), World(tip));
+                stage.Glow(World(tip + Vector3.up * 0.12f), 1.9f, (manual ? new Color(3.6f, 1.9f, 0.7f) : new Color(1.9f, 3.1f, 5.2f)) * (0.8f + 0.2f * Mathf.Sin(anim * 11 + i * 2)));
             }
         }
 
         void Finish(float p)
         {
-            var bed = World(Vector3.up * Bed); var st = app.Stage;
+            var bed = World(Vector3.up * Bed); var st = stage;
             st.Draw(content.Carrier(heading), bed, p > PaintTo ? Look.Out(Span(p, PaintTo + 0.02f, 0.98f)) : default);
             if (p < TrimDone)
             {   // glass and hood dissolve in while grille, lamps and bumpers slide on
@@ -213,7 +221,7 @@ namespace CarForge.Lab
             float level = PaintLevel(p, facts);
             st.Draw(painted, bed, Look.Cut(level, true));
             st.Draw(content.VehiclePart(car, AssemblyState.Finished, heading, Section.All, Layers.Both, true), bed, Look.Cut(level, false));
-            if (p < PaintFrom) return;
+            if (p < PaintFrom || manual) return; // brushes, not spray guns
             var g = GunAt(p, facts); int m = (int)(anim * 12) % LabContent.MistFrames; var c = Palette.Hex(content.Catalog.Paint(car.paint).hex); c = Color.Lerp(c, Color.white, 0.12f); c.a = 1;
             var spray = Look.Out(0.12f).With(c);
             st.Draw(content.Mist(heading, m), World(g), spray); st.Draw(content.Mist(heading + 180, m), World(new Vector3(-g.x, g.y, g.z)), spray);
