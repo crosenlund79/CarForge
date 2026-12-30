@@ -1,0 +1,7 @@
+{
+  "schema": "frogbox.gdt.config/2",
+  "enabled": true,
+  "public_name": "CarForge",
+  "project_id": "p-e473096229",
+  "tracker_repo": "crosenlund79/GameDevTracker"
+}
