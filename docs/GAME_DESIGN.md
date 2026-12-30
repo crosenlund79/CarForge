@@ -1,7 +1,7 @@
 # CarForge — Game Design Document
 
 **Project:** CarForge | **Studio:** FrogBox Games  
-**Document version:** 0.1 (foundation / pre-production) | **Date:** 2026-12-30  
+**Document version:** 0.2 (foundation / pre-production) | **Date:** 2026-12-30  
 **Status:** Living design reference; not an approved implementation commission.
 
 ## 0. How to use this document
@@ -27,6 +27,8 @@ If a later approved milestone or owner decision disagrees with this document, re
 | Detailed, playable production-line system; not just a capacity number | Confirmed |
 | Price and quality are fundamental, with different markets and historical eras rewarding different products | Confirmed |
 | Accessible gameplay without requiring automotive engineering knowledge | Confirmed |
+| Icon-first and image-led controls where meaningful; hover tooltips instead of excessive button text; reports remain readable text | Confirmed |
+| Independent competing car manufacturers are essential participants in the economy | Confirmed |
 | International markets, historical progression, research, competition, finances, brand identity and corporate growth | Direction |
 | Pixel art / 3D-to-2D sprite generation; compare angled top-down and isometric views | Direction to investigate; art style not locked |
 | Self-contained simulation core, data-driven content, explainable outcomes | Proposed architecture |
@@ -327,7 +329,9 @@ Late-game proposals include subsidiaries, acquisitions, distinct brands and shar
 
 ## 8. World, competitors, research, and historical change
 
-### 8.1 AI manufacturers
+### 8.1 AI manufacturers — confirmed core requirement
+
+CarForge must have competing companies, not merely an anonymous market or a set of fixed comparison vehicles. The world continues without the player. Competition is integral to the main game loop from the first competitive economy prototype, and must grow into multiple distinctive rival manufacturers. Rival decisions change actual market shares, product prices, stock, opportunities and strategic pressures; their results follow the world rules.
 
 Rivals are autonomous companies with product portfolios, market segments, technology, finances, capacity, strategy and brand perception. They respond to changing conditions and one another. New entrants can appear, companies may merge or fail, and regional competition changes even if the player does nothing.
 
@@ -419,6 +423,8 @@ Compare isometric and angled top-down presentations with the same representative
 
 Keep the environment readable rather than a busy photorealistic factory. Show progress through visible upgrades, era-appropriate buildings, advertisements, equipment, vehicle forms and changing infrastructure. Original icons and concise hover information should make management efficient. Color must not be the only state indicator.
 
+**Confirmed UI principle: icon-first and image-led, not text-heavy.** Use original, consistent pictograms for recognizable actions, navigation, categories, machine and vehicle states; use model thumbnails, component images, station silhouettes and visual previews where they communicate more effectively than descriptions. Buttons do not need to repeat a full label when the icon and context make their purpose clear. Hovering over an icon or image reveals a concise tooltip explaining the action or item; show relevant cost, reason for a disabled state, effect or shortcut when that helps the decision. Tooltip information should also be accessible via keyboard focus and a suitable alternative to hovering where required. Provide accessible names for controls, use text labels where an icon would be ambiguous, and never rely on color or a tooltip alone for a critical warning or irreversible action. Reports, financial statements, detailed comparisons, status messages and instructions remain clear, legible text where appropriate. This is a rule against unnecessary text-heavy controls, not against useful information.
+
 ### 10.2 Interface and navigation
 
 Proposed views: HQ/dashboard, vehicle studio, production sites, world market and company archive. Use direct navigation and shortcuts; no mandatory walking or transition animation. The player can see company-wide summaries, drill into a problem, make a decision and return without losing context.
@@ -438,6 +444,10 @@ Do not expose every internal parameter at once. Provide layered information, too
 ### 10.3 Audio
 
 Audio direction not locked. Propose era-appropriate original atmosphere: mechanical workshop/assembly sounds, offices and exhibition ambiance, notifications and subtle music. Sounds should communicate states where useful. Avoid mandatory licensed recordings or music from referenced games. Original/authorized assets only. Audio is not a precondition for the first simulation prototype.
+
+### 10.4 Rival visibility
+
+Provide a competitor overview with original company logos, recognizable model thumbnails, visible market share, recent launches, geographic presence and comparable price/quality/positioning metrics. Where meaningful, allow selecting a rival product to compare directly against one of the player's products. Reports may use tables and text, but the main view should make it immediately apparent who the business is competing against. Publicly observable information and uncertain estimates must be distinguished from actual confidential AI state.
 
 ## 11. Difficulty, tutorials, delegation and replayability
 
@@ -515,9 +525,9 @@ Show several visually distinct cars from shared modular assets. Let the owner co
 
 ### 13.2 First complete vertical slice (M001 concept)
 
-Suggested limited period/setting, to be approved later: one company, a small factory, a few original vehicle modules, 1–2 customer cohorts/markets, limited production processes, one simple competing product or AI company, price and quality choices, limited capital and inventory, a short repeatable campaign. Historical dates and specifications may be fictional placeholders labelled accordingly.
+Suggested limited period/setting, to be approved later: one company, a small factory, a few original vehicle modules, 1–2 customer cohorts/markets, limited production processes, a small number of simplified autonomous competing manufacturers, price and quality choices, limited capital and inventory, a short repeatable campaign. Historical dates and specifications may be fictional placeholders labelled accordingly.
 
-Player should be able to make a product, see it built, sell it, inspect the outcome and make a better next decision. Show both an inexpensive and a higher-quality viable strategy in suitable circumstances. A factory modification must alter actual output or cost. A price change must alter plausible demand; no arbitrary UI-only profitability. Demonstrate that unsold stock ties up cash. Every feature must be connected to the same simulation, even if simplified.
+Player should be able to make a product, see it built, sell it, inspect the outcome and make a better next decision. Show both an inexpensive and a higher-quality viable strategy in suitable circumstances. A factory modification must alter actual output or cost. A price change must alter plausible demand; no arbitrary UI-only profitability. A competing manufacturer's model/price/availability decision must change actual buyer choices or market pressure, not simply act as decorative background. Demonstrate that unsold stock ties up cash. Every feature must be connected to the same simulation, even if simplified.
 
 Prototype validation scenarios:
 - High production/weak demand creates inventory accumulation and cash pressure.
@@ -538,6 +548,8 @@ Prototype validation scenarios:
 | Understandable causal feedback | Era progression and disruptions | Every individual buyer/employee simulated |
 | Tangible products and facilities | Delegation and multi-site management | Huge exact historical city database |
 | Data-driven simulation | Historical archive and atmosphere | Multiplayer and licensed real-world brands |
+| Icon-first controls and meaningful tooltips | Rival product comparisons and richer market intelligence | Text-heavy redundant buttons (avoid) |
+| Genuine competing manufacturers | Advanced strategic AI, acquisitions and new entrants | AI rivals that only exist as decorative statistics (avoid) |
 
 Do not spend heavily on final visuals before proving asset generation and gameplay. Do not implement advanced accounting, global geopolitical fidelity or a century of content before a narrow loop is demonstrably enjoyable. Conversely, do not allow the physics-free nature of the core to justify reducing the factory or vehicle studio to abstract number menus permanently.
 
