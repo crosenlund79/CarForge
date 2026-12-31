@@ -260,5 +260,7 @@ game["techs"]=[
  R("hoist","Overhead hoist","Manufacturing",1908,220,22,"Chain blocks on a rail carry bodies and engines to the car","Fitting bodies, engines and wheels goes a fifth faster",ops=["body","power","wheel"],speed=1.2),
  R("drying","Heated drying room","Manufacturing",1908,240,23,"Warm, dust-free air between the coats of paint","Trim and paint go a quarter faster",ops=["finish"],speed=1.25)]+era.research(R)
 game["era"]=era.economy(); game["events"]=era.EVENTS; game["offices"]=era.OFFICES; game["departments"]=era.DEPTS
+game["contracts"]=era.CONTRACTS
+for r in game["rivals"]: r["bent"],r["character"]=era.CHARACTER[r["id"]]
 json.dump(game,open(out+"/game.json","w",newline="\n"),indent=1)
 print(len(mods),"game modules,",len(st),"stations")

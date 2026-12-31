@@ -3106,7 +3106,9 @@
     "wh08a"
    ],
    "paint": "black",
-   "paint2": "black"
+   "paint2": "black",
+   "bent": "price",
+   "character": "Simple cars in large numbers, and the lowest price in town if it must be"
   },
   {
    "id": "belmont",
@@ -3160,7 +3162,9 @@
     "wh08l"
    ],
    "paint": "maroon",
-   "paint2": "black"
+   "paint2": "black",
+   "bent": "craft",
+   "character": "Coachwork first. New ideas have to wait until they are proved"
   },
   {
    "id": "lakeshore",
@@ -3210,7 +3214,9 @@
     "wh08a"
    ],
    "paint": "grey",
-   "paint2": "black"
+   "paint2": "black",
+   "bent": "engineer",
+   "character": "Restless engineers, first with anything new, not always ready with it"
   },
   {
    "id": "valmont",
@@ -3262,7 +3268,9 @@
     "wh08w"
    ],
    "paint": "royal",
-   "paint2": "black"
+   "paint2": "black",
+   "bent": "sport",
+   "character": "Light, fast cars, and a name made on the race track"
   },
   {
    "id": "rautenberg",
@@ -3315,7 +3323,9 @@
     "wh08a"
    ],
    "paint": "olive",
-   "paint2": "black"
+   "paint2": "black",
+   "bent": "haul",
+   "character": "Heavy, durable machines for people who work with them"
   }
  ],
  "people": [
@@ -5655,6 +5665,178 @@
    "icon": "crate",
    "wage": 54,
    "tip": "Bargains with suppliers. Cheaper parts, delivered sooner"
+  }
+ ],
+ "contracts": [
+  {
+   "id": "post",
+   "name": "The postal service",
+   "icon": "crate",
+   "segment": "haul",
+   "price": 0.98,
+   "size": 1.0,
+   "most": 120,
+   "text": "The post office wants to carry parcels and letters by motor. The cars run every day, whatever the weather.",
+   "from": 1908,
+   "to": 2100,
+   "reliability": 0.62,
+   "cargo": 0.55
+  },
+  {
+   "id": "cabs",
+   "name": "A cab company",
+   "icon": "people",
+   "segment": "family",
+   "price": 0.95,
+   "size": 1.1,
+   "most": 150,
+   "text": "Cabs run from morning to night. Every hour in the garage is an hour without fares.",
+   "from": 1908,
+   "to": 2100,
+   "reliability": 0.66,
+   "room": 0.55,
+   "economy": 0.4
+  },
+  {
+   "id": "hotel",
+   "name": "A grand hotel",
+   "icon": "home",
+   "segment": "wealth",
+   "price": 0.94,
+   "size": 0.3,
+   "most": 15,
+   "text": "Guests are to be met at the station in cars worthy of the house.",
+   "from": 1908,
+   "to": 2100,
+   "comfort": 0.6,
+   "room": 0.6,
+   "finish": 0.55
+  },
+  {
+   "id": "doctors",
+   "name": "The medical association",
+   "icon": "bag",
+   "segment": "trade",
+   "price": 1.0,
+   "size": 0.6,
+   "most": 40,
+   "text": "Country doctors are tired of horses. They need a car that starts at night and gets there.",
+   "from": 1908,
+   "to": 1925,
+   "reliability": 0.7
+  },
+  {
+   "id": "town",
+   "name": "The town council",
+   "icon": "crate",
+   "segment": "haul",
+   "price": 1.02,
+   "size": 0.6,
+   "most": 60,
+   "text": "The council replaces its carts for the works department, the waterworks and the fire brigade.",
+   "from": 1910,
+   "to": 2100,
+   "cargo": 0.62,
+   "reliability": 0.55
+  },
+  {
+   "id": "grocer",
+   "name": "A chain of grocers",
+   "icon": "crate",
+   "segment": "haul",
+   "price": 0.93,
+   "size": 1.1,
+   "most": 140,
+   "text": "Goods have to reach forty shops before they open. The price of petrol matters as much as the price of the car.",
+   "from": 1912,
+   "to": 2100,
+   "cargo": 0.5,
+   "economy": 0.45
+  },
+  {
+   "id": "police",
+   "name": "The police force",
+   "icon": "star",
+   "segment": "sport",
+   "price": 0.9,
+   "size": 0.6,
+   "most": 60,
+   "text": "Those the police pursue have fast cars. The police would like to have some, too.",
+   "from": 1919,
+   "to": 2100,
+   "performance": 0.62,
+   "reliability": 0.6
+  },
+  {
+   "id": "farmers",
+   "name": "A farmers' association",
+   "icon": "crate",
+   "segment": "thrift",
+   "price": 0.95,
+   "size": 1.2,
+   "most": 150,
+   "text": "Members order together to get a better price. Bad roads, long distances and nobody near who can mend a car.",
+   "from": 1911,
+   "to": 2100,
+   "reliability": 0.6,
+   "economy": 0.5
+  },
+  {
+   "id": "state",
+   "name": "A government ministry",
+   "icon": "star",
+   "segment": "wealth",
+   "price": 0.97,
+   "size": 0.3,
+   "most": 20,
+   "text": "Ministers and guests of state are to be driven. The car will be looked at more closely than any other.",
+   "from": 1909,
+   "to": 2100,
+   "finish": 0.7,
+   "comfort": 0.62,
+   "reliability": 0.6
+  },
+  {
+   "id": "hire",
+   "name": "A hire-car company",
+   "icon": "wheel",
+   "segment": "family",
+   "price": 0.9,
+   "size": 1.3,
+   "most": 200,
+   "text": "People who own no car want to drive one for a day. They will not treat it kindly.",
+   "from": 1922,
+   "to": 2100,
+   "reliability": 0.68,
+   "economy": 0.5,
+   "room": 0.45
+  },
+  {
+   "id": "salesmen",
+   "name": "An insurance company",
+   "icon": "purse",
+   "segment": "trade",
+   "price": 0.92,
+   "size": 1.0,
+   "most": 120,
+   "text": "Representatives are to visit customers all over the country. The accounts department reads every petrol bill.",
+   "from": 1920,
+   "to": 2100,
+   "economy": 0.55,
+   "reliability": 0.62
+  },
+  {
+   "id": "racing",
+   "name": "A motoring club",
+   "icon": "dial",
+   "segment": "sport",
+   "price": 1.0,
+   "size": 0.25,
+   "most": 12,
+   "text": "Members want equal cars for a series of races. They will know within a week whether the maker boasts.",
+   "from": 1909,
+   "to": 2100,
+   "performance": 0.7
   }
  ]
 }

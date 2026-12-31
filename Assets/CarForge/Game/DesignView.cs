@@ -13,7 +13,7 @@ namespace CarForge.Game
         readonly GameApp app; readonly LabContent content; readonly RectTransform root, slots, options, sheet, bench; CompanySim Sim => app.Sim;
         readonly IconButton[] slotButtons = new IconButton[Catalog.SlotCount + 5]; int open = (int)Slot.Cabin; // after the visible parts: paint, springs, brakes, gearbox, electrics
         const int Step = 64, Size = 60; bool distant; static bool IsFit(int slot) => slot > Catalog.SlotCount;
-        VehicleDefinition car = new VehicleDefinition(); int[] grades = { 1, 1, 1 }; int test = 1, price = 600; bool priceSet, dragging; float heading = 135; string error;
+        VehicleDefinition car = new VehicleDefinition(); int[] grades = { 1, 1, 1 }; int test = 1, price = 600; bool priceSet, dragging, next; int parent; float heading = 135; string error;
         PixelSprite sprite, plinth; string spriteKey = "", plinthKey = ""; float due; UnityEngine.UI.Text priceText; RectTransform figures;
 
         public DesignView(GameApp app)
@@ -30,7 +30,7 @@ namespace CarForge.Game
         }
         static string Name(Slot s) => s == Slot.Chassis ? "Frame" : s == Slot.Front ? "Bonnet" : s == Slot.Cabin ? "Coachwork" : s == Slot.Rear ? "Rear" : s == Slot.Engine ? "Engine" : s == Slot.Grille ? "Radiator" : s == Slot.Lamps ? "Lamps" : s == Slot.Bumper ? "Front bar" : "Wheels";
 
-        public void Attach() { var p = content.Catalog.Data.presets[0]; car = content.Catalog.FromPreset(p); car.name = Fresh(p.name); grades = new[] { 1, 1, 1 }; test = 1; priceSet = false; var own = Sim.Own; if (own.Count > 0) { var m = own[own.Count - 1]; car = m.design.Clone(); car.name = Fresh(m.name); grades = (int[])m.grades.Clone(); } }
+        public void Attach() { parent = 0; next = false; var p = content.Catalog.Data.presets[0]; car = content.Catalog.FromPreset(p); car.name = Fresh(p.name); grades = new[] { 1, 1, 1 }; test = 1; priceSet = false; var own = Sim.Own; if (own.Count > 0) { var m = own[own.Count - 1]; car = m.design.Clone(); car.name = Fresh(m.name); grades = (int[])m.grades.Clone(); } }
         string Fresh(string name)
         {
             int cut = name.LastIndexOf(' '); if (cut > 0 && int.TryParse(name.Substring(cut + 1), out _)) name = name.Substring(0, cut);
@@ -40,8 +40,13 @@ namespace CarForge.Game
         public void Refresh() { if (root.gameObject.activeSelf) Changed(); }
 
         /// <summary>Opens an existing design as the starting point for a new one.</summary>
-        public void Use(VehicleDefinition v, int[] g, string name) { car = v.Clone(); car.name = name; if (g != null) grades = (int[])g.Clone(); priceSet = false; Changed(); }
-        void Changed() { BuildOptions(); BuildSheet(); BuildBench(); spriteKey = ""; }
+        public void Use(VehicleDefinition v, int[] g, string name) { parent = 0; next = false; car = v.Clone(); car.name = name; if (g != null) grades = (int[])g.Clone(); priceSet = false; Changed(); }
+        /// <summary>Begins a variant or the next generation of a model.</summary>
+        public void Follow(CarModel m, bool generation) { Use(m.design, m.grades, generation ? Next(m) : Fresh(m.name)); test = m.test; parent = m.id; next = generation; Changed(); }
+        string Next(CarModel m) { string n = m.name; foreach (var r in new[] { " II", " III", " IV", " V", " VI" }) if (n.EndsWith(r)) n = n.Substring(0, n.Length - r.Length); string[] num = { "", " II", " III", " IV", " V", " VI" }; string full = n + num[Mathf.Min(5, m.generation)]; return Sim.S.models.Exists(x => x.maker == 0 && x.name == full) ? Fresh(n) : full; }
+        /// <summary>Puts an engine of the company's own into the drawing, with a car around it that can carry it.</summary>
+        public void TakeEngine(OwnEngine e) { content.Catalog.Install(car, content.Catalog.Get(e.shape)); car.engine = car.modules[(int)Slot.Engine] == e.shape ? e.id : 0; open = (int)Slot.Engine; Changed(); }
+        void Changed() { var own = Sim.Engine(car.engine); if (own == null || own.shape != car.modules[(int)Slot.Engine] || own.status != EngineStatus.Ready) car.engine = 0; BuildOptions(); BuildSheet(); BuildBench(); spriteKey = ""; }
 
         void Picture(IconButton b, string module, int size) { var s = app.PartPicture(module, size); b.SetPicture(s.Color, s.Width, s.Height, size); }
 
@@ -51,15 +56,20 @@ namespace CarForge.Game
             for (int i = Catalog.SlotCount + 1; i < slotButtons.Length; i++) { slotButtons[i].On = i == open; slotButtons[i].SetBadge(Sim.Access(Sim.Fitting(car, i - Catalog.SlotCount - 1)) == PartAccess.Available ? null : "research"); }
             var pb = slotButtons[Catalog.SlotCount]; pb.Picture.texture = Texture2D.whiteTexture; pb.Picture.color = Palette.Hex(content.Catalog.Paint(car.paint).hex); pb.Picture.rectTransform.sizeDelta = new Vector2(44, 44); pb.On = open == Catalog.SlotCount;
             Ui.Clear(options); if (open == Catalog.SlotCount) { Paints(); return; } if (IsFit(open)) { FittingOptions(open - Catalog.SlotCount - 1); return; }
-            var list = Sorted((Slot)open, out int later); Ui.Label(options, Name((Slot)open), 19, TextAnchor.MiddleCenter).Pin(0.5f, 1, 0, -8, 200, 26); float full = (list.Count + 1) / 2 * 124, high = Mathf.Min(full, 7 * 124), foot = later > 0 || distant ? 44 : 0; options.sizeDelta = new Vector2(244, 48 + high + foot);
+            var list = Sorted((Slot)open, out int later); Ui.Label(options, Name((Slot)open), 19, TextAnchor.MiddleCenter).Pin(0.5f, 1, 0, -8, 200, 26); var mine = open == (int)Slot.Engine ? Sim.S.engines.FindAll(e => e.status == EngineStatus.Ready) : new List<OwnEngine>(); mine.Reverse(); int before = mine.Count; float full = (list.Count + before + 1) / 2 * 124, high = Mathf.Min(full, 7 * 124), foot = later > 0 || distant ? 44 : 0; options.sizeDelta = new Vector2(244, 48 + high + foot);
             if (foot > 0) { var more = Gui.Action(options, distant ? "eye" : "clock", distant ? "Hide later parts" : $"{later} later part{(later > 1 ? "s" : "")}", () => "Parts that belong to a later time or cannot be researched yet", () => { distant = !distant; BuildOptions(); }, 222, 36); more.Label.fontSize = 14; more.Root.transform.Pin(0, 0, 9, 7, 222, 36); }
             var area = Gui.Scroll(options, "parts" + open, 0, 40, 244, high, new Vector2(236, full)); int grade = grades[CompanySim.GradeGroup((Slot)open)];
-            for (int i = 0; i < list.Count; i++)
+            for (int i = 0; i < before; i++)
             {
-                var m = list[i]; string why = content.Catalog.WhyNot(car, m), swaps = null; if (why != null) { var n = content.Catalog.Install(car.Clone(), m)?.ConvertAll(Name); swaps = n == null ? "" : string.Join(", ", n); }
+                var e = mine[i]; string why = content.Catalog.WhyNot(car, content.Catalog.Get(e.shape)); var b = Ui.Button(area, null, () => $"<b>{e.Title}</b>, our own\n{e.hp:0} hp, {e.weight:0} kg, reliability {e.reliability * 100:0}, economy {e.thrift * 100:0}\n{Gui.Money(Sim.PartPrice(CompanySim.EngineKey(e.id)))} {(e.source == 1 ? "from the contractor" : "of material, made in our works")}" + (why == null ? "" : "\n<color=#f0b43c>Other parts change with it</color>"), () => TakeEngine(e), 106); b.Root.transform.Pin(0, 1, 9 + i % 2 * 111, -i / 2 * 124, 107, 120); Picture(b, e.shape, 78); b.Picture.rectTransform.anchoredPosition = new Vector2(0, 12); if (why != null) b.Picture.color = new Color(1, 1, 1, 0.45f);
+                Ui.Label(b.Root.transform, e.Title, 13, TextAnchor.LowerCenter).Pin(0.5f, 0, 0, 5, 102, 20); b.On = car.engine == e.id; b.SetBadge("star");
+            }
+            for (int i = before; i < list.Count + before; i++)
+            {
+                var m = list[i - before]; string why = content.Catalog.WhyNot(car, m), swaps = null; if (why != null) { var n = content.Catalog.Install(car.Clone(), m)?.ConvertAll(Name); swaps = n == null ? "" : string.Join(", ", n); }
                 var b = Ui.Button(area, null, () => $"<b>{m.name}</b>  {Gui.Money(Sim.PartPrice(m.id + ":" + grade))}\n{Facts(m)}{Study(m.id)}" + (why == null ? "" : $"\n<color=#f0b43c>{(swaps == "" ? "Cannot be combined with this car" : "Click to install; also changes: " + swaps.ToLowerInvariant())}</color>"), () => Install(m), 106);
                 b.Root.transform.Pin(0, 1, 9 + i % 2 * 111, -i / 2 * 124, 107, 120); Picture(b, m.id, 84); b.Picture.rectTransform.anchoredPosition = new Vector2(0, 9);
-                Ui.Label(b.Root.transform, Gui.Money(Sim.PartPrice(m.id + ":" + grade)), 15, TextAnchor.LowerCenter).Pin(0.5f, 0, 0, 5, 100, 20); b.On = car.modules[open] == m.id; if (why != null) { b.SetBadge("swap"); b.Picture.color = new Color(1, 1, 1, 0.45f); } if (Sim.Access(m.id) != PartAccess.Available) { b.SetBadge("research"); b.Picture.color = new Color(1, 1, 1, 0.5f); }
+                Ui.Label(b.Root.transform, Gui.Money(Sim.PartPrice(m.id + ":" + grade)), 15, TextAnchor.LowerCenter).Pin(0.5f, 0, 0, 5, 100, 20); b.On = car.modules[open] == m.id && (open != (int)Slot.Engine || car.engine == 0); if (why != null) { b.SetBadge("swap"); b.Picture.color = new Color(1, 1, 1, 0.45f); } if (Sim.Access(m.id) != PartAccess.Available) { b.SetBadge("research"); b.Picture.color = new Color(1, 1, 1, 0.5f); }
             }
         }
 
@@ -100,6 +110,7 @@ namespace CarForge.Game
 
         void Install(ModuleDef m)
         {
+            if (m.Slot == Slot.Engine) car.engine = 0;
             var changed = content.Catalog.Install(car, m); if (changed == null) { app.Toast("No car can be built with " + m.name); return; }
             if (changed.Count > 0) app.Toast("Also changed so that everything fits: " + string.Join(", ", changed.ConvertAll(Name)).ToLowerInvariant()); Changed();
         }
@@ -144,7 +155,7 @@ namespace CarForge.Game
             Ui.Label(figures, warn ?? "Engine and frame suit each other", 15, TextAnchor.MiddleLeft, warn == null ? Ui.Dim : new Color32(240, 180, 60, 255)).Pin(0, 1, 18, -y, 420, 24); y += 27;
             double parts = Sim.PartsCost(car, grades), work = Sim.LabourEstimate(car, grades), repair = (14 + parts * 0.11) * Math.Max(0, 1 - r.Reliability) * 1.4; float days = Sim.WorkContent(car, grades) / Sim.DaySeconds;
             void L(string a, string b, string tip) { var n = Ui.Node(figures, a).Pin(0, 1, 18, -y, 416, 22); n.gameObject.AddComponent<UnityEngine.UI.Image>().color = Color.clear; Ui.Tooltip(n, () => tip); Ui.Label(n, a, 16, TextAnchor.MiddleLeft, Ui.Dim).Pin(0, 0.5f, 0, 0, 300, 24); Ui.Label(n, b, 16, TextAnchor.MiddleRight).Pin(1, 0.5f, 0, 0, 200, 24); y += 22; }
-            L("Parts", Gui.Money(parts), "At today's prices, before quantity discounts"); L("Wages", Gui.Money(work), $"About {days:0.#} days for one skilled person in the craft bay. The founder draws no wage"); L("Expected free repairs", Gui.Money(repair), "Average per car sold, from the reliability of the design. Building faults come on top");
+            L("Parts", Gui.Money(parts), "At today's prices, before quantity discounts"); L("Wages", Gui.Money(work), $"About {days:0.#} days for one skilled person in the craft bay. The founder draws no wage"); float risk = Sim.FlawChance(car, grades, test); L("Free repairs, hidden weakness", $"{Gui.Money(repair)}, {risk * 100:0} %", "Average cost per car sold, from the reliability of the design. Building faults come on top.\nThe second figure is the chance that the design hides a weakness which only shows on the road. New parts, strained frames and short trials raise it; parts proved in earlier cars lower it");
             y += 6; var slider = Ui.Slider(figures, 20, 450, true, price / 10f, v => { price = (int)v * 10; priceSet = true; due = Time.unscaledTime + 0.08f; if (priceText != null) priceText.text = PriceLine(parts + work + repair); }); slider.Pin(0, 1, 18, -y - 32, 416, 26);
             priceText = Ui.Label(figures, PriceLine(parts + work + repair), 18).Pin(0, 1, 18, -y, 416, 28); y += 62;
             var f = Sim.Forecast(car, grades, test, price); float believed = 0.35f * r.Reliability + 0.65f * (0.5f * Sim.S.reputation / 100 + 0.5f * r.Reliability); float total = 0;
@@ -154,15 +165,15 @@ namespace CarForge.Game
                 Ui.Picture(n, Icons.Get(s.icon)).Pin(0, 0.5f, 0, 0, 24, 24); var why = Ui.Label(n, Sim.Reason(Sim.Home, seg, r, believed, price, 0), 14, TextAnchor.MiddleLeft, f[i] >= 0.5f ? Ui.Ink : Ui.Dim).Pin(0, 0.5f, 34, 0, 320, 28); why.verticalOverflow = VerticalWrapMode.Truncate; Ui.Label(n, $"{f[i]:0.0}", 17, TextAnchor.MiddleRight).Pin(1, 0.5f, 0, 0, 60, 28); y += 29;
             }
             L("Buyers a month at this price", $"about {total:0.#}", $"An estimate for all regions where the company sells, against today's competitors. {Sim.Aware(Sim.Home, 0) * 100:0} % of buyers in {Sim.Home.name} know the company; more will hear of it with every car sold"); y += 8;
-            var t2 = Sim.Data.tests[test]; bool blocked = need.Count > 0 || !paint; var go = Gui.Action(figures, blocked ? "research" : "check", blocked ? "To research" : $"Approve  ({Gui.Money(Sim.TestCost(test))}, {t2.days} days)", () => blocked ? "Some parts must be developed first. Keep the drawing with the button beside" : "Starts development. The design is then fixed; make a new model to change it", () => { if (blocked) app.Go(Page.Research); else Approve(); }, 286, 50); go.Root.transform.Pin(0, 1, 18, -y, 286, 50); go.On = true;
-            Gui.Action(figures, "disk", "Keep", () => "Keep this drawing without developing it", SaveDraft, 124, 50).Root.transform.Pin(0, 1, 310, -y, 124, 50);
+            var t2 = Sim.Data.tests[test]; bool blocked = need.Count > 0 || !paint; float share = Sim.NewShare(car, grades, out var like); int fee = Sim.DevCost(car, grades, test); float span = Sim.DevDays(car, grades, test); var go = Gui.Action(figures, blocked ? "research" : "check", blocked ? "To research" : $"Approve  ({Gui.Money(fee)}, {span:0} days)", () => blocked ? "Some parts must be developed first. Keep the drawing with the button beside" : "Starts development. The design is then fixed; make a new model to change it" + (like == null ? "" : $"\n{(1 - share) * 100:0} % is shared with the {like.name}, which saves {Gui.Money(Sim.TestCost(test) - fee)}"), () => { if (blocked) app.Go(Page.Research); else Approve(); }, 286, 50); go.Root.transform.Pin(0, 1, 18, -y, 286, 50); go.On = true;
+            Gui.Action(figures, "disk", "Keep", () => "Keep this drawing without developing it", SaveDraft, 124, 50).Root.transform.Pin(0, 1, 310, -y, 124, 50); y += 58; var from = Sim.Model(parent); if (from != null) for (int i = 0; i < 2; i++) { bool gen = i == 1; var b = Gui.Action(figures, gen ? "star" : "design", gen ? $"Follows {from.name}" : $"Variant of {from.name}", () => gen ? "The next generation: keeps half of the good or bad name. The older model can then be retired" : "A sister model beside the first one", () => { next = gen; BuildFigures(); }, 204, 34); b.Label.fontSize = 13; b.On = next == gen; b.Root.transform.Pin(0, 1, 18 + i * 212, -y, 204, 34); }
         }
         string PriceLine(double cost) => $"Price {Gui.Money(price)}   <color=#9ea4b2>leaves</color> {Gui.Signed(price - cost)} <color=#9ea4b2>per car</color>";
 
         void Approve()
         {
-            string p = Sim.Release(car, grades, test, price, out var m); if (p != null) { app.Toast(p); return; }
-            app.Toast($"The {m.name} is in development"); car = car.Clone(); car.name = Fresh(m.name); app.Go(Page.Company);
+            string p = Sim.Release(car, grades, test, price, out var m, Sim.Model(parent), next); if (p != null) { app.Toast(p); return; }
+            app.Toast($"The {m.name} is in development"); parent = 0; next = false; car = car.Clone(); car.name = Fresh(m.name); app.Go(Page.Company);
         }
         void SaveDraft()
         {
@@ -175,7 +186,7 @@ namespace CarForge.Game
         {
             Ui.Clear(bench); var list = new List<(VehicleDefinition v, string tip, Action act, Action drop, bool far)>();
             foreach (var d in Sim.S.drafts.ToArray()) { var q = d; list.Add((d, $"<b>{d.name}</b>\nYour drawing", () => Use(q, null, q.name), () => { Sim.S.drafts.Remove(q); BuildBench(); }, false)); }
-            for (int i = Sim.Own.Count - 1; i >= 0; i--) { var q = Sim.Own[i]; list.Add((q.design, $"<b>{q.name}</b>\nBase a new model on it", () => Use(q.design, q.grades, Fresh(q.name)), null, false)); }
+            for (int i = Sim.Own.Count - 1; i >= 0; i--) { var q = Sim.Own[i]; list.Add((q.design, $"<b>{q.name}</b>\nBase a new model on it", () => Follow(q, false), null, false)); }
             var presets = new List<(PresetDef p, VehicleDefinition v, int missing, int year)>(); foreach (var p in content.Catalog.Data.presets) { var v = content.Catalog.FromPreset(p); var need = Sim.Locked(v); int year = 0; foreach (var id in v.modules) year = Mathf.Max(year, Sim.TechFor(id)?.year ?? 0); if (year <= Sim.Year + 1) presets.Add((p, v, need.Count, year)); } presets.Sort((a, b) => (a.missing > 0 ? 1 : 0) != (b.missing > 0 ? 1 : 0) ? (a.missing > 0 ? 1 : -1) : b.year.CompareTo(a.year));
             foreach (var x in presets) { var q = x; list.Add((q.v, $"<b>{q.p.name}</b>\nSuggestion to start from" + (q.missing > 0 ? $"\n<color=#f0b43c>{q.missing} part{(q.missing > 1 ? "s" : "")} still to be developed</color>" : ""), () => Use(q.v, null, Fresh(q.p.name)), null, q.missing > 0)); }
             float w = 8 + list.Count * 98; bench.sizeDelta = new Vector2(Mathf.Min(1076, w + 8), 118); var row = Gui.Scroll(bench, "bench", 4, 6, bench.sizeDelta.x - 8, 108, new Vector2(w, 104), true); float at = 6;

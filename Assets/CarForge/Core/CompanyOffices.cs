@@ -26,7 +26,7 @@ namespace CarForge.Core
                 case "buyer": return 0.4f + built / 35f;
                 case "planner": return 0.4f + Math.Max(0, Line.Stations.Count - 2) / 11f;
                 case "sales": return 0.4f + sold / 35f + agencies * 0.2f;
-                default: return (S.project != "" ? 1.5f : 0) + (Own.Exists(m => m.status == ModelStatus.Developing) ? 1 : 0);
+                default: return (S.project != "" ? 1.5f : 0) + (Developing != null ? 1.5f : 0) + S.inquiries.Count * 0.6f + (Own.Exists(m => m.status == ModelStatus.Developing) ? 1 : 0);
             }
         }
         public float Capacity(string dept) { float c = dept == "admin" && FounderInOffice ? 0.8f : 0; foreach (var w in StaffOf(dept)) c += 0.6f + 0.6f * w.skill; return c; }
@@ -47,7 +47,7 @@ namespace CarForge.Core
                 case "buyer": return Capacity(dept) <= 0 ? "Nobody bargains with the suppliers" : $"Parts cost {BuyerDiscount:P1} less" + (DeliveryDays < Home.delivery ? " and arrive a day sooner" : "");
                 case "planner": return Capacity(dept) <= 0 ? "The foremen plan from day to day" : $"All stations work {PlannerSpeed - 1:P1} faster, retooling takes {1 - PlannerSetup:P0} less";
                 case "sales": return Capacity(dept) <= 0 ? "Buyers have to find their own way here" : $"Buyers choose this company's cars {SalesPull - 1:P1} more often";
-                default: return $"Design goes at {DesignSpeed:0.0} and research at {ResearchSpeed:0.0} days of work a day";
+                default: return $"Design goes at {DesignSpeed:0.0} and research at {ResearchSpeed:0.0} days of work a day" + (Developing != null ? $", the new engine at {EngineSpeed:0.0}" : "");
             }
         }
 

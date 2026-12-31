@@ -29,7 +29,7 @@ namespace CarForge.Lab
         /// <summary>Shows a generated sprite at the largest scale that fits, integer when possible.</summary>
         public void SetPicture(Texture t, float w, float h, float box)
         {
-            Picture.texture = t;
+            Picture.texture = t; Picture.enabled = t != null;
             float s = box / Mathf.Max(w, h);
             if (s >= 1) s = Mathf.Floor(s);
             Picture.rectTransform.sizeDelta = new Vector2(w * s, h * s);
@@ -136,7 +136,7 @@ namespace CarForge.Lab
             var colors = b.colors; colors.highlightedColor = new Color(1.25f, 1.25f, 1.25f); colors.normalColor = new Color(0.9f, 0.9f, 0.9f); colors.selectedColor = new Color(1.1f, 1.1f, 1.1f); colors.disabledColor = new Color(0.55f, 0.55f, 0.55f); colors.fadeDuration = 0.05f;
             b.colors = colors;
             b.onClick.AddListener(() => { Clicked?.Invoke(); click(); });
-            var pic = Picture(root, icon == null ? null : Icons.Get(icon)); float s = size >= 72 ? 48 : size >= 44 ? 36 : 24;
+            var pic = Picture(root, icon == null ? null : Icons.Get(icon)); pic.enabled = icon != null; float s = size >= 72 ? 48 : size >= 44 ? 36 : 24;
             pic.Pin(0.5f, 0.5f, 0, 0, s, s);
             var badge = Picture(root, null); badge.Pin(1, 0, -4, 4, 24, 24); badge.gameObject.SetActive(false);
             Tooltip(root, tip);

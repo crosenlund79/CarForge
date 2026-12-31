@@ -19,7 +19,7 @@ namespace CarForge.Core
             foreach (var name in d.work)
             {
                 int op = Array.IndexOf(Ops, name);
-                foreach (var s in OpSlots[op]) { int i = (int)s, g = GradeGroup(s); Add(a.design.modules[i] != b.design.modules[i] ? SlotDays[i] : a.grades[g] != b.grades[g] ? SlotDays[i] * 0.25f : 0, SlotName(s)); }
+                foreach (var s in OpSlots[op]) { int i = (int)s, g = GradeGroup(s); Add(PartId(a.design, i) != PartId(b.design, i) ? SlotDays[i] : a.grades[g] != b.grades[g] ? SlotDays[i] * 0.25f : 0, SlotName(s)); }
                 for (int i = 0; i < FitKinds.Length; i++) if (FitOp[i] == op) Add(Fitting(a.design, i) != Fitting(b.design, i) ? FitDays : 0, FitKinds[i]);
                 if (name == "finish") Add(a.design.paint != b.design.paint || a.design.paint2 != b.design.paint2 ? PaintDays : 0, "paint");
             }
@@ -138,9 +138,15 @@ namespace CarForge.Core
         /// <summary>M002 companies had engineers but no offices, and three groups of buyers instead of six.</summary>
         void UpgradeOffices()
         {
-            S.version = 3; S.office = Math.Min(S.hall, 3); foreach (var m in S.markets) if (m.queue.Length != Data.segments.Length) Array.Resize(ref m.queue, Data.segments.Length); foreach (var m in S.models) m.Rated = false; S.engineers.Clear();
+            S.version = 3; UpgradeHistory(); S.office = Math.Min(S.hall, 3); foreach (var m in S.markets) if (m.queue.Length != Data.segments.Length) Array.Resize(ref m.queue, Data.segments.Length); foreach (var m in S.models) m.Rated = false; S.engineers.Clear();
             Send("welcome", "", S.founder, "New offices", $"This company comes from an earlier version of CarForge and goes on as it was. New are the offices behind the works: clerks, buyers, planners and salesmen can be engaged there. The {Data.offices[S.office].name.ToLowerInvariant()} is already yours.", "Offices", false, true);
         }
         static bool Old(string part) => part.Length > 3 && part.Substring(2, 2) == "08"; // parts that M001 offered without research
+
+        /// <summary>Companies of the version before knew no production dates or generations. What the records show is filled in.</summary>
+        void UpgradeHistory()
+        {
+            S.version = 4; foreach (var m in S.models) { m.generation = Math.Max(1, m.generation); if (m.built > 0 && m.firstBuilt < 0) { m.firstBuilt = Math.Max(0, m.launched); m.lastBuilt = S.day; } if (m.status == ModelStatus.Retired && m.ended < 0) m.ended = m.lastBuilt = Math.Max(m.launched, m.launched + (S.day - m.launched) / 2); }
+        }
     }
 }

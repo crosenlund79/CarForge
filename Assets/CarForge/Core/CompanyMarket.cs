@@ -38,7 +38,7 @@ namespace CarForge.Core
         /// <summary>Models buyers can currently ask for, anywhere or in one region.</summary>
         public List<CarModel> Offers(CityDef c = null)
         {
-            var l = new List<CarModel>(); foreach (var m in S.models) if (m.launched >= 0 && (m.status == ModelStatus.Ready || StockOf(m) > 0) && (m.maker == 0 || !S.rivals[m.maker - 1].closed) && (c == null || SellsIn(m.maker, c))) l.Add(m); return l;
+            var l = new List<CarModel>(); foreach (var m in S.models) if (m.launched >= 0 && !m.held && (m.status == ModelStatus.Ready || StockOf(m) > 0) && (m.maker == 0 || !S.rivals[m.maker - 1].closed) && (c == null || SellsIn(m.maker, c))) l.Add(m); return l;
         }
 
         public class Share { public CarModel Model; public float Part; public float Fit; }
@@ -116,26 +116,24 @@ namespace CarForge.Core
             return -1;
         }
 
-        void Sell(CarModel m, CityDef c, int seg)
+        void Sell(CarModel m, CityDef c, int seg, int fixedPrice = 0)
         {
-            var s = Local(c, seg); var office = OutletOf(m.maker, c); double freight = Freight(m.maker, c); office.sold++; office.soldMonth++; office.revenueMonth += m.price - freight; office.costMonth += freight;
-            var r = Rate(m); int defects; m.sold++; m.soldMonth++; m.revenue += m.price;
+            int price = fixedPrice > 0 ? fixedPrice : m.price;
+            var s = Local(c, seg); var office = OutletOf(m.maker, c); double freight = Freight(m.maker, c); office.sold++; office.soldMonth++; office.revenueMonth += price - freight; office.costMonth += freight;
+            var r = Rate(m); StockCar car = null; m.sold++; if (fixedPrice == 0) m.soldMonth++; m.revenue += price;
             if (m.maker == 0)
             {
-                int at = S.yard.FindIndex(c => c.model == m.id); var car = S.yard[at]; S.yard.RemoveAt(at); defects = car.defects;
-                S.cash += m.price - freight; Book.cashSales += m.price; Book.cashFreight -= freight; office.costMonth += car.cost; Book.partsUsed += car.cost; Book.sold++; m.partsSold += car.cost; m.labourSold += car.labour; S.totalSold++;
+                int at = S.yard.FindIndex(x => x.model == m.id); car = S.yard[at]; S.yard.RemoveAt(at);
+                S.cash += price - freight; Book.cashSales += price; Book.cashFreight -= freight; office.costMonth += car.cost; Book.partsUsed += car.cost; Book.sold++; m.partsSold += car.cost; m.labourSold += car.labour; S.totalSold++;
                 Know(c.id, 0, 0.007f * (1 - Aware(c, 0)) * (FounderInOffice && office.home ? 1.5f : 1));
                 foreach (int goal in new[] { 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000 }) if (S.totalSold == goal) Publish("sales", $"{goal} cars sold by {S.company}", goal < 100 ? $"The {goal}th customer drove away in a {m.name}. The company says its order book has never looked healthier." : $"{goal} motor cars now carry the name {S.company}. The {m.name} is a familiar sight on the roads round {Home.name}.", m, true);
             }
             else
             {
                 var maker = S.rivals[m.maker - 1]; m.stockLimit--; maker.cash += m.price - freight; maker.profitMonth += m.price - freight - PartsCost(m); maker.soldMonth++; office.costMonth += RivalUnitCost(m); Know(c.id, m.maker, 0.002f);
-                defects = Rnd() < 0.35f ? 1 : 0;
             }
             // The fate of the car is settled now but only felt later.
-            float trouble = (1 - r.Reliability) * 1.05f; int claims = 0;
-            while (claims < 3 && Rnd() < trouble) { trouble -= 0.45f; claims++; S.field.Add(new FieldEvent { day = S.day + 20 + Rnd(260), model = m.id, claim = true }); }
-            for (int i = 0; i < defects; i++) if (Rnd() < 0.8f) { claims++; S.field.Add(new FieldEvent { day = S.day + 6 + Rnd(110), model = m.id, claim = true, fault = true }); }
+            int claims = Fate(m, car, r);
             float value = Fit(s, r, r.Reliability) / Math.Max(0.35f, s.want + 0.12f);
             S.field.Add(new FieldEvent { day = S.day + 60 + Rnd(120), model = m.id, score = 100 * Clamp(0.30f + 0.52f * value - 0.27f * claims) });
         }
@@ -158,7 +156,7 @@ namespace CarForge.Core
                     if (own) S.reputation += (e.score - S.reputation) * step; else c.reputation += (e.score - c.reputation) * step;
                     m.record += (Clamp(e.score / 100 + 0.08f) - m.record) * 0.05f; continue;
                 }
-                double cost = ClaimCost(m); m.claims++; m.recentClaims++; m.warranty += cost; m.record = Math.Max(0.05f, m.record - (S.day - m.campaignDay < 180 ? 0.004f : 0.016f));
+                double cost = ClaimCost(m); Tally(m, e); MayHurt(m, e); m.claims++; m.recentClaims++; m.warranty += cost; m.record = Math.Max(0.05f, m.record - (S.day - m.campaignDay < 180 ? 0.004f : 0.016f));
                 if (own) { S.cash -= cost; Book.cashWarranty -= cost; S.reputation = Math.Max(0, S.reputation - 0.25f); } else { c.cash -= cost; c.profitMonth -= cost; c.reputation = Math.Max(0, c.reputation - 0.12f); }
                 if (!m.scandal && m.sold >= 8 && m.recentClaims >= Math.Max(6, (m.soldLast + m.soldMonth) * 0.9f) && ClaimRate(m) > 0.55f) Scandal(m);
             }
@@ -167,7 +165,7 @@ namespace CarForge.Core
         void Scandal(CarModel m)
         {
             m.scandal = true; m.record = Math.Max(0.05f, m.record - 0.12f); if (m.maker == 0) S.reputation = Math.Max(0, S.reputation - 6); else S.rivals[m.maker - 1].reputation -= 5;
-            var r = Rate(m); string cause = r.Stress > 1.15f ? "The engine appears too powerful for its frame" : Data.grades[m.grades[0]].cost < 1 || Data.grades[m.grades[1]].cost < 1 ? "Mechanics blame cheap parts that wear out within months" : Data.tests[m.test].reliability < 0 ? "Mechanics say the design was never properly tried on the road" : "Garages speak of careless assembly";
+            var r = Rate(m); string cause = m.flaws.Exists(f => f.claims > 3) ? $"Again and again it is the {FlawName(m.flaws.Find(f => f.claims > 3).slot)}" : r.Stress > 1.15f ? "The engine appears too powerful for its frame" : Data.grades[m.grades[0]].cost < 1 || Data.grades[m.grades[1]].cost < 1 ? "Mechanics blame cheap parts that wear out within months" : Data.tests[m.test].reliability < 0 ? "Mechanics say the design was never properly tried on the road" : "Garages speak of careless assembly";
             Publish("trouble", $"Owners complain of the {m.name}", $"Garages report repair after repair on the {m.name}: {m.claims} so far on {m.sold} cars. {cause}. {Maker(m)} has not yet said what it will do.", m, m.maker == 0 || S.day - S.lastMajorNews > 20);
         }
 
@@ -198,7 +196,7 @@ namespace CarForge.Core
         {
             var d = Data.rivals[i]; var c = S.rivals[i]; string name = d.names[c.nameIndex++]; var v = new VehicleDefinition { name = name, paint = paint, paint2 = paint2 }; foreach (var id in modules) v.modules[(int)Catalog.Get(id).Slot] = id; BestFittings(v, c);
             var m = new CarModel { id = S.nextModel++, maker = i + 1, name = name, design = v, grades = d.lean == 0 ? new[] { 1, 1, 1 } : new[] { 1, 1, 2 }, test = 1, status = ModelStatus.Ready, launched = S.day, stockLimit = Math.Max(1, d.capacity / 3), planned = d.capacity / 2 };
-            m.record = Rate(m).Reliability; m.price = BestPrice(m, i + 1, Others(m), out _); S.models.Add(m);
+            m.record = Rate(m).Reliability; HideFlaws(m); m.price = BestPrice(m, i + 1, Others(m), out _); S.models.Add(m);
         }
         /// <summary>Home, territories and knowledge a maker starts with.</summary>
         void SettleRival(int i)
@@ -256,22 +254,23 @@ namespace CarForge.Core
         {
             for (int i = 0; i < S.rivals.Count; i++)
             {
-                var c = S.rivals[i]; var d = Data.rivals[c.def]; int maker = i + 1;
+                var c = S.rivals[i]; var d = Data.rivals[c.def]; int maker = i + 1; if (!c.closed) RivalQuality(i);
                 if (c.closed) { if (S.day - c.closedDay >= 300) Reopen(i); continue; }
                 var range = RangeOf(maker); if (range.Count == 0) continue; double labour = 0; foreach (var m in range) labour += RivalLabour(m) / range.Count; double selling = 0; foreach (var o in S.outlets) if (o.maker == maker && !o.home) selling += Upkeep(o);
                 double fixedCost = RivalOverhead * priceNow * HomeOf(maker).rent + c.capacity * labour + selling; c.cash -= fixedCost; double reserve = (5000 + c.capacity * 350) * priceNow; if (c.cash > reserve) c.cash -= (c.cash - reserve) * 0.5; /* paid out to the owners */ c.profitMonth -= fixedCost + c.capacity * CapacityCost * priceNow * 0.012;
                 c.profitLast = c.profitMonth; c.soldLast = c.soldMonth; c.badMonths = c.profitMonth < 0 ? c.badMonths + 1 : 0; c.profitMonth = 0; c.soldMonth = 0; c.planned = 0; float want = 0; string move = null;
                 foreach (var m in range)
                 {   // price follows demand and rivals, but only in steps a customer would accept
-                    var others = Others(m); int stock = m.stockLimit, old = m.price, target = BestPrice(m, maker, others, out _); if (stock > Math.Max(3, m.soldLast * 1.5f)) target = (int)(target * 0.94f); else if (stock == 0 && m.missedLast > 0) target = (int)(target * 1.04f);
+                    var others = Others(m); int stock = m.stockLimit, old = m.price, target = BestPrice(m, maker, others, out _); if (stock > Math.Max(3, m.soldLast * 1.5f)) target = (int)(target * 0.94f); else if (stock == 0 && m.missedLast > 0) target = (int)(target * 1.04f); if (c.war > S.day) target = (int)(target * 0.93f);
                     m.price = (int)Math.Round(Math.Max(m.price * 0.93f, Math.Min(m.price * 1.05f, target)) / 5) * 5; float w = Expect(m, maker, others, m.price, 0, null, out _); want += w;
                     m.planned = (int)Math.Max(0, Math.Round(w * 1.05f + Math.Max(1.5f, w * 0.4f) - stock)); c.planned += m.planned;
                     if (m.price < old - 4) move = $"Cut the {m.name} to ${m.price:N0} to move stock"; else if (m.price > old + 4 && move == null) move = $"Raised the {m.name} to ${m.price:N0} on strong demand";
                 }
-                c.plan = move ?? (c.planned > c.capacity ? "Selling all it can build" : "Holding steady");
+                if (d.bent == "price" && c.war < S.day - 700 && S.leader == 0 && c.badMonths < 2 && c.cash > 3000 && Rnd() < 0.12f) { c.war = S.day + 210; Publish("rival", $"{d.name} takes up the fight", $"The house will not leave the front rank to {S.company} without a struggle and lowers its prices for the season.", range[range.Count - 1], S.day - S.lastMajorNews > 15); }
+                c.plan = c.war > S.day ? $"Undercutting {S.company}" : move ?? (c.planned > c.capacity ? "Selling all it can build" : "Holding steady");
                 double place = CapacityCost * priceNow; if (c.planned > c.capacity * 1.1f && c.cash > place * 2 + 900) { int add = (int)Math.Min(1 + c.capacity * 0.12f, (c.cash - 900) / place); c.capacity += add; c.cash -= add * place; c.plan = $"Enlarging its works to {c.capacity:0} cars a month"; }
                 else if (c.badMonths >= 3 && c.capacity > 2) { c.capacity = Math.Max(2, c.capacity * 0.8f); c.plan = "Laying off staff after poor months"; }
-                if (Rnd() < 0.05f + 0.035f * Behind(c) && c.cash > 1500) RivalLearns(c); MoveRival(i, range);
+                if (Rnd() < (0.05f + 0.035f * Behind(c)) * (d.bent == "engineer" ? 1.5f : d.bent == "craft" ? 0.75f : 1) && c.cash > 1500) RivalLearns(c); MoveRival(i, range);
                 bool due = S.day - c.lastLaunch > 330 + 30 * i && (S.day - c.lastLaunch > 600 || c.badMonths >= 2 || want < c.capacity * 0.75f || Rnd() < 0.18f);
                 if (due && c.cash > 1000) NewRivalModel(i, range.Count > 1 ? range[0] : want > c.capacity ? range[0] : null);
                 if (c.cash < -400 || c.badMonths > 14 && c.cash < 300) Close(i);
@@ -311,21 +310,31 @@ namespace CarForge.Core
         /// <summary>Designs candidates from the parts the house masters, judges them against the current markets and builds the best.</summary>
         void NewRivalModel(int i, CarModel old)
         {
-            var c = S.rivals[i]; var d = Data.rivals[c.def]; var rng = new Random((int)(S.rng & 0x7fffffff)); Rnd(); CarModel best = null; double bestProfit = 0; var others = Others(old);
+            bool surprise = Rnd() < 0.15f; var c = S.rivals[i]; var d = Data.rivals[c.def]; var rng = new Random((int)(S.rng & 0x7fffffff)); Rnd(); CarModel best = null; double bestProfit = 0; var others = Others(old);
             for (int n = 0, tries = 0; n < 60 && tries < 1500; tries++)
             {
                 var v = Catalog.Compose(rng, x => RivalKnows(c, x.id) ? 1 + 2.5f * Math.Max(0, (TechFor(x.id)?.year ?? 1908) - (Year - 9)) / 9 : 0); if (v == null) continue; n++; var paint = Catalog.Data.paints[rng.Next(Catalog.Data.paints.Length)]; if (paint.tech != "" && !c.techs.Contains(paint.tech)) paint = Catalog.Data.paints[rng.Next(16)]; v.paint = paint.id; v.paint2 = "black"; BestFittings(v, c);
                 var m = new CarModel { maker = i + 1, design = v, grades = new[] { d.grades[rng.Next(2)], d.grades[rng.Next(2)], d.grades[rng.Next(2)] }, test = 1 + rng.Next(2), launched = S.day };
                 var r = Rate(m); m.record = 0.5f * c.reputation / 100 + 0.5f * r.Reliability; m.price = BestPrice(m, i + 1, others, out double p);
-                if (d.lean == 2 && m.price < 1500 * priceNow) p *= 0.4; if (d.lean == 0 && m.price > 1100 * priceNow) p *= 0.6; // houses keep their character unless it hurts
+                if (d.lean == 2 && m.price < 1500 * priceNow) p *= 0.4; if (d.lean == 0 && m.price > 1100 * priceNow) p *= 0.6; if (!surprise) p *= Character(d.bent, v, r, m); // houses keep their character unless it hurts, and now and then surprise everybody
                 if (best == null || p > bestProfit) { best = m; bestProfit = p; }
             }
             c.lastLaunch = S.day; if (best == null || bestProfit <= 0) return;
             string name = d.names[c.nameIndex % d.names.Length] + (c.nameIndex >= d.names.Length ? c.nameIndex >= 2 * d.names.Length ? " III" : " II" : ""); c.nameIndex++;
-            best.id = S.nextModel++; best.name = best.design.name = name; best.status = ModelStatus.Ready; best.stockLimit = 0; best.planned = (int)Math.Ceiling(c.capacity / 2); c.planned += best.planned; c.cash -= Data.tests[best.test].cost + 200; c.profitMonth -= Data.tests[best.test].cost + 200;
-            if (old != null) old.status = ModelStatus.Retired; S.models.Add(best); c.plan = $"Launched the {name}"; foreach (var o in S.outlets) if (o.maker == i + 1) Know(o.city, i + 1, 0.05f);
+            best.id = S.nextModel++; best.name = best.design.name = name; best.status = ModelStatus.Ready; best.stockLimit = 0; if (old != null) { best.parent = old.id; best.generation = old.generation + 1; best.record = 0.6f * best.record + 0.4f * old.record; } HideFlaws(best); best.planned = (int)Math.Ceiling(c.capacity / 2); c.planned += best.planned; c.cash -= Data.tests[best.test].cost + 200; c.profitMonth -= Data.tests[best.test].cost + 200;
+            if (old != null) { old.status = ModelStatus.Retired; old.ended = S.day; } S.models.Add(best); c.plan = $"Launched the {name}"; foreach (var o in S.outlets) if (o.maker == i + 1) Know(o.city, i + 1, 0.05f);
             bool near = S.outlets.Exists(o => o.maker == i + 1 && S.outlets.Exists(x => x.maker == 0 && x.city == o.city));
             Publish("rival", $"{d.name} unveils the {name}", $"{Praise(Rate(best))} It {(old != null ? $"replaces the {old.name} and " : "")}costs ${best.price:N0} in {HomeOf(i + 1).name}. Other makers will want to look at their own prices.", best, near && S.day - S.lastMajorNews > 12);
+        }
+
+        /// <summary>How well a design suits what a house stands for, as a factor on what it expects to earn.</summary>
+        float Character(string bent, VehicleDefinition v, Ratings r, CarModel m)
+        {
+            switch (bent)
+            {
+                case "price": return 0.75f + 0.5f * Clamp(1.4f - m.price / (900 * priceNow)); case "craft": return 0.6f + 0.35f * r.Finish + 0.35f * r.Comfort; case "sport": return 0.6f + 0.75f * r.Performance; case "haul": return 0.7f + 0.35f * r.Cargo + 0.3f * r.Reliability;
+                case "engineer": { float fresh = 0; foreach (var id in v.modules) if (TechFor(id) is TechDef t && t.year > Year - 5) fresh++; return 0.7f + 0.12f * fresh; } default: return 1;
+            }
         }
 
         void Close(int i)

@@ -3,6 +3,10 @@
 Game versions (`bundleVersion`) per `.frogbox/docs/CONVENTIONS.md`. Newest first.
 
 ## [Unreleased]
+- M004 Engineering & Reputation: engine families of the company's own, an engine works with four stages, and engines from own works, a contractor or both.
+- Generations and variants that pay only for what is new; a showroom of every model ever built.
+- Repairs have causes that can be investigated; parts can be changed, cars called back, stations set right. Serious defects can lead to accidents.
+- Large orders with price, date and penalty; rivals with a character of their own; a news archive with filters.
 - M003 The Industrial Age: technologies, buyers, prices and economic events from 1908 to about 1935; 23 cars from 120 parts in 32 colours; 73 research projects; six groups of buyers.
 - Larger halls, routes that join with a chosen order, storage tracks, newer equipment that replaces old stations, and an overview of the output of every line.
 - Visible offices with five departments, and synthesised sound with volume settings.

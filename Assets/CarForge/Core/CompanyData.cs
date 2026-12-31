@@ -12,7 +12,7 @@ namespace CarForge.Core
     [Serializable] public class PaceDef { public string name, tip; public float speed = 1, faults = 1; }
     [Serializable] public class HallDef { public string name, tip, floor; public int width, depth, cost, rent; public PropSpot[] dressing = Array.Empty<PropSpot>(); }
     [Serializable] public class SegmentDef { public string id, name, tip, icon; public float buyers, growth, budget, sense, want, reliability, performance, comfort, finish, room, economy, cargo; }
-    [Serializable] public class RivalDef { public string id, name, motto, color, paint, paint2; public int cash, capacity, lean; public int[] grades; public string[] names, modules, techs = Array.Empty<string>(), territories = Array.Empty<string>(), secondModules = Array.Empty<string>(); public string home, secondPaint = "black"; }
+    [Serializable] public class RivalDef { public string id, name, motto, color, paint, paint2; public int cash, capacity, lean; public int[] grades; public string[] names, modules, techs = Array.Empty<string>(), territories = Array.Empty<string>(), secondModules = Array.Empty<string>(); public string home, secondPaint = "black", bent = "", character = ""; }
 
     /// <summary>A sales region round a city. Buyers, budgets and taste are relative to the ordinary buyer groups.</summary>
     [Serializable]
@@ -43,13 +43,16 @@ namespace CarForge.Core
     /// <summary>A representative event of the time. It changes conditions in some countries for a while and decides nothing for anybody.</summary>
     [Serializable] public class EventDef { public string id, name, headline, body, kind, tip; public int year, month, months; public string[] countries = Array.Empty<string>(); public float[] buyers; public float budget = 1, parts = 1, wages = 1, duty = -1; }
 
+    /// <summary>A customer who orders many cars at once, and what the cars must be able to do, judged like buyers judge them.</summary>
+    [Serializable] public class ContractDef { public string id, name, icon, text, segment; public int from = 1908, to = 2100, most = 60; public float price = 1, size = 1, reliability, cargo, room, comfort, finish, performance, economy; }
+
     [Serializable]
     public class GameData
     {
         public int startYear, startMonth, cash, ticksPerDay; public float moveSpeed;
         public ComponentDef[] components; public GradeDef[] grades; public TestDef[] tests; public PaceDef[] paces; public HallDef[] halls;
         public SegmentDef[] segments; public RivalDef[] rivals; public string[] people; public CityDef[] cities; public TechDef[] techs; public OutletLevel[] outlets; public int[] advertising;
-        public EraDef era; public EventDef[] events; public OfficeDef[] offices; public DeptDef[] departments;
+        public ContractDef[] contracts = Array.Empty<ContractDef>(); public EraDef era; public EventDef[] events; public OfficeDef[] offices; public DeptDef[] departments;
     }
 
     // ================================================================ state (the save file)
@@ -69,15 +72,39 @@ namespace CarForge.Core
         public double revenue, partsSold, labourSold, warranty;
         public int soldMonth, soldLast, missedMonth, missedLast, builtMonth, builtLast;
         public int recentClaims, campaignDay = -999; public bool scandal; public int milestone, planned;
+        public int parent, generation = 1, firstBuilt = -1, lastBuilt = -1, ended = -1, studied = -999; public bool held; public List<Flaw> flaws = new List<Flaw>(); public List<MonthCount> log = new List<MonthCount>(); // log: cars built by month
         [NonSerialized] public bool Rated; [NonSerialized] public Ratings Raw; // a released design never changes, so its rating is kept
     }
 
     [Serializable] public class Worker { public int id, station; public string name, role = ""; public float skill; public int wage; public bool founder, engineer; public int hired; }
     [Serializable] public class PartStock { public string key; public int count; public double value; }
     [Serializable] public class PartOrder { public string key; public int count, due; public double value; }
-    [Serializable] public class StockCar { public int model, day, defects; public float cost, labour; }
+    [Serializable] public class StockCar { public int model, day, defects; public float cost, labour; public bool inspected; public List<int> faults = new List<int>(); }
     /// <summary>Something that will happen to a car already sold.</summary>
-    [Serializable] public class FieldEvent { public int day, model; public bool claim, fault; public float score; }
+    [Serializable] public class FieldEvent { public int day, model, cause, area, station, flaw, made; public bool claim, fault; public float score; }
+    [Serializable] public class MonthCount { public int month, count; }
+
+    /// <summary>A hidden weakness of one part of a design. Cars built from the day 'cured' on are free of it.</summary>
+    [Serializable] public class Flaw { public int slot, cured = -1, recall = -1, claims, cars; public float chance; public bool known; }
+    /// <summary>Repairs of one kind, counted by the month in which the cars were built. 'studied' of them have been investigated.</summary>
+    [Serializable] public class FaultTally { public int model, month, area, cause, station, flaw, count, studied; }
+    [Serializable] public class Inquiry { public int model; public float left; }
+    [Serializable] public class Incident { public int day, model, area, flaw, harm; public bool warned; public string city = "", part = ""; public double cost; }
+    [Serializable] public class CareState { public int station, until; }
+
+    public enum EngineStatus { Developing, Ready, Retired }
+    /// <summary>One version of an engine the company developed itself. 'shape' is the kind of engine in the catalogue it is built like.</summary>
+    [Serializable]
+    public class OwnEngine
+    {
+        public int id, parent, version = 1, tune = 1, make = 1, test = 1, since, keep, source, made, madeMonth, madeLast, cost; public string name = "", shape = ""; public EngineStatus status; public float size = 1, devLeft, devTotal, hp, litres, weight, thrift = 1, reliability, work = 1, comfort, finish;
+        public List<int> bad = new List<int>(); // stages that left a fault in engines now in the stores
+        public string Title => version > 1 ? $"{name} Mk {version}" : name;
+    }
+    [Serializable] public class EngineStage { public int level = 1; public float value, install; }
+    [Serializable] public class EngineUnit { public int engine, stage, fault; public float progress, cost; public bool done; }
+    /// <summary>state: 0 offered, 1 signed, 2 fulfilled, 3 failed, 4 gone.</summary>
+    [Serializable] public class Contract { public int id, state, quantity, delivered, price, offered, expires, days, due, model; public string kind = "", city = ""; public double penalty; public bool first; }
 
     /// <summary>One month of accounts. Cash items and profit items are kept apart, so tied-up money stays visible.</summary>
     [Serializable]
@@ -119,7 +146,7 @@ namespace CarForge.Core
     public class RivalState
     {
         public int def; public double cash; public float capacity, progress, reputation = 50, awareness = 0.6f; public bool closed; public int closedDay;
-        public int nameIndex, lastLaunch, lastMove, badMonths, planned; public List<string> techs = new List<string>(); public double profitMonth, profitLast; public int soldMonth, soldLast; public string plan = "";
+        public int nameIndex, lastLaunch, lastMove, badMonths, planned; public List<string> techs = new List<string>(); public double profitMonth, profitLast; public int soldMonth, soldLast, war; public string plan = "";
     }
 
     [Serializable]
@@ -140,6 +167,8 @@ namespace CarForge.Core
         public List<string> techs = new List<string>(); public List<TechProgress> progress = new List<TechProgress>(); public string project = ""; public bool founderResearch; public List<Worker> engineers = new List<Worker>(); // engineers looking for a post
         public List<Memo> memos = new List<Memo>(); public List<Watch> watches = new List<Watch>(); public int guideSeen;
         public LineSave line; public int lastMajorNews = -99, totalSold, totalBuilt; public bool guideDone; public int guideHired, guideExpanded;
+        public List<OwnEngine> engines = new List<OwnEngine>(); public List<EngineStage> shop = new List<EngineStage>(); public List<EngineUnit> shopUnits = new List<EngineUnit>(); public List<FaultTally> faults = new List<FaultTally>(); public List<Inquiry> inquiries = new List<Inquiry>();
+        public List<Incident> incidents = new List<Incident>(); public List<CareState> care = new List<CareState>(); public List<Contract> contracts = new List<Contract>(); public int leader = -1, leadNext = -1, leadMonths;
     }
 
     /// <summary>What a design is worth. As engineering values these grow over the decades; judged by the buyers of a year they run from 0 to 1.</summary>

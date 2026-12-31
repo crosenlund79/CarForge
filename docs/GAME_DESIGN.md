@@ -1,7 +1,7 @@
 # CarForge — Game Design Document
 
 **Project:** CarForge | **Studio:** FrogBox Games  
-**Document version:** 0.4 (M002 markets and innovation) | **Date:** 2026-12-31  
+**Document version:** 0.5 (M003 the industrial age, M004 engineering and reputation) | **Date:** 2026-12-31  
 **Status:** Living design reference; not an approved implementation commission.
 
 ## 0. How to use this document
@@ -44,12 +44,17 @@ If a later approved milestone or owner decision disagrees with this document, re
 | Sales reach is local at first and extended by investing in outlets with limited capacity, not by clicking countries | Confirmed (M002) |
 | Rivals have home regions, territories and product ranges | Confirmed (M002) |
 | Research separates available parts, parts to be developed and later eras; it unlocks usable parts and methods | Confirmed (M002) |
+| Cars are judged against the standard of their year; engineering values never change, expectations do. Events change conditions, never results | Confirmed (M003) |
+| Routes may join with a chosen order and have storage tracks; joined routes build one model. Newer equipment is an alternative, never forced | Confirmed (M003) |
+| Departments are real capacity with visible desks, without managing individuals | Confirmed (M003) |
+| Own engines need research, engineers, time and money, and improve by version; buying stays a full alternative | Confirmed (M004) |
+| Every repair has a true cause in the simulation; the player learns it by investigating. Accidents follow only from real defects and are told soberly | Confirmed (M004) |
 | Self-contained simulation core, data-driven content, explainable outcomes | Proposed architecture |
 | Campaign spanning the birth of the automobile to around 2050, starting as a garage-scale founder | Direction endorsed by owner; approximately 1890–2050 is a planning target, exact dates/pacing open |
 | Develop proprietary engine/powertrain families, with later hybrid and battery-electric technologies and possible hydrogen | Direction; future gameplay, not M000 |
 | Factories, stations, workforce and visible office departments evolve with era, staffing and investment | Direction; future gameplay, not M000 |
 | PC single-player first, with optional scenario modes | Proposal |
-| M000 visual and technical exploration, then staged gameplay milestones | M000 accepted, M001 and M002 delivered; later milestones not approved |
+| M000 visual and technical exploration, then staged gameplay milestones | M000 accepted; M001, M002, M003 and M004 delivered; later milestones not approved |
 
 ---
 
@@ -230,6 +235,8 @@ Support original grid/module placement, connections and sensible movement paths.
 
 **As built in M002:** routes without branches on a 2 m grid, one model per line, retooling per station according to the parts that differ. See [M002_MARKETS_AND_INNOVATION.md](M002_MARKETS_AND_INNOVATION.md). Junctions remain open.
 
+**As built in M003:** a route may begin at or end in another one; joined routes form a group that builds one model, with a rank for each branch and storage tracks for six cars. Newer stations replace old ones in place, with days of installation. Sorting different models on a shared stretch remains open.
+
 ### 5.2 Throughput and production constraints
 
 Production is governed by resources, workstations, staff, tooling, route/buffer capacity and customer orders or stock targets. A line cannot manufacture more completed units than its slowest effective process can sustain. Consider rejects, rework, changeovers, component shortages and downtime.
@@ -327,6 +334,8 @@ Contract opportunities can provide useful alternative demand: public fleet/utili
 
 **As built in M002:** seven regional markets on a period map, three sizes of sales outlet, advertising per region, carriage paid by the maker and duty paid by the buyer. Dealers are aggregated; contracts, licensing and foreign works remain open.
 
+**As built in M004:** orders for many cars by twelve kinds of customers, with demands judged by the standard of the year, a fixed price and a date. Licensing and foreign works remain open.
+
 ## 7. Business finance and corporate strategy
 
 The financial backbone must be internally consistent. Build depth in accounting/data, but present concise executive information. The player should be able to answer: What made money? Where did it go? What constrains our expansion? How long can we afford this?
@@ -394,6 +403,8 @@ Hybrid and battery-electric powertrains must eventually be playable technologies
 Exact dates and regional regulations need historical research and careful game abstraction. Consider fixed major historical events with alternate-history variability as separate modes. This should not impose a deterministic historical outcome on the player's fictional company.
 
 **As built in M002:** 18 projects of about 1908-1910 in four fields, done by the founder and engineers and paid by the day; five later technologies are shown as an outlook. Own engine development is untouched.
+
+**As built in M003 and M004:** 73 projects to about 1935, each with the year in which it becomes possible, and 14 economic events. Engine families are developed apart from research, by the same engineers.
 
 ### 8.3 Disruptions and field quality
 

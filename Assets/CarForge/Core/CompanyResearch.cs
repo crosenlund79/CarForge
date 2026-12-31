@@ -23,10 +23,10 @@ namespace CarForge.Core
         }
         public PartAccess Access(string part) { var t = TechFor(part); return t == null || Knows(t.id) ? PartAccess.Available : t.later ? PartAccess.LaterEra : PartAccess.NeedsResearch; }
         /// <summary>Parts of a drawing the company cannot make yet.</summary>
-        public List<string> Locked(VehicleDefinition v) { var l = new List<string>(); foreach (var id in v.modules) if (Access(id) != PartAccess.Available) l.Add(id); for (int i = 0; i < FitKinds.Length; i++) { var f = Fitting(v, i); if (Access(f) != PartAccess.Available) l.Add(f); } return l; }
+        public List<string> Locked(VehicleDefinition v) { var l = new List<string>(); foreach (var id in v.modules) if ((v.engine == 0 || id != v.modules[(int)Slot.Engine]) && Access(id) != PartAccess.Available) l.Add(id); for (int i = 0; i < FitKinds.Length; i++) { var f = Fitting(v, i); if (Access(f) != PartAccess.Available) l.Add(f); } return l; }
 
         /// <summary>Days of research done per day.</summary>
-        public float ResearchSpeed { get { float v = S.founderResearch && Founder.station == 0 ? 1 : 0; foreach (var w in S.workers) if (w.engineer) v += 0.5f + 0.5f * w.skill; return v; } }
+        public float ResearchSpeed { get { float v = S.founderResearch && Founder.station == 0 ? 1 : 0; foreach (var w in S.workers) if (w.engineer) v += (0.5f + 0.5f * w.skill) * (Developing != null ? 0.6f : 1); return v; } }
         public float DoneDays(TechDef t) { foreach (var p in S.progress) if (p.id == t.id) return p.days; return 0; }
 
         /// <summary>Null when the work can begin, otherwise what stands in the way.</summary>

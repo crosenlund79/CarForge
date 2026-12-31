@@ -123,6 +123,7 @@ namespace CarForge.Game
                 case StationStatus.Installing: return $"New equipment is being installed: {Mathf.Max(0.1f, s.Install):0.0} days left";
                 case StationStatus.NoWorker: return "Nobody works here";
                 case StationStatus.NoOrder: return s.Line?.Model == 0 ? "No model is assigned to this line" : "The stock target is met";
+                case StationStatus.NoParts when Sim.Missing(s) is var gone && gone.Count > 0 && Sim.EngineOf(gone[0]) is OwnEngine eng: return $"Waits for an engine: no {eng.Title} in the stores";
                 case StationStatus.NoParts: { var l = Sim.Missing(s).ConvertAll(Sim.PartName); return "Out of parts" + (l.Count > 0 ? ": " + string.Join(", ", l) : ""); }
                 default: return "Stopped";
             }

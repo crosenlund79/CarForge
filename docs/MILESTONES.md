@@ -51,7 +51,7 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 - Build required: yes (Win64), shared as a GitHub development pre-release
 
 ### M004 - Engineering & Reputation
-- Status: In progress (approved 2026-12-31), continues on the M003 checkpoint
+- Status: Delivered 2026-12-31, awaiting the owner's playtest. Branch `m004-engineering-reputation`, based on the M003 checkpoint `e25f9de`
 - Scope: own engine families and improved variants; engine works with stock and mixed sourcing; model generations and variants; attributable faults and investigations; repairs, recalls and safety incidents; newspapers, archive and historical showroom; more independent rivals; contracts and viable specialisations.
 - Out of scope: detailed engine engineering, a large simulation of suppliers, modern regulation.
 - Acceptance (owner tests): checklist in [M004_ENGINEERING_AND_REPUTATION.md](M004_ENGINEERING_AND_REPUTATION.md#playtest-checklist)

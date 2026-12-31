@@ -75,10 +75,11 @@ namespace CarForge.Core
         public string name = "";
         public string[] modules = new string[Catalog.SlotCount];
         public string paint = "", paint2 = "";
+        public int engine; // an engine of the company's own that takes the place of the bought one with the same shape, 0 = none
         public string[] fittings = Array.Empty<string>(); // springs, brakes, gearbox: matter to the company, invisible in the picture
 
         public VehicleDefinition Clone() =>
-            new VehicleDefinition { name = name, modules = (string[])modules.Clone(), paint = paint, paint2 = paint2, fittings = (string[])(fittings ?? Array.Empty<string>()).Clone() };
+            new VehicleDefinition { name = name, modules = (string[])modules.Clone(), paint = paint, paint2 = paint2, engine = engine, fittings = (string[])(fittings ?? Array.Empty<string>()).Clone() };
 
         /// <summary>Deterministic identity used for caching and saves; the name is not part of it.</summary>
         public string Key => string.Join(",", modules) + "|" + paint + "|" + paint2;

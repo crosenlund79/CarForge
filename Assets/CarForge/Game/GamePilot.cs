@@ -10,7 +10,7 @@ using UnityEngine.InputSystem.LowLevel;
 namespace CarForge.Game
 {
     /// <summary>
-    /// Developer self-check. "-cfgame folder" plays through a company using the same commands as the buttons, saves
+    /// Developer self-check. "-cfgame folder" (with "-cfonly": established companies only) plays through a company using the same commands as the buttons, saves
     /// screenshots of every page and writes game_report.txt, then quits. Uses its own save folder.
     /// </summary>
     public class GamePilot : MonoBehaviour
@@ -31,6 +31,7 @@ namespace CarForge.Game
             dir = Arg; Directory.CreateDirectory(dir); App.SaveFolder = Path.Combine(dir, "saves"); Directory.CreateDirectory(App.SaveFolder);
             Application.logMessageReceived += (m, s, t) => { if (t != LogType.Log) { errors++; Note($"{t} after {step}: {m}\n{s}"); } };
             QualitySettings.vSyncCount = 0; Application.targetFrameRate = 120; InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; mouse = InputSystem.AddDevice<Mouse>("PilotMouse"); yield return Wait(20); yield return Shot("01_menu");
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-cfonly") >= 0) { yield return Mature(); Note($"Warnings and errors: {errors}, failed checks: {failed}"); Application.Quit(); yield break; }
             App.NewCompany(); yield return Shot("02_choose_city_detroit"); App.Founding.Pick("copenhagen", App.Data); yield return Shot("03_choose_city_copenhagen"); App.CloseDialog();
             foreach (var c in App.Data.cities) if (c.start) { App.StartNew("Trial", "Trial", 3, c.id); Check($"a company starts in {c.name}", S.home == c.id && Sim.Line.Lines.Count == 1 && Sim.Line.Lines[0].Sound && Sim.OutletOf(0, c) != null); }
 
@@ -65,8 +66,8 @@ namespace CarForge.Game
 
             yield return Bigger();
             // presentation must not touch the simulation, and a loaded company must continue identically
-            string before = State(); App.Floor.SetPlanning(false); yield return Wait(5); App.Floor.SetPlanning(true); foreach (Page p in Enum.GetValues(typeof(Page))) if (p != Page.Menu) { App.Go(p); yield return Wait(3); } Check("views do not change the company", before == State());
-            App.Floor.SetPlanning(false); Check("save", App.Write("check")); string file = Path.Combine(App.SaveFolder, "check.json"); Days(100); string a = State(); Check("load", App.LoadFile(file)); Days(100); string b = State(); Check("loaded company continues identically", a == b); if (a != b) { File.WriteAllText(Path.Combine(dir, "a.json"), a); File.WriteAllText(Path.Combine(dir, "b.json"), b); } App.Paper.Clear(); App.Memos.Clear();
+            string before = State(); App.Floor.SetPlanning(false); yield return Wait(5); App.Floor.SetPlanning(true); foreach (Page p in Enum.GetValues(typeof(Page))) if (p != Page.Menu) { App.Go(p); yield return Wait(3); } Check("views do not change the company", Same(before, State()));
+            App.Floor.SetPlanning(false); Check("save", App.Write("check")); string file = Path.Combine(App.SaveFolder, "check.json"); Days(100); string a = State(); Check("load", App.LoadFile(file)); Days(100); string b = State(); Check("loaded company continues identically", Same(a, b)); if (a != b) { File.WriteAllText(Path.Combine(dir, "a.json"), a); File.WriteAllText(Path.Combine(dir, "b.json"), b); } App.Paper.Clear(); App.Memos.Clear();
             double profit = 0; foreach (var m in S.books) profit += m.Profit; Check($"worth equals starting worth plus all profits (difference {Sim.Equity - start - profit:0.00})", Math.Abs(Sim.Equity - start - profit) < 1); Check($"cars built {S.totalBuilt} = sold {S.totalSold} + unsold {S.yard.Count}", S.totalBuilt == S.totalSold + S.yard.Count);
             yield return Page_(Page.Company, "30_company"); yield return Page_(Page.Supplies, "31_supplies"); yield return Page_(Page.People, "32_people"); yield return Page_(Page.Market, "33_market"); ((MarketPage)App.PageOf(Page.Market)).Cars(true); yield return Shot("33b_market_cars"); ((MarketPage)App.PageOf(Page.Market)).Cars(false); yield return Page_(Page.Offices, "33c_offices"); App.SoundDialog(); yield return Shot("33d_sound"); App.CloseDialog(); yield return Page_(Page.Finance, "34_finance"); yield return Page_(Page.News, "35_news");
             yield return Page_(Page.Factory, "36_factory"); App.Paused = false; App.Speed = 8; Application.targetFrameRate = -1; float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount; while (Time.realtimeSinceStartup - t0 < 5) { App.Paper.Clear(); yield return null; } Note($"Live factory at 8x, no vsync: {(Time.frameCount - f0) / 5f:0} fps, {App.Content.Cache.Count} sprites cached");
@@ -93,10 +94,28 @@ namespace CarForge.Game
             var args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-cfmature"); if (at < 0 || at + 1 >= args.Length) { Note("not run: no established companies were given"); yield break; }
             foreach (var f in Directory.GetFiles(args[at + 1], "*.json"))
             {
-                string n = Path.GetFileNameWithoutExtension(f); step = "established company " + n; string path = Path.Combine(App.SaveFolder, n + ".json"); File.Copy(f, path, true); Check($"{step} loads", App.LoadFile(path)); App.Paused = true; Days(6); App.Paper.Clear(); App.Memos.Clear(); S.guideDone = true; Note($"        {Sim.Today}: {S.workers.Count} people, {Sim.Line.Lines.Count} lines, {S.totalSold} cars sold");
+                string n = Path.GetFileNameWithoutExtension(f); step = "established company " + n; App.Memos.Clear(); string path = Path.Combine(App.SaveFolder, n + ".json"); File.Copy(f, path, true); Check($"{step} loads", App.LoadFile(path)); App.Paused = true; Days(6); App.Paper.Clear(); App.Memos.Clear(); S.guideDone = true; Note($"        {Sim.Today}: {S.workers.Count} people, {Sim.Line.Lines.Count} lines, {S.totalSold} cars sold");
                 yield return Page_(Page.Factory, n + "_01_live"); App.Floor.SetPlanning(true); App.Floor.Fit(); yield return Shot(n + "_02_planning"); App.Floor.Select(Sim.Line.Lines[Sim.Line.Lines.Count - 1]); App.Floor.SetPlanning(false); yield return Shot(n + "_03_line"); App.Floor.Output(); yield return Shot(n + "_04_output"); App.CloseDialog(); App.Stage.Scale = 3 * GameApp.FactoryDensity; yield return Shot(n + "_05_close"); App.Floor.Fit(); yield return Page_(Page.Offices, n + "_06_offices"); yield return Page_(Page.Company, n + "_07_company"); yield return Page_(Page.Design, n + "_08_design"); yield return Page_(Page.Research, n + "_09_research"); yield return Page_(Page.Market, n + "_10_market"); ((MarketPage)App.PageOf(Page.Market)).Cars(true); yield return Shot(n + "_11_cars"); yield return Page_(Page.World, n + "_12_world"); yield return Page_(Page.People, n + "_13_people"); yield return Page_(Page.Supplies, n + "_14_supplies"); yield return Page_(Page.Finance, n + "_15_finance"); yield return Page_(Page.News, n + "_16_news");
                 App.Go(Page.Factory); App.Floor.Select((Station)null); App.Paused = false; App.Speed = 8; Application.targetFrameRate = -1; float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount; while (Time.realtimeSinceStartup - t0 < 4) { App.Paper.Clear(); yield return null; } Note($"        {n} live at 8x, no vsync: {(Time.frameCount - f0) / 4f:0} fps, {App.Content.Cache.Count} sprites cached"); App.Paused = true;
+                yield return Workshop(n);
             }
+        }
+
+        /// <summary>M004: an engine of the company's own, made in its works and built into the next generation; quality, contracts, history.</summary>
+        IEnumerator Workshop(string n)
+        {
+            App.Paused = true; Application.targetFrameRate = 120; double start = Sim.Equity, before = 0; foreach (var b in S.books) before += b.Profit; void Lent(int v) { S.cash += v; Sim.CurrentBook().cashLoan += v; S.loan += v; } Lent(400000); int guard = 0;
+            void On(int days) { Days(days); App.Paper.Clear(); App.Memos.Clear(); }
+            while (Sim.Engineers == 0 && guard++ < 6) { var eng = S.engineers.Find(w => w.engineer); if (eng != null) Sim.HireStaff(eng); else On(30); }
+            var old = Sim.Own.FindAll(m => m.status == ModelStatus.Ready && Sim.Builds(m)); old.Sort((a, b) => b.soldLast.CompareTo(a.soldLast)); Check("      a model is in production", old.Count > 0); if (old.Count == 0) yield break; var car = old[0]; yield return Page_(Page.Engines, n + "_20_engines"); while (Sim.Developing != null && guard++ < 60) On(10);
+            var e = Sim.Draft(car.design.modules[(int)Slot.Engine]); e.make = 2; e.test = 2; Sim.Figure(e); ((EnginesPage)App.PageOf(Page.Engines)).NewEngine(e); yield return Shot(n + "_19_new_engine"); App.CloseDialog(); string why = Sim.DevelopEngine(e); Check("      an engine is in development " + why, why == null); if (why != null) yield break; On(20); yield return Page_(Page.Engines, n + "_21_engine_developing"); guard = 0; while (e.status == EngineStatus.Developing && guard++ < 60) On(10); Check($"      the {e.Title} is ready ({e.hp:0} hp)", e.status == EngineStatus.Ready);
+            Check("      engine works built", S.shop.Count > 0 || Sim.BuildShop() == null); On(14); for (int k = 0; k < 4; k++) { Sim.EnlargeStage(k); for (int p = 0; p < 2; p++) { guard = 0; while (S.applicants.Count == 0 && guard++ < 4) On(30); if (S.applicants.Count == 0) break; var w = S.applicants[0]; if (Sim.Hire(w) == null) Sim.AssignStage(w, k); } } On(14);
+            var v = car.design.Clone(); v.engine = e.id; v.name = car.name + " II"; guard = 0; while (Sim.Own.Count >= CompanySim.MaxModels && guard++ < 6) { var spare = Sim.Own.Find(m => m.status == ModelStatus.Ready && m != car); if (spare == null) break; Sim.Retire(spare); }
+            why = Sim.Release(v, car.grades, 1, car.price, out var next, car, true); Check("      next generation released " + why, why == null); if (why != null) yield break; Check("      it costs less than a new design", Sim.NewShare(v, car.grades, out _) < 0.6f); guard = 0; while (next.status != ModelStatus.Ready && guard++ < 20) On(5);
+            var line = Sim.Line.Lines.Find(l => l.Model == car.id); next.keepParts = car.keepParts; next.stockLimit = car.stockLimit; if (line != null) Check("      the line changes over", Sim.AssignModel(line, next) == null); guard = 0; while (next.built < 4 && guard++ < 30) On(10); Check($"      cars leave with our engine ({next.built} built, {e.made} engines made)", next.built >= 4 && e.made >= next.built);
+            Sim.Investigate(car); On(30); guard = 0; while (!S.contracts.Exists(c => c.state == 0) && guard++ < 12) On(10); App.Paper.Clear(); yield return Page_(Page.Contracts, n + "_18_offers"); var offer = S.contracts.Find(c => c.state == 0); if (offer != null) foreach (var m in Sim.Own) if (m.status == ModelStatus.Ready && Sim.Accept(offer, m) == null) break;
+            App.Paper.Clear(); App.Memos.Clear(); App.Paused = false; App.Speed = 1; yield return Page_(Page.Engines, n + "_22_engine_works"); App.Paused = true; App.Paper.Clear(); App.Memos.Clear(); ((QualityPage)App.PageOf(Page.Quality)).Pick(car); yield return Page_(Page.Quality, n + "_23_quality"); yield return Page_(Page.Contracts, n + "_24_contracts"); yield return Page_(Page.History, n + "_25_history"); yield return Page_(Page.News, n + "_26_news"); App.Go(Page.Design); App.Design.Follow(next, true); App.Design.TakeEngine(e); yield return Shot(n + "_27_next_generation"); yield return Page_(Page.Company, n + "_28_company");
+            double after = 0; foreach (var b in S.books) after += b.Profit; Check($"      books balance (difference {Sim.Equity - start - (after - before):0.00})", Math.Abs(Sim.Equity - start - (after - before)) < 1); string file = Path.Combine(App.SaveFolder, n + "_check.json"); Check("      saves", App.Write(n + "_check")); Days(40); string a = State(); Check("      loads", App.LoadFile(file)); Days(40); Check("      and continues identically", Same(a, State()));
         }
 
         // ------------------------------------------------------------ a second mouse, so the real one is left alone
@@ -108,7 +127,7 @@ namespace CarForge.Game
         /// <summary>A row with room for stations from wall to wall.</summary>
         int Row() { for (int z = Sim.Line.Depth - 3; z > 1; z--) { bool free = true; for (int x = 0; x < Sim.Line.Width && free; x++) for (int d = -2; d <= 2; d++) if (Sim.Line.StationAt(x, z + d) != null || Sim.Line.LineAt(x, z + d, out _) != null) free = false; if (free && Sim.Line.DoorSpot(Sim.Line.Width, z, out _, out _, out int side) == null && side == 1) return z; } return -1; }
 
-        /// <summary>Loads companies saved by M001 and M002 when some were given with "-cfold folder". The original file must survive.</summary>
+        /// <summary>Loads companies saved by earlier milestones when some were given with "-cfold folder". The original file must survive.</summary>
         IEnumerator OldSaves()
         {
             var args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-cfold"); if (at < 0 || at + 1 >= args.Length) { Note("not run: no old saves were given"); yield break; } int n = 0;
@@ -120,8 +139,21 @@ namespace CarForge.Game
             }
         }
 
-        /// <summary>The company without what only records what was looked at. Money is compared to 12 digits, as text files round the 16th.</summary>
-        string State() { Sim.CurrentBook(); foreach (var n in S.news) n.read = true; return System.Text.RegularExpressions.Regex.Replace(JsonUtility.ToJson(Sim.Save()), @"-?\d+\.\d{8,}", m => double.Parse(m.Value, System.Globalization.CultureInfo.InvariantCulture).ToString("G12", System.Globalization.CultureInfo.InvariantCulture)); }
+        /// <summary>The company without what only records what was looked at.</summary>
+        string State() { Sim.CurrentBook(); foreach (var n in S.news) n.read = true; return JsonUtility.ToJson(Sim.Save()); }
+        /// <summary>Compares two companies number by number. Text files round the 16th digit of money, so a part in a thousand million may differ; everything else must be equal.</summary>
+        bool Same(string a, string b)
+        {
+            const string number = @"-?\d+\.\d+(?:[eE][-+]?\d+)?"; var x = System.Text.RegularExpressions.Regex.Matches(a, number); var y = System.Text.RegularExpressions.Regex.Matches(b, number); int from = 0, other = 0; var inv = System.Globalization.CultureInfo.InvariantCulture;
+            for (int i = 0; i <= Math.Min(x.Count, y.Count); i++)
+            {
+                bool last = i == x.Count || i == y.Count; int to = last ? a.Length : x[i].Index, too = last ? b.Length : y[i].Index; bool same = to - from == too - other && string.CompareOrdinal(a, from, b, other, to - from) == 0; if (same && last) return x.Count == y.Count;
+                if (same) { double v = double.Parse(x[i].Value, inv), w = double.Parse(y[i].Value, inv); same = Math.Abs(v - w) <= 1e-9 * Math.Max(1, Math.Abs(v)); }
+                if (!same) { int k = Math.Max(0, from - 80); Note("        first difference: " + a.Substring(k, Math.Min(260, a.Length - k)) + "\n        against: " + b.Substring(Math.Max(0, other - 80), Math.Min(260, b.Length - Math.Max(0, other - 80)))); return false; }
+                from = to + x[i].Length; other = too + y[i].Length;
+            }
+            return false;
+        }
 
         /// <summary>Presses every button of every page, a few rounds, with time passing in between.</summary>
         IEnumerator Clicks()

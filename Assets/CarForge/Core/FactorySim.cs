@@ -59,14 +59,16 @@ namespace CarForge.Core
         public float S;       // distance along the current route
         public bool Moving;
         // Company game: which model it is, what has gone into it and how well it was made.
-        public int Model, Line, Defects, Fitted; public float Cost, Labour; public bool Checked;
+        public int Model, Line, Fitted; public float Cost, Labour; public bool Checked; public int Defects => Faults.Count;
+        /// <summary>Each fault as operation + station * 16, so its origin is never lost. Operation 6 is the engine works.</summary>
+        public List<int> Faults = new List<int>();
     }
 
     [Serializable] public class UnitSave
     {
-        public int id, state, model, line, defects, fitted; public float s, cost, labour; public bool moving, inspected; public VehicleDefinition design;
-        public static UnitSave From(Unit u) => new UnitSave { id = u.Id, state = (int)u.State, model = u.Model, line = u.Line, defects = u.Defects, fitted = u.Fitted, s = u.S, cost = u.Cost, labour = u.Labour, moving = u.Moving, inspected = u.Checked, design = u.Design };
-        public Unit Restore() => new Unit { Id = id, State = (AssemblyState)state, Model = model, Line = line, Defects = defects, Fitted = fitted, S = s, Cost = cost, Labour = labour, Moving = moving, Checked = inspected, Design = design };
+        public int id, state, model, line, defects, fitted; public float s, cost, labour; public bool moving, inspected; public VehicleDefinition design; public List<int> faults = new List<int>();
+        public static UnitSave From(Unit u) => new UnitSave { id = u.Id, state = (int)u.State, model = u.Model, line = u.Line, defects = u.Defects, faults = new List<int>(u.Faults), fitted = u.Fitted, s = u.S, cost = u.Cost, labour = u.Labour, moving = u.Moving, inspected = u.Checked, design = u.Design };
+        public Unit Restore() { while (faults.Count < defects) faults.Add(0); return new Unit { Id = id, State = (AssemblyState)state, Model = model, Line = line, Faults = new List<int>(faults), Fitted = fitted, S = s, Cost = cost, Labour = labour, Moving = moving, Checked = inspected, Design = design }; }
     }
     [Serializable] public class StationSave { public int id, x, z, dir, crew, completed, leaving, reserved, line, at = -1, tool, pass = -2, last; public float setup, setupTotal, install; public string def; public float progress, busy, blocked, starved, slack, value; public List<UnitSave> units = new List<UnitSave>(), stored = new List<UnitSave>(); }
     [Serializable] public class RouteSave { public int from, to, line, rank; public bool valid; public int[] cells = Array.Empty<int>(); public List<UnitSave> units = new List<UnitSave>(); }

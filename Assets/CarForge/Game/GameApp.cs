@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 namespace CarForge.Game
 {
-    public enum Page { Menu, Company, Design, Research, Factory, Supplies, People, Market, World, Finance, News, Offices }
+    public enum Page { Menu, Company, Design, Research, Factory, Supplies, People, Market, World, Finance, News, Offices, Engines, Quality, Contracts, History }
 
     /// <summary>The game: main menu, navigation, clock, saving and everything shown on top of the company simulation.</summary>
     public class GameApp : MonoBehaviour
@@ -21,9 +21,9 @@ namespace CarForge.Game
         public int Speed = 1; public bool Paused = true; public Newspaper Paper { get; private set; } public Atlas Atlas { get; } = new Atlas(); public Memos Memos { get; private set; } public FoundingPlan Founding { get; private set; } public GameData Data => data;
         GameData data; readonly Dictionary<Page, PageView> pages = new Dictionary<Page, PageView>();
         RectTransform topBar, menu, dialog, guide, toastBox, tipBox; UnityEngine.UI.Text tipText, toastText, dateText, cashText, nameText; float toastUntil;
-        readonly IconButton[] nav = new IconButton[12]; readonly IconButton[] speeds = new IconButton[5]; IconButton newsButton, mailButton; UnityEngine.UI.Text mailText;
+        readonly IconButton[] nav = new IconButton[14]; readonly IconButton[] speeds = new IconButton[5]; IconButton newsButton, mailButton; UnityEngine.UI.Text mailText;
         readonly Dictionary<string, PixelSprite> pictures = new Dictionary<string, PixelSprite>();
-        float studioScale = 160, menuTurn; PixelSprite menuCar; string menuKey = ""; int menuPick; public string SaveFolder; public string WorldTip; OfficesPage offices; Sound sound; IconButton eraButton; string eraKey = "";
+        float studioScale = 160, menuTurn; PixelSprite menuCar; string menuKey = ""; int menuPick; public string SaveFolder; public string WorldTip; OfficesPage offices; EnginesPage engines; Sound sound; IconButton eraButton; string eraKey = "";
 
         void Awake()
         {
@@ -39,7 +39,7 @@ namespace CarForge.Game
             catch (Exception e) { Debug.LogException(e); Ui.Label(UiRoot, "CarForge could not start: " + e.Message, 26, TextAnchor.MiddleCenter, Ui.Bad).Pin(0.5f, 0.5f, 0, 0, 1400, 200); enabled = false; return; }
             Stage = new Stage(Content); Floor = new FloorView(this); Design = new DesignView(this);
             pages[Page.Company] = new CompanyPage(this); pages[Page.Supplies] = new SuppliesPage(this); pages[Page.People] = new PeoplePage(this);
-            pages[Page.Market] = new MarketPage(this); pages[Page.Finance] = new FinancePage(this); pages[Page.News] = new NewsPage(this); pages[Page.Research] = new ResearchPage(this); pages[Page.World] = new WorldPage(this); pages[Page.Offices] = offices = new OfficesPage(this); sound = Sound.Attach(this);
+            pages[Page.Market] = new MarketPage(this); pages[Page.Finance] = new FinancePage(this); pages[Page.News] = new NewsPage(this); pages[Page.Research] = new ResearchPage(this); pages[Page.World] = new WorldPage(this); pages[Page.Offices] = offices = new OfficesPage(this); pages[Page.Engines] = engines = new EnginesPage(this); pages[Page.Quality] = new QualityPage(this); pages[Page.Contracts] = new ContractsPage(this); pages[Page.History] = new HistoryPage(this); sound = Sound.Attach(this);
             BuildTopBar(); BuildOverlays(); Paper = new Newspaper(this);
             Go(Page.Menu);
             if (GamePilot.Requested) GamePilot.Attach(this);
@@ -63,8 +63,8 @@ namespace CarForge.Game
         // ------------------------------------------------------------ navigation
 
         public static string IconOf(Page p) => NavIcon[(int)p];
-        static readonly string[] NavIcon = { "menu", "home", "design", "research", "factory", "crate", "people", "market", "world", "money", "news", "desk" }; static readonly int[] NavOrder = { 0, 1, 2, 3, 4, 5, 6, 11, 7, 8, 9, 10 };
-        static readonly string[] NavTip = { "Menu: save, load, leave  [Esc]", "Company overview  [1]", "Vehicle design  [2]", "Research and development  [3]", "Factory  [4]", "Supplies and production orders  [5]", "Workforce  [6]", "Market and competitors  [7]", "World map and sales offices  [8]", "Financial reports  [9]", "News archive  [0]", "Offices and departments  [F]" };
+        static readonly string[] NavIcon = { "menu", "home", "design", "research", "factory", "crate", "people", "market", "world", "money", "news", "desk", "engine", "wrench", "doc", "clock" }; static readonly int[] NavOrder = { 0, 1, 2, 3, 12, 4, 5, 6, 11, 13, 7, 8, 9, 10 };
+        static readonly string[] NavTip = { "Menu: save, load, leave  [Esc]", "Company overview  [1]", "Vehicle design  [2]", "Research and development  [3]", "Factory  [4]", "Supplies and production orders  [5]", "Workforce  [6]", "Market and competitors  [7]", "World map and sales offices  [8]", "Financial reports  [9]", "News archive  [0]", "Offices and departments  [F]", "Engines of our own  [E]", "Quality, repairs and recalls  [Q]", "Contracts", "Everything ever built" };
 
         public void Go(Page p)
         {
@@ -76,7 +76,7 @@ namespace CarForge.Game
             if (studio) { Floor.StoreScale(before); Content.Style.Density = StudioDensity; Content.View = ViewMode.Isometric; Stage.Scale = p == Page.Menu ? 192 : studioScale; }
             Design.Show(p == Page.Design); Floor.Show(p == Page.Factory, !studio);
             topBar.gameObject.SetActive(p != Page.Menu); menu.gameObject.SetActive(p == Page.Menu); if (p == Page.Menu) BuildMenu();
-            for (int i = 1; i < nav.Length; i++) nav[i].On = i == (int)p;
+            for (int i = 1; i < nav.Length; i++) nav[i].On = i == (int)(p == Page.Contracts ? Page.Market : p == Page.History ? Page.News : p);
             CloseDialog();
         }
         public PageView PageOf(Page p) => pages.TryGetValue(p, out var v) ? v : null;
@@ -89,8 +89,8 @@ namespace CarForge.Game
                 int k = i; nav[i] = Ui.Button(topBar, NavIcon[i], () => NavTip[k], () => { if (k == 0) PauseMenu(); else Go((Page)k); });
                 int at = Array.IndexOf(NavOrder, i); nav[i].Root.transform.Pin(0, 0.5f, 10 + at * 56 + (at > 0 ? 10 : 0), 0, 52, 52);
             }
-            newsButton = nav[10]; mailButton = Ui.Button(topBar, "mail", () => Sim.UnreadMemos > 0 ? $"{Sim.UnreadMemos} unread message{(Sim.UnreadMemos > 1 ? "s" : "")}  [M]" : "Messages  [M]", () => OpenInbox(null)); mailButton.Root.transform.Pin(0, 0.5f, 10 + 12 * 56 + 20, 0, 52, 52); mailText = Ui.Label(Ui.Box(mailButton.Root.transform, "Count", new Color32(176, 44, 36, 255)).Pin(1, 1, 6, 6, 28, 24), "", 16, TextAnchor.MiddleCenter).Pin(0.5f, 0.5f, 0, 0, 28, 24); mailText.fontStyle = FontStyle.Bold; mailText.transform.parent.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
-            nameText = Ui.Label(topBar, "", 21, TextAnchor.MiddleCenter).Pin(0.5f, 0.5f, 130, 13, 380, 28); dateText = Ui.Label(topBar, "", 17, TextAnchor.MiddleCenter, Ui.Dim).Pin(0.5f, 0.5f, 130, -14, 380, 26); eraButton = Ui.Button(topBar, "news", EraText, () => Go(Page.World), 34); eraButton.Root.transform.Pin(1, 0.5f, -490, 0, 34, 34); eraButton.On = true;
+            newsButton = nav[10]; mailButton = Ui.Button(topBar, "mail", () => Sim.UnreadMemos > 0 ? $"{Sim.UnreadMemos} unread message{(Sim.UnreadMemos > 1 ? "s" : "")}  [M]" : "Messages  [M]", () => OpenInbox(null)); mailButton.Root.transform.Pin(0, 0.5f, 10 + 14 * 56 + 20, 0, 52, 52); mailText = Ui.Label(Ui.Box(mailButton.Root.transform, "Count", new Color32(176, 44, 36, 255)).Pin(1, 1, 6, 6, 28, 24), "", 16, TextAnchor.MiddleCenter).Pin(0.5f, 0.5f, 0, 0, 28, 24); mailText.fontStyle = FontStyle.Bold; mailText.transform.parent.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
+            nameText = Ui.Label(topBar, "", 21, TextAnchor.MiddleCenter).Pin(0.5f, 0.5f, 142, 13, 340, 28); dateText = Ui.Label(topBar, "", 17, TextAnchor.MiddleCenter, Ui.Dim).Pin(0.5f, 0.5f, 142, -14, 340, 26); eraButton = Ui.Button(topBar, "news", EraText, () => Go(Page.World), 34); eraButton.Root.transform.Pin(1, 0.5f, -490, 0, 34, 34); eraButton.On = true;
             string[] icons = { "pause", "play", "speed", "speed", "speed" }; int[] rates = { 0, 1, 2, 4, 8 };
             for (int i = 0; i < 5; i++)
             {
@@ -119,7 +119,7 @@ namespace CarForge.Game
             var l = B("load", "Load company", "Choose a saved company", LoadDialog); l.Enabled = saves.Count > 0;
             B("sound", "Sound", "Volumes", SoundDialog); B("lab", "Visual Lab", "Developer tool: later eras, all pixel densities and rendering controls", OpenLab);
             B("quit", "Quit", "Leave CarForge", Application.Quit);
-            Ui.Label(menu, "M003 The Industrial Age", 16, TextAnchor.LowerLeft, Ui.Dim).Pin(0, 0, 24, 16, 400, 24);
+            Ui.Label(menu, "M004 Engineering and Reputation", 16, TextAnchor.LowerLeft, Ui.Dim).Pin(0, 0, 24, 16, 400, 24);
         }
 
         public RectTransform Dialog(string title, float w, float h)
@@ -158,7 +158,7 @@ namespace CarForge.Game
             foreach (var f in Saves())
             {
                 if (n++ >= 8) break; var file = f; string line = Path.GetFileNameWithoutExtension(f), sub = "";
-                try { var s = JsonUtility.FromJson<CompanyState>(File.ReadAllText(f)); line = s.company + (line == "autosave" ? "  (automatic)" : ""); sub = $"{NewSim().DateText(s.day)}, {Gui.Money(s.cash)}, {s.totalSold} cars sold{(s.version < 3 ? $", from M00{s.version}" : "")}"; } catch (Exception) { sub = "Unreadable file"; }
+                try { var s = JsonUtility.FromJson<CompanyState>(File.ReadAllText(f)); line = s.company + (line == "autosave" ? "  (automatic)" : ""); sub = $"{NewSim().DateText(s.day)}, {Gui.Money(s.cash)}, {s.totalSold} cars sold{(s.version < 4 ? $", from M00{s.version}" : "")}"; } catch (Exception) { sub = "Unreadable file"; }
                 var b = Gui.Action(d, "load", line + $"   <color=#9ea4b2>{sub}</color>", () => "Saved " + File.GetLastWriteTime(file).ToString("d MMMM yyyy HH:mm"), () => LoadFile(file), 680, 54); b.Root.transform.Pin(0.5f, 1, 0, -y, 680, 54); y += 62;
             }
             if (n == 0) Ui.Label(d, "No saved companies", 20, TextAnchor.MiddleCenter, Ui.Dim).Pin(0.5f, 0.5f, 0, 0, 500, 40);
@@ -179,10 +179,10 @@ namespace CarForge.Game
             try { Directory.CreateDirectory(SaveFolder); KeepOld(path); File.WriteAllText(temp, JsonUtility.ToJson(Sim.Save())); if (File.Exists(path)) File.Replace(temp, path, null); else File.Move(temp, path); return true; }
             catch (Exception e) { Debug.LogWarning("[CarForge] could not save: " + e.Message); Toast("The company could not be saved: " + e.Message); return false; }
         }
-        /// <summary>A company saved by M001 or M002 is copied to "name_M001.json" or "name_M002.json" before anything can replace it. That version can still open the copy.</summary>
+        /// <summary>A company saved by an earlier milestone is copied to "name_M001.json", "name_M002.json" or "name_M003.json" before anything can replace it. That version can still open the copy.</summary>
         static void KeepOld(string path)
         {
-            if (!File.Exists(path)) return; string text = File.ReadAllText(path), tag = text.StartsWith("{\"version\":1,") ? "_M001" : text.StartsWith("{\"version\":2,") ? "_M002" : null; string kept = path.Substring(0, path.Length - 5); if (tag == null || kept.Contains(tag)) return; string name = kept + tag + ".json"; for (int i = 2; File.Exists(name); i++) { if (File.ReadAllText(name) == text) return; name = $"{kept}{tag}_{i}.json"; } File.Copy(path, name);
+            if (!File.Exists(path)) return; string text = File.ReadAllText(path), tag = text.StartsWith("{\"version\":1,") ? "_M001" : text.StartsWith("{\"version\":2,") ? "_M002" : text.StartsWith("{\"version\":3,") ? "_M003" : null; string kept = path.Substring(0, path.Length - 5); if (tag == null || kept.Contains(tag)) return; string name = kept + tag + ".json"; for (int i = 2; File.Exists(name); i++) { if (File.ReadAllText(name) == text) return; name = $"{kept}{tag}_{i}.json"; } File.Copy(path, name);
         }
         /// <summary>Opens the inbox, at a message when one is given.</summary>
         public void OpenInbox(Memo m) { if (Playing) Memos.Open(m); }
@@ -213,7 +213,7 @@ namespace CarForge.Game
         public PixelSprite CarPicture(VehicleDefinition v, int density)
         {
             string key = v.Key + "|" + density; if (pictures.TryGetValue(key, out var s) && s.Alive) return s;
-            if (pictures.Count > 90) { foreach (var p in pictures.Values) p.Release(); pictures.Clear(); foreach (var p in pages.Values) p.Refresh(); Design.Refresh(); }
+            if (pictures.Count > 260) { foreach (var p in pictures.Values) p.Release(); pictures.Clear(); foreach (var p in pages.Values) p.Refresh(); Design.Refresh(); }
             return pictures[key] = Content.VehicleOnce(v, AssemblyState.Finished, 180, ViewMode.Isometric, new SpriteStyle { Density = density });
         }
         public PixelSprite PartPicture(string module, int size)
@@ -245,7 +245,8 @@ namespace CarForge.Game
             if (s.techs.Count == 0 && s.project == "") return ("research", "<b>9. Look ahead.</b> Research opens better parts and methods. The founder can begin, an engineer does it faster.", Page.Research);
             if (s.outlets.FindAll(o => o.maker == 0).Count == 1) return ("world", "<b>10. Beyond the city.</b> An agency in another region finds new buyers. Look at carriage, duty and who already sells there.", Page.World);
             if (Sim.OfficeStaff == 0) return ("desk", "<b>11. More than a workshop.</b> Clerks, buyers, planners and salesmen each lift the whole company. Engage the first in the offices.", Page.Offices);
-            return ("star", "<b>12. The company is yours.</b> Give each line its own model, watch the rivals, and answer your messages. Close this note when you like.", Page.Market);
+            if (s.hall >= 2 && s.engines.Count == 0) return ("engine", "<b>12. The heart of the car.</b> With an engineer the company can design an engine of its own, and later build it. Not needed, but it sets a maker apart.", Page.Engines);
+            return ("star", "<b>13. The company is yours.</b> Give each line its own model, watch the rivals, and answer your messages. Close this note when you like.", Page.Market);
         }
 
         void UpdateGuide()
@@ -267,7 +268,7 @@ namespace CarForge.Game
                 else
                 {
                     Key[] keys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
-                    if (kb.fKey.wasPressedThisFrame) Go(Page.Offices); if (kb.mKey.wasPressedThisFrame) { if (dialog != null) CloseDialog(); else OpenInbox(null); }
+                    if (kb.fKey.wasPressedThisFrame) Go(Page.Offices); if (kb.eKey.wasPressedThisFrame) Go(Page.Engines); if (kb.qKey.wasPressedThisFrame) Go(Page.Quality); if (kb.mKey.wasPressedThisFrame) { if (dialog != null) CloseDialog(); else OpenInbox(null); }
                     for (int i = 0; i < 10; i++) if (kb[keys[i]].wasPressedThisFrame) Go((Page)(i + 1));
                     if (kb.spaceKey.wasPressedThisFrame) { UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null); Paused = !Paused; }
                     if (kb.numpadPlusKey.wasPressedThisFrame || kb.equalsKey.wasPressedThisFrame) { Speed = Mathf.Min(8, Speed * 2); Paused = false; } if (kb.numpadMinusKey.wasPressedThisFrame || kb.minusKey.wasPressedThisFrame) Speed = Mathf.Max(1, Speed / 2);
@@ -279,7 +280,7 @@ namespace CarForge.Game
             Paper.Tick(); bool run = Playing && !Paused && !Paper.Open && dialog == null && Current != Page.Menu;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f); if (run) Sim.Advance(dt * Speed);
             WorldTip = null;
-            if (Current == Page.Menu) DrawMenu(); else if (Current == Page.Design) Design.Tick(); else if (Current == Page.Offices) { Content.Powered = Sim.Knows("moving"); offices.Tick(); offices.Draw(run ? dt : 0); } else { Floor.Tick(run ? dt * Mathf.Min(Speed, 3) : 0); PageOf(Current)?.Tick(); }
+            if (Current == Page.Menu) DrawMenu(); else if (Current == Page.Design) Design.Tick(); else if (Current == Page.Offices) { Content.Powered = Sim.Knows("moving"); offices.Tick(); offices.Draw(run ? dt : 0); } else if (Current == Page.Engines) { engines.Tick(); engines.Draw(run ? dt : 0); } else { Floor.Tick(run ? dt * Mathf.Min(Speed, 3) : 0); PageOf(Current)?.Tick(); }
             if (Playing && Current != Page.Menu)
             {
                 var s = Sim.S; dateText.text = Sim.Today; cashText.text = Gui.Money(s.cash); cashText.color = s.cash < 0 ? Ui.Bad : Ui.Ink; int rate = Paused ? 0 : Speed;
