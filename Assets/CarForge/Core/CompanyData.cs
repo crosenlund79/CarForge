@@ -6,12 +6,12 @@ namespace CarForge.Core
     // ================================================================ content (game.json)
 
     /// <summary>Commercial and engineering facts of one vehicle module. Prices are for standard quality.</summary>
-    [Serializable] public class ComponentDef { public string id, tip; public int cost; public float weight, work = 1, hp, rated, reliability, comfort, finish, room, gear = 1; public string fit = "", name = ""; }
+    [Serializable] public class ComponentDef { public string id, tip; public int cost; public float weight, work = 1, hp, rated, reliability, comfort, finish, room, cargo, performance, gear = 1, thrift = 1; public string fit = "", name = ""; }
     [Serializable] public class GradeDef { public string name, tip; public float cost = 1, reliability, finish, comfort, work = 1, faults = 1; }
     [Serializable] public class TestDef { public string name, tip; public int days, cost; public float reliability; }
     [Serializable] public class PaceDef { public string name, tip; public float speed = 1, faults = 1; }
     [Serializable] public class HallDef { public string name, tip, floor; public int width, depth, cost, rent; public PropSpot[] dressing = Array.Empty<PropSpot>(); }
-    [Serializable] public class SegmentDef { public string id, name, tip, icon; public float buyers, growth, budget, sense, want, reliability, performance, comfort, finish, room; }
+    [Serializable] public class SegmentDef { public string id, name, tip, icon; public float buyers, growth, budget, sense, want, reliability, performance, comfort, finish, room, economy, cargo; }
     [Serializable] public class RivalDef { public string id, name, motto, color, paint, paint2; public int cash, capacity, lean; public int[] grades; public string[] names, modules, techs = Array.Empty<string>(), territories = Array.Empty<string>(), secondModules = Array.Empty<string>(); public string home, secondPaint = "black"; }
 
     /// <summary>A sales region round a city. Buyers, budgets and taste are relative to the ordinary buyer groups.</summary>
@@ -27,10 +27,21 @@ namespace CarForge.Core
     [Serializable]
     public class TechDef
     {
-        public string id, name, tip, field, benefit; public int year, cost, days; public string[] needs = Array.Empty<string>(), parts = Array.Empty<string>(), ops = Array.Empty<string>();
-        public float faults = 1, speed = 1, setup = 1; public bool later; // later: belongs to an era the game does not reach yet
+        public string id, name, tip, field, benefit; public int year, cost, days; public string[] needs = Array.Empty<string>(), parts = Array.Empty<string>(), ops = Array.Empty<string>(), stations = Array.Empty<string>();
+        public float faults = 1, speed = 1, setup = 1, conveyor = 1; public bool later, paints; // later: belongs to an era the game does not reach yet; paints: brings colours
     }
     [Serializable] public class OutletLevel { public string name, tip; public int cost, upkeep, capacity; }
+
+    [Serializable] public class OfficeDef { public string name, tip; public int cost, desks, width, depth; }
+    [Serializable] public class DeptDef { public string id, name, role, icon, tip; public int wage; }
+
+    /// <summary>How the world changes over the years. Every list has one value for each entry of 'years'; between them it moves in a straight line.
+    /// 'others' is the pull of the many small makes and of not buying at all, 'development' the cost of drawings, trials and dies.</summary>
+    [Serializable] public class EraDef { public int[] years; public float[] prices, wages, others, development; public CurveDef[] buyers, budgets; public StandardDef standards; }
+    [Serializable] public class CurveDef { public float[] v; }
+    [Serializable] public class StandardDef { public float[] performance, reliability, comfort, finish, room, economy, cargo; }
+    /// <summary>A representative event of the time. It changes conditions in some countries for a while and decides nothing for anybody.</summary>
+    [Serializable] public class EventDef { public string id, name, headline, body, kind, tip; public int year, month, months; public string[] countries = Array.Empty<string>(); public float[] buyers; public float budget = 1, parts = 1, wages = 1, duty = -1; }
 
     [Serializable]
     public class GameData
@@ -38,6 +49,7 @@ namespace CarForge.Core
         public int startYear, startMonth, cash, ticksPerDay; public float moveSpeed;
         public ComponentDef[] components; public GradeDef[] grades; public TestDef[] tests; public PaceDef[] paces; public HallDef[] halls;
         public SegmentDef[] segments; public RivalDef[] rivals; public string[] people; public CityDef[] cities; public TechDef[] techs; public OutletLevel[] outlets; public int[] advertising;
+        public EraDef era; public EventDef[] events; public OfficeDef[] offices; public DeptDef[] departments;
     }
 
     // ================================================================ state (the save file)
@@ -57,10 +69,10 @@ namespace CarForge.Core
         public double revenue, partsSold, labourSold, warranty;
         public int soldMonth, soldLast, missedMonth, missedLast, builtMonth, builtLast;
         public int recentClaims, campaignDay = -999; public bool scandal; public int milestone, planned;
-        [NonSerialized] public bool Rated; [NonSerialized] public Ratings Ratings; // a released design never changes, so its rating is kept
+        [NonSerialized] public bool Rated; [NonSerialized] public Ratings Raw; // a released design never changes, so its rating is kept
     }
 
-    [Serializable] public class Worker { public int id, station; public string name; public float skill; public int wage; public bool founder, engineer; public int hired; }
+    [Serializable] public class Worker { public int id, station; public string name, role = ""; public float skill; public int wage; public bool founder, engineer; public int hired; }
     [Serializable] public class PartStock { public string key; public int count; public double value; }
     [Serializable] public class PartOrder { public string key; public int count, due; public double value; }
     [Serializable] public class StockCar { public int model, day, defects; public float cost, labour; }
@@ -73,14 +85,14 @@ namespace CarForge.Core
     {
         public int month;
         // cash movements (positive = in)
-        public double cashSales, cashParts, cashWages, cashRent, cashWarranty, cashEquipment, cashPremises, cashDevelopment, cashInterest, cashLoan, cashResearch, cashRetooling, cashSelling, cashFreight;
+        public double cashSales, cashParts, cashWages, cashRent, cashWarranty, cashEquipment, cashPremises, cashDevelopment, cashInterest, cashLoan, cashResearch, cashRetooling, cashSelling, cashFreight, cashUpkeep;
         // costs that only affect profit
         public double partsUsed, depreciation, losses;
         public double endCash, endParts, endWork, endCars, endFixed, endLoan, startEquity;
         public int built, sold; public bool closed;
-        public double CashChange => cashSales + cashParts + cashWages + cashRent + cashWarranty + cashEquipment + cashPremises + cashDevelopment + cashInterest + cashLoan + cashResearch + cashRetooling + cashSelling + cashFreight;
+        public double CashChange => cashSales + cashParts + cashWages + cashRent + cashWarranty + cashEquipment + cashPremises + cashDevelopment + cashInterest + cashLoan + cashResearch + cashRetooling + cashSelling + cashFreight + cashUpkeep;
         /// <summary>Sales less the parts in the cars sold and the running costs. Buying equipment is not a cost; its wear is.</summary>
-        public double Profit => cashSales - partsUsed + cashWages + cashRent + cashWarranty + cashDevelopment + cashInterest + cashResearch + cashRetooling + cashSelling + cashFreight - depreciation - losses;
+        public double Profit => cashSales - partsUsed + cashWages + cashRent + cashWarranty + cashDevelopment + cashInterest + cashResearch + cashRetooling + cashSelling + cashFreight + cashUpkeep - depreciation - losses;
         public double Equity => endCash + endParts + endWork + endCars + endFixed - endLoan;
     }
 
@@ -114,7 +126,7 @@ namespace CarForge.Core
     public class CompanyState
     {
         public int version = 1; public string home = "", company = "", founder = ""; public ulong rng = 1;
-        public int day, tick; public double cash, loan, premises; public int hall, pace = 1;
+        public int day, tick; public double cash, loan, premises; public int hall, office, pace = 1;
         public float reputation = 45, awareness = 0.2f; public int overdraftDays; public bool bankrupt;
         public int nextId = 1, nextModel = 1; public float supplier = 1; // parts price level
         public List<Worker> workers = new List<Worker>(), applicants = new List<Worker>();
@@ -130,6 +142,6 @@ namespace CarForge.Core
         public LineSave line; public int lastMajorNews = -99, totalSold, totalBuilt; public bool guideDone; public int guideHired, guideExpanded;
     }
 
-    /// <summary>What a design is worth, on scales from 0 to 1. Shown to the player and used by buyers.</summary>
-    public struct Ratings { public float Performance, Reliability, Comfort, Finish, Room, Weight, Power, Stress; public int Mph; public float Overall => (Reliability + Comfort + Finish + Room + Performance) / 5; }
+    /// <summary>What a design is worth. As engineering values these grow over the decades; judged by the buyers of a year they run from 0 to 1.</summary>
+    public struct Ratings { public float Performance, Reliability, Comfort, Finish, Room, Economy, Cargo, Weight, Power, Stress; public int Mph; public float Overall => (Reliability + Comfort + Finish + Room + Performance) / 5; }
 }

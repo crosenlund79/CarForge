@@ -23,8 +23,8 @@ namespace CarForge.Core
                 var d = Data.cities[c]; local[c] = new SegmentDef[Data.segments.Length];
                 for (int i = 0; i < Data.segments.Length; i++)
                 {
-                    var s = Data.segments[i]; float rel = Math.Max(0.02f, s.reliability + d.reliability), per = Math.Max(0.02f, s.performance + d.performance), com = Math.Max(0.02f, s.comfort + d.comfort), fin = Math.Max(0.02f, s.finish + d.finish), room = Math.Max(0.02f, s.room + d.room), k = (s.reliability + s.performance + s.comfort + s.finish + s.room) / (rel + per + com + fin + room);
-                    local[c][i] = new SegmentDef { id = s.id, name = s.name, tip = s.tip, icon = s.icon, buyers = s.buyers * d.buyers[i], growth = s.growth * d.growth, budget = s.budget * d.budgets[i], sense = s.sense, want = s.want, reliability = rel * k, performance = per * k, comfort = com * k, finish = fin * k, room = room * k };
+                    var s = Data.segments[i]; float rel = Math.Max(0.02f, s.reliability + d.reliability), per = Math.Max(0.02f, s.performance + d.performance), com = s.comfort <= 0 ? 0 : Math.Max(0.02f, s.comfort + d.comfort), fin = s.finish <= 0 ? 0 : Math.Max(0.02f, s.finish + d.finish), room = s.room <= 0 ? 0 : Math.Max(0.02f, s.room + d.room), own = s.economy + s.cargo, k = (s.reliability + s.performance + s.comfort + s.finish + s.room + own) / (rel + per + com + fin + room + own);
+                    local[c][i] = new SegmentDef { id = s.id, name = s.name, tip = s.tip, icon = s.icon, buyers = s.buyers * d.buyers[i], growth = s.growth * d.growth, budget = s.budget * d.budgets[i] * (purse == null ? 1 : purse[c * Data.segments.Length + i]), economy = s.economy * k, cargo = s.cargo * k, sense = s.sense, want = s.want, reliability = rel * k, performance = per * k, comfort = com * k, finish = fin * k, room = room * k };
                 }
             }
         }
@@ -52,18 +52,18 @@ namespace CarForge.Core
         }
         public bool Abroad(int maker, CityDef c) => HomeOf(maker).country != c.country;
         /// <summary>Carriage of one car to a region, paid by the maker. Cars sold at home are driven away from the works.</summary>
-        public double Freight(int maker, CityDef c) => HomeOf(maker) == c ? 0 : Math.Round(12 + Distance(HomeOf(maker), c) * 0.011);
+        public double Freight(int maker, CityDef c) => HomeOf(maker) == c ? 0 : Math.Round((12 + Distance(HomeOf(maker), c) * 0.011) * priceNow);
         /// <summary>What the buyer pays: the maker's price, and import duty for a car from abroad.</summary>
-        public float PriceIn(CarModel m, CityDef c) => Abroad(m.maker, c) ? m.price * (1 + c.duty) : m.price;
+        public float PriceIn(CarModel m, CityDef c) => Abroad(m.maker, c) ? m.price * (1 + DutyOf(c)) : m.price;
 
         // ---------------------------------------------------------------- agencies
 
         public Outlet OutletOf(int maker, CityDef c, bool planned = false) { foreach (var o in S.outlets) if (o.maker == maker && o.city == c.id && (planned || o.opens <= S.day)) return o; return null; }
         public bool SellsIn(int maker, CityDef c) => OutletOf(maker, c) != null;
         public int Capacity(Outlet o) => o.home ? 9999 : Data.outlets[o.level - 1].capacity;
-        public double OutletCost(int maker, CityDef c, int level) => Math.Round(Data.outlets[level - 1].cost * c.agency * (1 + Distance(HomeOf(maker), c) / 12000 + (Abroad(maker, c) ? 0.15 : 0)) / 10) * 10;
-        public double Upkeep(Outlet o) => o.home ? 0 : Math.Round(Data.outlets[o.level - 1].upkeep * City(o.city).agency);
-        public double Advertising(CityDef c, int level) => Math.Round(Data.advertising[level] * c.agency);
+        public double OutletCost(int maker, CityDef c, int level) => Math.Round(Data.outlets[level - 1].cost * c.agency * (1 + Distance(HomeOf(maker), c) / 12000 + (Abroad(maker, c) ? 0.15 : 0)) * priceNow / 10) * 10;
+        public double Upkeep(Outlet o) => o.home ? 0 : Math.Round(Data.outlets[o.level - 1].upkeep * City(o.city).agency * priceNow);
+        public double Advertising(CityDef c, int level) => Math.Round(Data.advertising[level] * c.agency * priceNow);
         public int OpeningDays(int maker, CityDef c) => 12 + (int)(Distance(HomeOf(maker), c) / 300);
 
         /// <summary>Opens an agency, or enlarges the one that is there. Null on success.</summary>
@@ -87,7 +87,7 @@ namespace CarForge.Core
             foreach (var m in S.markets) for (int i = 0; i < m.aware.Length; i++) { m.aware[i] *= 0.99f; if (i == 0 && m.city == S.home) m.aware[i] = Math.Max(0.15f, m.aware[i]); }
             foreach (var o in S.outlets)
             {
-                float push = o.maker > 0 ? 0.045f : o.marketing == 0 ? 0.012f : 0.02f + 0.03f * o.marketing; if (o.opens <= S.day) Know(o.city, o.maker, push * (1 - Aware(City(o.city), o.maker)));
+                float push = o.maker > 0 ? 0.045f : o.marketing == 0 ? 0.012f : 0.02f + 0.03f * o.marketing; if (o.maker == 0) push += 0.015f * Cover("sales"); if (o.opens <= S.day) Know(o.city, o.maker, push * (1 - Aware(City(o.city), o.maker)));
                 o.soldLast = o.soldMonth; o.missedLast = o.missedMonth; o.revenueLast = o.revenueMonth; o.costLast = o.costMonth; o.soldMonth = o.missedMonth = 0; o.revenueMonth = o.costMonth = 0;
             }
         }
@@ -97,7 +97,7 @@ namespace CarForge.Core
         {
             var l = new List<string>(); var o = OutletOf(m.maker, c); if (o == null) { l.Add(m.maker == 0 ? "The company does not sell here" : "Not sold here"); return l; } var r = Rate(m); float bel = Believed(m, r), aware = Aware(c, m.maker);
             for (int i = 0; i < Data.segments.Length; i++) { var shares = Shares(c, i, out _); var mine = shares.Find(x => x.Model == m); string why = Reason(c, i, r, bel, m.price, m.maker); if (why == "A good match" && shares.Count > 0 && shares[0].Model != m) why = $"Likes it, but prefers the {shares[0].Model.name}"; l.Add($"{Data.segments[i].name}: {(mine == null ? 0 : mine.Part):P0} choose it. {why}"); }
-            if (aware < 0.35f) l.Add($"Only {aware:P0} of buyers know the name. Advertising and sales make it known"); if (Abroad(m.maker, c) && c.duty > 0) l.Add($"Import duty makes it ${PriceIn(m, c):N0} here instead of ${m.price:N0}"); if (Freight(m.maker, c) > 0) l.Add($"Carriage takes ${Freight(m.maker, c):N0} from every sale");
+            if (aware < 0.35f) l.Add($"Only {aware:P0} of buyers know the name. Advertising and sales make it known"); if (Abroad(m.maker, c) && DutyOf(c) > 0) l.Add($"Import duty makes it ${PriceIn(m, c):N0} here instead of ${m.price:N0}"); if (Freight(m.maker, c) > 0) l.Add($"Carriage takes ${Freight(m.maker, c):N0} from every sale");
             if (!o.home && o.soldLast >= Capacity(o)) l.Add($"The agency handled all {Capacity(o)} cars it can in a month"); return l;
         }
     }

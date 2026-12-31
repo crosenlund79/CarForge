@@ -128,6 +128,8 @@ namespace CarForge.Lab
             ["eye"] = () => { Disc(12, 12, 9, W); Box(0, 0, 24, 6, new Color32(0, 0, 0, 0)); Box(0, 18, 24, 6, new Color32(0, 0, 0, 0)); Disc(12, 12, 4, B); Disc(12, 12, 2, K); },
             ["tag"] = () => { Box(8, 5, 13, 13, Y); for (int i = 0; i < 7; i++) Box(8 - i, 5 + i, 1, 13 - i * 2, Y); Disc(7, 11, 1.5f, K); Box(12, 9, 6, 1, K); Box(12, 12, 6, 1, K); },
             ["desk"] = () => { Box(2, 10, 20, 3, new Color32(150, 98, 58, 255)); Box(3, 13, 3, 8, new Color32(120, 78, 46, 255)); Box(18, 13, 3, 8, new Color32(120, 78, 46, 255)); Box(7, 7, 7, 3, W); Box(16, 4, 4, 3, G); Box(17, 7, 1, 3, Y); },
+            ["electrics"] = () => { Line(13, 2, 7, 12, Y, 3); Line(8, 12, 15, 12, Y, 2); Line(15, 12, 9, 21, Y, 3); },
+            ["sound"] = () => { Box(3, 9, 4, 6, W); for (int i = 0; i < 6; i++) Box(7 + i, 9 - i, 1, 6 + i * 2, W); Disc(12, 12, 6, Y, 4.6f); Disc(12, 12, 10, Y, 8.6f); Box(3, 0, 10, 4, new Color32(0, 0, 0, 0)); Box(0, 2, 3, 20, new Color32(0, 0, 0, 0)); },
             ["doc"] = () => { Box(5, 2, 14, 20, W); for (int i = 0; i < 5; i++) Box(7, 5 + i * 3, i == 4 ? 6 : 10, 1, K); },
             ["bank"] = () => { for (int i = 0; i < 6; i++) Box(12 - i * 2, 2 + i, i * 4 + 1, 1, W); Box(2, 8, 20, 2, W); for (int i = 0; i < 4; i++) Box(4 + i * 5, 10, 2, 8, S); Box(2, 18, 20, 3, W); },
             ["lab"] = () => { Ball(3); Box(1, 1, 7, 7, K); Box(2, 2, 5, 5, G); },

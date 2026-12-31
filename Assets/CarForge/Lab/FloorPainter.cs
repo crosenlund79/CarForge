@@ -15,6 +15,8 @@ namespace CarForge.Lab
         public Func<Station, Color> PlanColor;              // footprint colour in planning
         public PropSpot[] Dressing; public string Floor = "concrete"; public float StationClear = 2.95f;
         public bool Doorways;                               // the game cuts doorways into the walls; the lab's hall is closed
+        public int Stock; // how much lies in the stores: that many piles are drawn along the left wall
+        static readonly string[] Piles = { "crates", "cartons", "enginecrates", "pallets", "wheelstack", "crates", "drums", "tyres" };
         public ProductionLine Chosen; public Func<Station, (Color input, Color output)> Ports; // planning: highlighted route, state of the connection points
         readonly Dictionary<(int, int), int> belts = new Dictionary<(int, int), int>(); // cell -> direction, 4 = turntable
         readonly List<Rect> taken = new List<Rect>(); (int x, int z)? ghost;
@@ -53,7 +55,8 @@ namespace CarForge.Lab
             {
                 var tint = s == selected ? new Color(1, 0.85f, 0.5f, 0.05f) : default; float p = sim.VisualProgress(s);
                 DrawStation(s.Def, s.X, s.Z, s.Dir, s.Status == StationStatus.Working, Workers ? s.Crew : 0, tint, beltFrame, s);
-                if (s.Def.Out >= 0) Show.Draw(s.Def, At(s.X, s.Z), s.Dir, p, sim.Arrival(s), s.Unit?.Design, s.Reserved?.Design, anim, tint, Cars);
+                if (s.Def.store > 0) { if (Cars) DrawStore(s); }
+                else if (s.Def.Out >= 0) Show.Draw(s.Def, At(s.X, s.Z), s.Dir, p, sim.Arrival(s), s.Unit?.Design, s.Reserved?.Design, anim, tint, Cars);
                 else if (s.Unit != null && Cars) DrawVehicle(s.Unit, At(s.X, s.Z) + Fwd(s.Dir) * (Mathf.SmoothStep(0, 1, (p - 0.3f) / 0.7f) * 4.6f), s.Dir * 90);
                 if (Plan) stage.Draw(content.Marker(), At(s.X, s.Z), PlanColor?.Invoke(s) ?? new Color(1, 1, 1, 0.5f));
                 if (Plan && Ports != null) { var c = Ports(s); if (s.Def.In >= 0) stage.Draw(content.Port(s.Dir, false), At(s.X, s.Z) - Fwd(s.Dir) * (FactorySim.IsDoor(s) ? 4 : 2.3f), c.input); if (s.Def.Out >= 0) stage.Draw(content.Port(s.Dir, true), At(s.X, s.Z) + Fwd(s.Dir) * 2.3f, c.output); }
@@ -95,18 +98,25 @@ namespace CarForge.Lab
                 var f = Fwd(s.Dir); var right = Fwd((s.Dir + 1) & 3); var c = At(s.X, s.Z);
                 foreach (var n in s.Def.nearby) { var p = c + right * n.x + f * n.z; DrawProp(n.prop, p.x, p.z, n.turn + s.Dir); }
             }
+            for (int i = 0, k = 0; i < Stock && k < sim.Depth - 1; k++) if (DrawProp(Piles[k % Piles.Length], 1.15f, k * 2 + 1.6f, 1)) i++;
             foreach (var n in Dressing) DrawProp(n.prop, n.x, n.z, n.turn);
             ghost = null;
         }
 
-        void DrawProp(string id, float x, float z, int turn)
+        /// <summary>Cars waiting on a storage track: three lanes, the longest waiting in front.</summary>
+        void DrawStore(Station s)
+        {
+            var c = At(s.X, s.Z); var f = Fwd(s.Dir); var right = Fwd((s.Dir + 1) & 3); if (s.Unit != null) DrawVehicle(s.Unit, c, s.Dir * 90); for (int i = 0; i < s.Store.Count && i < 3; i++) if (i != 0 || s.Unit == null) DrawVehicle(s.Store[i], c + right * (i == 0 ? 0 : i == 1 ? 1.95f : -1.95f), s.Dir * 90);
+        }
+
+        bool DrawProp(string id, float x, float z, int turn)
         {
             var d = content.PropInfo(id); bool side = (turn & 1) == 1; float w = side ? d.d : d.w, l = side ? d.w : d.d;
             var area = new Rect(x - w / 2, z - l / 2, w, l);
-            if (area.xMin < 0.1f || area.yMin < 0.1f || area.xMax > sim.Width * 2 - 0.05f || area.yMax > sim.Depth * 2 - 0.05f) return;
-            foreach (var t in taken) if (t.Overlaps(area)) return;
+            if (area.xMin < 0.1f || area.yMin < 0.1f || area.xMax > sim.Width * 2 - 0.05f || area.yMax > sim.Depth * 2 - 0.05f) return false;
+            foreach (var t in taken) if (t.Overlaps(area)) return false;
             taken.Add(area);
-            stage.Draw(content.Prop(id, turn), new Vector3(x, 0, z));
+            stage.Draw(content.Prop(id, turn), new Vector3(x, 0, z)); return true;
         }
 
         void DrawStation(StationDef d, int x, int z, int dir, bool working, int crew, Color tint, int beltFrame, Station s)

@@ -16,7 +16,10 @@
    "reliability": 0,
    "comfort": 0.0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "ch08t",
@@ -29,7 +32,10 @@
    "reliability": 0,
    "comfort": 0.05,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "ch08h",
@@ -42,7 +48,10 @@
    "reliability": 0,
    "comfort": 0.1,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "fr08k",
@@ -55,7 +64,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.02,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "fr08b",
@@ -68,7 +80,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.08,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "fr08r",
@@ -81,7 +96,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.13,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "fr08l",
@@ -94,7 +112,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.2,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb08r",
@@ -107,7 +128,10 @@
    "reliability": 0,
    "comfort": 0.2,
    "finish": 0.04,
-   "room": 0.25
+   "room": 0.25,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb08h",
@@ -120,7 +144,10 @@
    "reliability": 0,
    "comfort": 0.36,
    "finish": 0.07,
-   "room": 0.28
+   "room": 0.28,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb08d",
@@ -133,7 +160,10 @@
    "reliability": 0,
    "comfort": 0.54,
    "finish": 0.14,
-   "room": 0.3
+   "room": 0.3,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb08t",
@@ -146,7 +176,10 @@
    "reliability": 0,
    "comfort": 0.42,
    "finish": 0.1,
-   "room": 0.75
+   "room": 0.75,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb08c",
@@ -159,7 +192,10 @@
    "reliability": 0,
    "comfort": 0.5,
    "finish": 0.12,
-   "room": 0.8
+   "room": 0.8,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb08l",
@@ -172,7 +208,10 @@
    "reliability": 0,
    "comfort": 0.64,
    "finish": 0.17,
-   "room": 0.78
+   "room": 0.78,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "cb10t",
@@ -185,7 +224,10 @@
    "reliability": 0,
    "comfort": 0.52,
    "finish": 0.21,
-   "room": 0.8
+   "room": 0.8,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "rr08d",
@@ -198,7 +240,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.02,
-   "room": 0.02
+   "room": 0.02,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "rr08r",
@@ -211,7 +256,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.09,
-   "room": 0.04
+   "room": 0.04,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "rr08k",
@@ -224,7 +272,10 @@
    "reliability": 0,
    "comfort": 0.03,
    "finish": 0.07,
-   "room": 0.12
+   "room": 0.12,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "rr08p",
@@ -237,7 +288,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.0,
-   "room": 0.3
+   "room": 0.22,
+   "cargo": 0.3,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "sp08e",
@@ -333,7 +387,10 @@
    "reliability": 0.82,
    "comfort": 0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "en08t",
@@ -346,7 +403,10 @@
    "reliability": 0.76,
    "comfort": 0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "en08f",
@@ -359,7 +419,10 @@
    "reliability": 0.8,
    "comfort": 0.05,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "en08g",
@@ -372,7 +435,10 @@
    "reliability": 0.7,
    "comfort": 0.03,
    "finish": 0.06,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "en10m",
@@ -385,7 +451,10 @@
    "reliability": 0.82,
    "comfort": 0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "gr08p",
@@ -398,7 +467,10 @@
    "reliability": -0.03,
    "comfort": 0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "gr08t",
@@ -411,7 +483,10 @@
    "reliability": 0.01,
    "comfort": 0,
    "finish": 0.03,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "gr08b",
@@ -424,7 +499,10 @@
    "reliability": 0.03,
    "comfort": 0,
    "finish": 0.13,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "lp08o",
@@ -437,7 +515,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.01,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "lp08a",
@@ -450,7 +531,10 @@
    "reliability": 0,
    "comfort": 0.03,
    "finish": 0.08,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "bp08i",
@@ -463,7 +547,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "bp08b",
@@ -476,7 +563,10 @@
    "reliability": 0,
    "comfort": 0,
    "finish": 0.05,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "wh08a",
@@ -489,7 +579,10 @@
    "reliability": 0.01,
    "comfort": 0,
    "finish": 0,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "wh08w",
@@ -502,7 +595,10 @@
    "reliability": -0.02,
    "comfort": 0.04,
    "finish": 0.05,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
   },
   {
    "id": "wh08l",
@@ -515,7 +611,1550 @@
    "reliability": 0,
    "comfort": 0.08,
    "finish": 0.09,
-   "room": 0
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch11a",
+   "cost": 135,
+   "weight": 185,
+   "work": 1.0,
+   "tip": "Heat-treated steel: half the weight for the same strength",
+   "hp": 0,
+   "rated": 28,
+   "reliability": 0.03,
+   "comfort": 0.03,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch14l",
+   "cost": 225,
+   "weight": 320,
+   "work": 1.1,
+   "tip": "Room for a long body and a six",
+   "hp": 0,
+   "rated": 62,
+   "reliability": 0,
+   "comfort": 0.14,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch12v",
+   "cost": 205,
+   "weight": 390,
+   "work": 1.1,
+   "tip": "Deep side members and stiff springs for a ton of goods",
+   "hp": 0,
+   "rated": 36,
+   "reliability": 0.03,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.18,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr12c",
+   "cost": 64,
+   "weight": 60,
+   "work": 1.0,
+   "tip": "Bonnet, scuttle and body in one line",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.2,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr12v",
+   "cost": 44,
+   "weight": 55,
+   "work": 0.8,
+   "tip": "Short and easy to get at. Leaves the length to the load",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.02,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr14s",
+   "cost": 96,
+   "weight": 62,
+   "work": 1.15,
+   "tip": "Long, tapered and strapped down",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.22,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.06,
+   "thrift": 1
+  },
+  {
+   "id": "cb13s",
+   "cost": 255,
+   "weight": 235,
+   "work": 1.7,
+   "tip": "A roof, doors and windows for the whole family",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.7,
+   "finish": 0.16,
+   "room": 0.78,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb14r",
+   "cost": 84,
+   "weight": 45,
+   "work": 0.9,
+   "tip": "Two buckets, a tank and no doors",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.14,
+   "finish": 0.18,
+   "room": 0.18,
+   "cargo": 0,
+   "performance": 0.1,
+   "thrift": 1
+  },
+  {
+   "id": "cb14l",
+   "cost": 390,
+   "weight": 300,
+   "work": 2.1,
+   "tip": "Glass in front, a folding head behind. For being seen",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.78,
+   "finish": 0.32,
+   "room": 0.74,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb12v",
+   "cost": 128,
+   "weight": 190,
+   "work": 1.0,
+   "tip": "Dry goods, and a painted sign on both sides",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.12,
+   "finish": 0.05,
+   "room": 0.1,
+   "cargo": 0.42,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr12v",
+   "cost": 44,
+   "weight": 70,
+   "work": 0.9,
+   "tip": "Double doors at the back",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0.04,
+   "cargo": 0.28,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr12b",
+   "cost": 34,
+   "weight": 75,
+   "work": 0.7,
+   "tip": "Boards and stakes. Takes anything",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.4,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr12s",
+   "cost": 52,
+   "weight": 40,
+   "work": 0.9,
+   "tip": "Nothing that is not needed",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.12,
+   "room": 0.02,
+   "cargo": 0,
+   "performance": 0.03,
+   "thrift": 1
+  },
+  {
+   "id": "gr12n",
+   "cost": 36,
+   "weight": 20,
+   "work": 0.9,
+   "tip": "Plated, easy to keep clean",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0,
+   "finish": 0.13,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "gr14v",
+   "cost": 58,
+   "weight": 24,
+   "work": 1.2,
+   "tip": "Parts the wind, and the crowd",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.02,
+   "comfort": 0,
+   "finish": 0.22,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.03,
+   "thrift": 1
+  },
+  {
+   "id": "lp12e",
+   "cost": 44,
+   "weight": 12,
+   "work": 0.8,
+   "tip": "Light at the turn of a switch",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.01,
+   "comfort": 0.1,
+   "finish": 0.12,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "bp16s",
+   "cost": 18,
+   "weight": 12,
+   "work": 0.7,
+   "tip": "A flat spring that gives way",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.01,
+   "comfort": 0,
+   "finish": 0.06,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh13d",
+   "cost": 58,
+   "weight": 58,
+   "work": 0.9,
+   "tip": "A flat tyre is changed at the roadside",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0.05,
+   "finish": 0.04,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh12t",
+   "cost": 66,
+   "weight": 105,
+   "work": 0.9,
+   "tip": "Solid rubber that never goes flat",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.05,
+   "comfort": -0.08,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.12,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "en12f",
+   "cost": 150,
+   "weight": 150,
+   "work": 0.9,
+   "tip": "All four cylinders in one casting: cheaper, stiffer and lighter",
+   "hp": 24,
+   "rated": 0,
+   "reliability": 0.83,
+   "comfort": 0.05,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1.08
+  },
+  {
+   "id": "en11s",
+   "cost": 330,
+   "weight": 260,
+   "work": 1.3,
+   "tip": "Six light pushes instead of four heavy ones",
+   "hp": 45,
+   "rated": 0,
+   "reliability": 0.76,
+   "comfort": 0.14,
+   "finish": 0.06,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "en14v",
+   "cost": 460,
+   "weight": 290,
+   "work": 1.5,
+   "tip": "Eight cylinders in the length of four",
+   "hp": 60,
+   "rated": 0,
+   "reliability": 0.75,
+   "comfort": 0.15,
+   "finish": 0.1,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 0.9
+  },
+  {
+   "id": "ch20s",
+   "cost": 165,
+   "weight": 250,
+   "work": 1.0,
+   "tip": "One frame for many bodies",
+   "hp": 0,
+   "rated": 44,
+   "reliability": 0.05,
+   "comfort": 0.1,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch20l",
+   "cost": 290,
+   "weight": 360,
+   "work": 1.1,
+   "tip": "Dips between the axles, so the body sits lower",
+   "hp": 0,
+   "rated": 105,
+   "reliability": 0.04,
+   "comfort": 0.24,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch20c",
+   "cost": 260,
+   "weight": 460,
+   "work": 1.1,
+   "tip": "For firms that count in tons",
+   "hp": 0,
+   "rated": 55,
+   "reliability": 0.06,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.38,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr20b",
+   "cost": 60,
+   "weight": 72,
+   "work": 0.85,
+   "tip": "Pressed, not beaten: the same shape every time",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.24,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr20l",
+   "cost": 118,
+   "weight": 98,
+   "work": 1.1,
+   "tip": "The length is the message",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.36,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr20c",
+   "cost": 52,
+   "weight": 80,
+   "work": 0.75,
+   "tip": "Short, square and quick to mend",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.02,
+   "comfort": 0,
+   "finish": 0.08,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb20s",
+   "cost": 235,
+   "weight": 265,
+   "work": 1.35,
+   "tip": "The closed car everybody can afford one day",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.92,
+   "finish": 0.24,
+   "room": 0.98,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb20c",
+   "cost": 185,
+   "weight": 205,
+   "work": 1.2,
+   "tip": "Two seats and a dry boot for the samples",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.84,
+   "finish": 0.26,
+   "room": 0.42,
+   "cargo": 0.08,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb20t",
+   "cost": 140,
+   "weight": 185,
+   "work": 0.95,
+   "tip": "The cheapest way to carry five",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.62,
+   "finish": 0.2,
+   "room": 0.96,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb20r",
+   "cost": 210,
+   "weight": 150,
+   "work": 1.25,
+   "tip": "Low doors, a raked screen and the wind",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.44,
+   "finish": 0.42,
+   "room": 0.34,
+   "cargo": 0,
+   "performance": 0.12,
+   "thrift": 1
+  },
+  {
+   "id": "cb20l",
+   "cost": 430,
+   "weight": 380,
+   "work": 2.0,
+   "tip": "A drawing room with a glass wall behind the driver",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 1.16,
+   "finish": 0.52,
+   "room": 1.04,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb20v",
+   "cost": 150,
+   "weight": 240,
+   "work": 0.95,
+   "tip": "A closed cab and three cubic yards of dry room",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.4,
+   "finish": 0.12,
+   "room": 0.12,
+   "cargo": 0.72,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb20k",
+   "cost": 135,
+   "weight": 230,
+   "work": 0.8,
+   "tip": "A closed cab before an open bed",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.34,
+   "finish": 0.06,
+   "room": 0.1,
+   "cargo": 0.8,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr20r",
+   "cost": 48,
+   "weight": 48,
+   "work": 0.8,
+   "tip": "Pressed in two halves",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.14,
+   "room": 0.04,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr20k",
+   "cost": 72,
+   "weight": 58,
+   "work": 0.9,
+   "tip": "For the grand tour",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.06,
+   "finish": 0.2,
+   "room": 0.12,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr20b",
+   "cost": 98,
+   "weight": 46,
+   "work": 1.1,
+   "tip": "Runs to a point like a motor launch",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.4,
+   "room": 0.02,
+   "cargo": 0,
+   "performance": 0.05,
+   "thrift": 1
+  },
+  {
+   "id": "rr20f",
+   "cost": 42,
+   "weight": 95,
+   "work": 0.6,
+   "tip": "Slides, stakes and a flat floor",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.62,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr20v",
+   "cost": 50,
+   "weight": 90,
+   "work": 0.75,
+   "tip": "Two doors that open flat",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.44,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "gr20n",
+   "cost": 32,
+   "weight": 22,
+   "work": 0.7,
+   "tip": "Stamped shell round a plain core",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.04,
+   "comfort": 0,
+   "finish": 0.16,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "gr20w",
+   "cost": 70,
+   "weight": 28,
+   "work": 1.0,
+   "tip": "Blades that open when the engine is warm",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.05,
+   "comfort": 0,
+   "finish": 0.34,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "lp20d",
+   "cost": 38,
+   "weight": 12,
+   "work": 0.7,
+   "tip": "Bright, dipping and made by the thousand",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.02,
+   "comfort": 0.14,
+   "finish": 0.18,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "bp20d",
+   "cost": 26,
+   "weight": 18,
+   "work": 0.6,
+   "tip": "Two spring bars front and rear",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.02,
+   "comfort": 0,
+   "finish": 0.13,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh20a",
+   "cost": 56,
+   "weight": 70,
+   "work": 0.8,
+   "tip": "Fat, soft tyres at half the pressure",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.04,
+   "comfort": 0.2,
+   "finish": 0.06,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh20d",
+   "cost": 52,
+   "weight": 78,
+   "work": 0.6,
+   "tip": "Pressed from one sheet. Nothing to come loose",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.07,
+   "comfort": 0.18,
+   "finish": 0.1,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh20w",
+   "cost": 84,
+   "weight": 58,
+   "work": 1.0,
+   "tip": "Light, sprung and handsome",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.21,
+   "finish": 0.26,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.05,
+   "thrift": 1
+  },
+  {
+   "id": "wh20t",
+   "cost": 92,
+   "weight": 120,
+   "work": 0.8,
+   "tip": "Air under a ton and a half",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.06,
+   "comfort": 0.1,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.26,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "en20f",
+   "cost": 150,
+   "weight": 165,
+   "work": 0.8,
+   "tip": "Better breathing, better oiling, the same size",
+   "hp": 38,
+   "rated": 0,
+   "reliability": 0.87,
+   "comfort": 0.07,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1.15
+  },
+  {
+   "id": "en24s",
+   "cost": 238,
+   "weight": 235,
+   "work": 1.0,
+   "tip": "The engine that spoiled people for fours",
+   "hp": 58,
+   "rated": 0,
+   "reliability": 0.85,
+   "comfort": 0.22,
+   "finish": 0.08,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "en26e",
+   "cost": 470,
+   "weight": 340,
+   "work": 1.4,
+   "tip": "Eight in a row, and hardly a sound",
+   "hp": 95,
+   "rated": 0,
+   "reliability": 0.81,
+   "comfort": 0.34,
+   "finish": 0.24,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 0.88
+  },
+  {
+   "id": "en22t",
+   "cost": 215,
+   "weight": 270,
+   "work": 0.9,
+   "tip": "Slow, heavy and tireless",
+   "hp": 45,
+   "rated": 0,
+   "reliability": 0.89,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.14,
+   "performance": 0,
+   "thrift": 1.05
+  },
+  {
+   "id": "ch30s",
+   "cost": 205,
+   "weight": 270,
+   "work": 0.9,
+   "tip": "Boxed side members. Nothing shakes",
+   "hp": 0,
+   "rated": 85,
+   "reliability": 0.08,
+   "comfort": 0.2,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch30l",
+   "cost": 330,
+   "weight": 385,
+   "work": 1.0,
+   "tip": "For eights and twelves",
+   "hp": 0,
+   "rated": 165,
+   "reliability": 0.07,
+   "comfort": 0.36,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch34x",
+   "cost": 265,
+   "weight": 300,
+   "work": 1.0,
+   "tip": "A cross in the middle keeps the body still, and lets it sit low",
+   "hp": 0,
+   "rated": 125,
+   "reliability": 0.09,
+   "comfort": 0.34,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "ch30c",
+   "cost": 340,
+   "weight": 560,
+   "work": 1.0,
+   "tip": "Long haul",
+   "hp": 0,
+   "rated": 95,
+   "reliability": 0.09,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.7,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr30",
+   "cost": 112,
+   "weight": 95,
+   "work": 0.9,
+   "tip": "Deep wings that hide the axle",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.44,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr30u",
+   "cost": 70,
+   "weight": 98,
+   "work": 0.7,
+   "tip": "Plain wings, open to mud and spanners",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0,
+   "finish": 0.14,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "fr34a",
+   "cost": 150,
+   "weight": 112,
+   "work": 1.0,
+   "tip": "Rounded by the wind tunnel, or by fashion",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.62,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.14,
+   "thrift": 1
+  },
+  {
+   "id": "cb30",
+   "cost": 262,
+   "weight": 300,
+   "work": 1.15,
+   "tip": "All steel, and quiet inside",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 1.18,
+   "finish": 0.4,
+   "room": 1.1,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb30c",
+   "cost": 215,
+   "weight": 235,
+   "work": 1.05,
+   "tip": "Short roof, long back",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 1.02,
+   "finish": 0.48,
+   "room": 0.46,
+   "cargo": 0.08,
+   "performance": 0.05,
+   "thrift": 1
+  },
+  {
+   "id": "cb30o",
+   "cost": 250,
+   "weight": 180,
+   "work": 1.2,
+   "tip": "Built round two people and a road",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.66,
+   "finish": 0.66,
+   "room": 0.4,
+   "cargo": 0,
+   "performance": 0.2,
+   "thrift": 1
+  },
+  {
+   "id": "cb30l",
+   "cost": 520,
+   "weight": 430,
+   "work": 1.8,
+   "tip": "For presidents of companies and of countries",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 1.55,
+   "finish": 0.86,
+   "room": 1.18,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb34a",
+   "cost": 305,
+   "weight": 310,
+   "work": 1.1,
+   "tip": "One curve from the screen to the bumper",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 1.34,
+   "finish": 0.72,
+   "room": 1.1,
+   "cargo": 0,
+   "performance": 0.12,
+   "thrift": 1
+  },
+  {
+   "id": "cb30v",
+   "cost": 190,
+   "weight": 290,
+   "work": 0.85,
+   "tip": "Welded steel all round",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.6,
+   "finish": 0.24,
+   "room": 0.14,
+   "cargo": 1.1,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "cb30k",
+   "cost": 175,
+   "weight": 280,
+   "work": 0.75,
+   "tip": "Heated, and with a proper seat",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.62,
+   "finish": 0.18,
+   "room": 0.12,
+   "cargo": 1.15,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr30",
+   "cost": 62,
+   "weight": 62,
+   "work": 0.8,
+   "tip": "Flows into the wings",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.3,
+   "room": 0.05,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr30p",
+   "cost": 58,
+   "weight": 90,
+   "work": 0.65,
+   "tip": "The farmer's second pair of hands",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0.06,
+   "room": 0,
+   "cargo": 0.66,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr34a",
+   "cost": 96,
+   "weight": 75,
+   "work": 0.9,
+   "tip": "Room for luggage, inside at last",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.05,
+   "finish": 0.46,
+   "room": 0.16,
+   "cargo": 0,
+   "performance": 0.08,
+   "thrift": 1
+  },
+  {
+   "id": "rr30v",
+   "cost": 70,
+   "weight": 105,
+   "work": 0.65,
+   "tip": "Seals against dust and rain",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.66,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "rr30f",
+   "cost": 66,
+   "weight": 130,
+   "work": 0.6,
+   "tip": "Steel sides that fold away",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.95,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "gr30s",
+   "cost": 62,
+   "weight": 26,
+   "work": 0.7,
+   "tip": "A painted core behind bright bars",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.06,
+   "comfort": 0,
+   "finish": 0.36,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "gr30w",
+   "cost": 84,
+   "weight": 24,
+   "work": 0.8,
+   "tip": "Bars that pour over the nose",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.05,
+   "comfort": 0,
+   "finish": 0.48,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "gr34r",
+   "cost": 96,
+   "weight": 24,
+   "work": 0.8,
+   "tip": "Leans back against the wind",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.05,
+   "comfort": 0,
+   "finish": 0.62,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.03,
+   "thrift": 1
+  },
+  {
+   "id": "lp30",
+   "cost": 52,
+   "weight": 12,
+   "work": 0.6,
+   "tip": "Long shells on short stalks",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0.18,
+   "finish": 0.32,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "lp34f",
+   "cost": 66,
+   "weight": 14,
+   "work": 0.7,
+   "tip": "Teardrops in the colour of the car",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0.2,
+   "finish": 0.44,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.02,
+   "thrift": 1
+  },
+  {
+   "id": "bp30",
+   "cost": 34,
+   "weight": 20,
+   "work": 0.5,
+   "tip": "Bright, and it bends before you do",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0,
+   "finish": 0.22,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "bp34",
+   "cost": 46,
+   "weight": 24,
+   "work": 0.5,
+   "tip": "One heavy curve with two uprights",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.04,
+   "comfort": 0,
+   "finish": 0.32,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh30w",
+   "cost": 88,
+   "weight": 58,
+   "work": 0.8,
+   "tip": "Smaller, wider, faster",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.03,
+   "comfort": 0.26,
+   "finish": 0.4,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0.08,
+   "thrift": 1
+  },
+  {
+   "id": "wh30s",
+   "cost": 58,
+   "weight": 72,
+   "work": 0.6,
+   "tip": "Pressed spokes that look like wood and last like steel",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.08,
+   "comfort": 0.26,
+   "finish": 0.2,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh34d",
+   "cost": 64,
+   "weight": 74,
+   "work": 0.5,
+   "tip": "Quiet, strong and easy to wash",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.08,
+   "comfort": 0.3,
+   "finish": 0.34,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "wh30t",
+   "cost": 120,
+   "weight": 160,
+   "work": 0.6,
+   "tip": "Twin tyres at the back axle",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0.08,
+   "comfort": 0.12,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.46,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "en30f",
+   "cost": 158,
+   "weight": 160,
+   "work": 0.7,
+   "tip": "Rubber mountings swallow the shake",
+   "hp": 50,
+   "rated": 0,
+   "reliability": 0.91,
+   "comfort": 0.16,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1.28
+  },
+  {
+   "id": "en30s",
+   "cost": 262,
+   "weight": 250,
+   "work": 0.8,
+   "tip": "Counterweights, a stiff shaft and a deep breath",
+   "hp": 80,
+   "rated": 0,
+   "reliability": 0.9,
+   "comfort": 0.34,
+   "finish": 0.12,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1.1
+  },
+  {
+   "id": "en32v",
+   "cost": 205,
+   "weight": 230,
+   "work": 0.8,
+   "tip": "Eight cylinders and the crankcase from a single pour of iron",
+   "hp": 70,
+   "rated": 0,
+   "reliability": 0.84,
+   "comfort": 0.28,
+   "finish": 0.12,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 1
+  },
+  {
+   "id": "en30t",
+   "cost": 690,
+   "weight": 430,
+   "work": 1.5,
+   "tip": "More than anybody needs. That is the point",
+   "hp": 150,
+   "rated": 0,
+   "reliability": 0.84,
+   "comfort": 0.52,
+   "finish": 0.44,
+   "room": 0,
+   "cargo": 0,
+   "performance": 0,
+   "thrift": 0.78
+  },
+  {
+   "id": "en32t",
+   "cost": 310,
+   "weight": 360,
+   "work": 0.8,
+   "tip": "Pulls all day at half throttle",
+   "hp": 85,
+   "rated": 0,
+   "reliability": 0.93,
+   "comfort": 0,
+   "finish": 0,
+   "room": 0,
+   "cargo": 0.3,
+   "performance": 0,
+   "thrift": 1.12
+  },
+  {
+   "id": "sp20l",
+   "fit": "springs",
+   "name": "Long flat springs",
+   "cost": 34,
+   "weight": 10,
+   "work": 1.0,
+   "tip": "Low, long and quiet, with rubber bushes",
+   "comfort": 0.17,
+   "reliability": 0.05
+  },
+  {
+   "id": "sp26h",
+   "fit": "springs",
+   "name": "Hydraulic dampers",
+   "cost": 52,
+   "weight": 16,
+   "work": 1.0,
+   "tip": "Oil forced through a small hole. No more bouncing",
+   "comfort": 0.3,
+   "reliability": 0.05
+  },
+  {
+   "id": "sp33i",
+   "fit": "springs",
+   "name": "Independent front wheels",
+   "cost": 86,
+   "weight": 24,
+   "work": 1.0,
+   "tip": "Each front wheel takes its own blow",
+   "comfort": 0.48,
+   "reliability": 0.03,
+   "performance": 0.05
+  },
+  {
+   "id": "bk23f",
+   "fit": "brakes",
+   "name": "Brakes on four wheels",
+   "cost": 42,
+   "weight": 20,
+   "work": 1.0,
+   "tip": "Rods and cables to every wheel. Stops in half the distance",
+   "reliability": 0.07,
+   "comfort": 0.08,
+   "performance": 0.06
+  },
+  {
+   "id": "bk24h",
+   "fit": "brakes",
+   "name": "Hydraulic brakes",
+   "cost": 56,
+   "weight": 18,
+   "work": 1.0,
+   "tip": "The same pressure at every wheel, always",
+   "reliability": 0.1,
+   "comfort": 0.14,
+   "performance": 0.08
+  },
+  {
+   "id": "gb15q",
+   "fit": "gearbox",
+   "name": "Quiet three-speed box",
+   "cost": 52,
+   "weight": 14,
+   "work": 1.0,
+   "tip": "Ground gears in an oil bath",
+   "gear": 1.26,
+   "reliability": 0.06,
+   "comfort": 0.07
+  },
+  {
+   "id": "gb28s",
+   "fit": "gearbox",
+   "name": "Synchromesh gearbox",
+   "cost": 76,
+   "weight": 20,
+   "work": 1.0,
+   "tip": "Gears that wait for each other. Nobody crashes them any more",
+   "gear": 1.32,
+   "reliability": 0.06,
+   "comfort": 0.2
+  },
+  {
+   "id": "gb33o",
+   "fit": "gearbox",
+   "name": "Synchromesh with free wheel",
+   "cost": 98,
+   "weight": 24,
+   "work": 1.0,
+   "tip": "Coasts silently and saves petrol",
+   "gear": 1.42,
+   "reliability": 0.04,
+   "comfort": 0.28,
+   "thrift": 1.08
+  },
+  {
+   "id": "el08c",
+   "fit": "electrics",
+   "name": "Crank and magneto",
+   "cost": 6,
+   "weight": 2,
+   "work": 1.0,
+   "tip": "Muscle, and a good spark if you are lucky"
+  },
+  {
+   "id": "el11d",
+   "fit": "electrics",
+   "name": "Dynamo and electric light",
+   "cost": 34,
+   "weight": 14,
+   "work": 1.0,
+   "tip": "A battery for lamps and horn. The crank stays",
+   "comfort": 0.06,
+   "reliability": 0.01
+  },
+  {
+   "id": "el12s",
+   "fit": "electrics",
+   "name": "Electric starter",
+   "cost": 62,
+   "weight": 26,
+   "work": 1.0,
+   "tip": "Anybody can start it, in any clothes",
+   "comfort": 0.17,
+   "reliability": 0.02
+  },
+  {
+   "id": "el25c",
+   "fit": "electrics",
+   "name": "Coil ignition, all electric",
+   "cost": 58,
+   "weight": 20,
+   "work": 1.0,
+   "tip": "Coil, starter, wipers and a stop lamp from one harness",
+   "comfort": 0.28,
+   "reliability": 0.07
+  },
+  {
+   "id": "el33v",
+   "fit": "electrics",
+   "name": "Voltage-regulated system",
+   "cost": 74,
+   "weight": 20,
+   "work": 1.0,
+   "tip": "Radio, heater and strong lamps without a flat battery",
+   "comfort": 0.42,
+   "reliability": 0.09
   }
  ],
  "halls": [
@@ -748,8 +2387,8 @@
    "name": "Factory",
    "width": 26,
    "depth": 16,
-   "cost": 8500,
-   "rent": 260,
+   "cost": 12500,
+   "rent": 360,
    "floor": "concrete",
    "tip": "Room for parallel lines",
    "dressing": [
@@ -874,6 +2513,382 @@
      "turn": 1
     }
    ]
+  },
+  {
+   "name": "Plant",
+   "width": 36,
+   "depth": 22,
+   "cost": 52000,
+   "rent": 1500,
+   "floor": "concrete",
+   "tip": "Several lines side by side, and room for shared shops",
+   "dressing": [
+    {
+     "prop": "shelf",
+     "x": 2.3,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "bins",
+     "x": 6.37,
+     "z": 43.55,
+     "turn": 0
+    },
+    {
+     "prop": "compressor",
+     "x": 9.75,
+     "z": 43.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 13.65,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "cabinet",
+     "x": 17.4,
+     "z": 43.55,
+     "turn": 0
+    },
+    {
+     "prop": "drums",
+     "x": 20.35,
+     "z": 43.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 24.15,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 28.25,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "cylinders",
+     "x": 31.6,
+     "z": 43.5,
+     "turn": 0
+    },
+    {
+     "prop": "crates",
+     "x": 34.8,
+     "z": 43.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 38.75,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "tyres",
+     "x": 42.65,
+     "z": 43.05,
+     "turn": 0
+    },
+    {
+     "prop": "pallets",
+     "x": 45.75,
+     "z": 43.2,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 49.55,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "bins",
+     "x": 53.62,
+     "z": 43.55,
+     "turn": 0
+    },
+    {
+     "prop": "compressor",
+     "x": 57.0,
+     "z": 43.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 60.9,
+     "z": 43.45,
+     "turn": 0
+    },
+    {
+     "prop": "cabinet",
+     "x": 64.65,
+     "z": 43.55,
+     "turn": 0
+    },
+    {
+     "prop": "drums",
+     "x": 67.6,
+     "z": 43.15,
+     "turn": 0
+    },
+    {
+     "prop": "desk",
+     "x": 71.3,
+     "z": 38.5,
+     "turn": 1
+    },
+    {
+     "prop": "oldcrates",
+     "x": 71.15,
+     "z": 35.3,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 71.45,
+     "z": 31.6,
+     "turn": 1
+    },
+    {
+     "prop": "oilcans",
+     "x": 71.35,
+     "z": 28.05,
+     "turn": 1
+    },
+    {
+     "prop": "bench8",
+     "x": 71.45,
+     "z": 25.0,
+     "turn": 1
+    },
+    {
+     "prop": "coal",
+     "x": 71.2,
+     "z": 21.85,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 71.45,
+     "z": 18.2,
+     "turn": 1
+    }
+   ]
+  },
+  {
+   "name": "Great works",
+   "width": 48,
+   "depth": 30,
+   "cost": 165000,
+   "rent": 4200,
+   "floor": "concrete",
+   "tip": "An industrial landscape under one roof",
+   "dressing": [
+    {
+     "prop": "shelf",
+     "x": 2.3,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "bins",
+     "x": 6.37,
+     "z": 59.55,
+     "turn": 0
+    },
+    {
+     "prop": "compressor",
+     "x": 9.75,
+     "z": 59.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 13.65,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "cabinet",
+     "x": 17.4,
+     "z": 59.55,
+     "turn": 0
+    },
+    {
+     "prop": "drums",
+     "x": 20.35,
+     "z": 59.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 24.15,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 28.25,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "cylinders",
+     "x": 31.6,
+     "z": 59.5,
+     "turn": 0
+    },
+    {
+     "prop": "crates",
+     "x": 34.8,
+     "z": 59.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 38.75,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "tyres",
+     "x": 42.65,
+     "z": 59.05,
+     "turn": 0
+    },
+    {
+     "prop": "pallets",
+     "x": 45.75,
+     "z": 59.2,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 49.55,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "bins",
+     "x": 53.62,
+     "z": 59.55,
+     "turn": 0
+    },
+    {
+     "prop": "compressor",
+     "x": 57.0,
+     "z": 59.4,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 60.9,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "cabinet",
+     "x": 64.65,
+     "z": 59.55,
+     "turn": 0
+    },
+    {
+     "prop": "drums",
+     "x": 67.6,
+     "z": 59.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 71.4,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "bench8",
+     "x": 75.5,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "cylinders",
+     "x": 78.85,
+     "z": 59.5,
+     "turn": 0
+    },
+    {
+     "prop": "crates",
+     "x": 82.05,
+     "z": 59.15,
+     "turn": 0
+    },
+    {
+     "prop": "shelf",
+     "x": 86.0,
+     "z": 59.45,
+     "turn": 0
+    },
+    {
+     "prop": "tyres",
+     "x": 89.9,
+     "z": 59.05,
+     "turn": 0
+    },
+    {
+     "prop": "pallets",
+     "x": 93.0,
+     "z": 59.2,
+     "turn": 0
+    },
+    {
+     "prop": "desk",
+     "x": 95.3,
+     "z": 54.5,
+     "turn": 1
+    },
+    {
+     "prop": "oldcrates",
+     "x": 95.15,
+     "z": 51.3,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 95.45,
+     "z": 47.6,
+     "turn": 1
+    },
+    {
+     "prop": "oilcans",
+     "x": 95.35,
+     "z": 44.05,
+     "turn": 1
+    },
+    {
+     "prop": "bench8",
+     "x": 95.45,
+     "z": 41.0,
+     "turn": 1
+    },
+    {
+     "prop": "coal",
+     "x": 95.2,
+     "z": 37.85,
+     "turn": 1
+    },
+    {
+     "prop": "shelf",
+     "x": 95.45,
+     "z": 34.2,
+     "turn": 1
+    }
+   ]
   }
  ],
  "grades": [
@@ -958,15 +2973,15 @@
    "icon": "purse",
    "tip": "Farmers and shopkeepers buying their first motor car. Price first, then whether it keeps running",
    "buyers": 17,
-   "growth": 0.026,
    "budget": 640,
    "sense": 6.4,
    "want": 0.36,
-   "reliability": 0.4,
-   "performance": 0.1,
-   "comfort": 0.1,
+   "reliability": 0.38,
+   "performance": 0.08,
+   "comfort": 0.09,
    "finish": 0.05,
-   "room": 0.35
+   "room": 0.32,
+   "economy": 0.08
   },
   {
    "id": "trade",
@@ -974,15 +2989,15 @@
    "icon": "bag",
    "tip": "They earn a living with it, so it must start every morning",
    "buyers": 11,
-   "growth": 0.02,
    "budget": 1050,
    "sense": 5.0,
    "want": 0.45,
-   "reliability": 0.42,
-   "performance": 0.18,
+   "reliability": 0.4,
+   "performance": 0.17,
    "comfort": 0.17,
    "finish": 0.08,
-   "room": 0.15
+   "room": 0.13,
+   "economy": 0.05
   },
   {
    "id": "wealth",
@@ -990,7 +3005,6 @@
    "icon": "hat",
    "tip": "Comfort, finish and speed. A low price does not impress them",
    "buyers": 7,
-   "growth": 0.016,
    "budget": 2500,
    "sense": 4.6,
    "want": 0.6,
@@ -999,6 +3013,51 @@
    "comfort": 0.3,
    "finish": 0.28,
    "room": 0.05
+  },
+  {
+   "id": "family",
+   "name": "Families",
+   "icon": "people",
+   "tip": "They want a roof, room for everybody and no trouble on Sunday. Few before the closed car becomes affordable",
+   "buyers": 9,
+   "budget": 1150,
+   "sense": 5.4,
+   "want": 0.5,
+   "reliability": 0.3,
+   "performance": 0.09,
+   "comfort": 0.29,
+   "finish": 0.1,
+   "room": 0.2,
+   "economy": 0.02
+  },
+  {
+   "id": "haul",
+   "name": "Firms with goods",
+   "icon": "crate",
+   "tip": "Bakers, brewers and carriers. Only the load and the running costs count",
+   "buyers": 7,
+   "budget": 1250,
+   "sense": 5.0,
+   "want": 0.42,
+   "reliability": 0.32,
+   "performance": 0.08,
+   "cargo": 0.48,
+   "economy": 0.12
+  },
+  {
+   "id": "sport",
+   "name": "Sporting drivers",
+   "icon": "flag",
+   "tip": "Young, impatient and well dressed. Speed first, looks second",
+   "buyers": 3.5,
+   "budget": 1700,
+   "sense": 4.4,
+   "want": 0.56,
+   "reliability": 0.1,
+   "performance": 0.5,
+   "comfort": 0.08,
+   "finish": 0.3,
+   "room": 0.02
   }
  ],
  "rivals": [
@@ -1025,7 +3084,15 @@
     "Swift",
     "Lark",
     "Starling",
-    "Rook"
+    "Rook",
+    "Finch",
+    "Martin",
+    "Heron",
+    "Kestrel",
+    "Curlew",
+    "Merlin",
+    "Osprey",
+    "Petrel"
    ],
    "modules": [
     "ch08l",
@@ -1071,7 +3138,15 @@
     "Sovereign",
     "Ambassador",
     "Chancellor",
-    "Viceroy"
+    "Viceroy",
+    "Marquess",
+    "Paladin",
+    "Senator",
+    "Imperator",
+    "Cavalier",
+    "Monarch",
+    "Palatine",
+    "Crusader"
    ],
    "modules": [
     "ch08h",
@@ -1113,7 +3188,15 @@
     "Orbit",
     "Zenith",
     "Corona",
-    "Eclipse"
+    "Eclipse",
+    "Aurora",
+    "Polaris",
+    "Solstice",
+    "Equinox",
+    "Nebula",
+    "Altair",
+    "Perseid",
+    "Meridian"
    ],
    "modules": [
     "ch08t",
@@ -1157,7 +3240,15 @@
     "Hirondelle",
     "Sirocco",
     "Faucon",
-    "Bourrasque"
+    "Bourrasque",
+    "Tramontane",
+    "Aigrette",
+    "Zephyr",
+    "Martinet",
+    "Tempete",
+    "Cigale",
+    "Autan",
+    "Epervier"
    ],
    "modules": [
     "ch08l",
@@ -1202,7 +3293,15 @@
     "Meister",
     "Fuhrmann",
     "W\u00e4chter",
-    "Falke"
+    "Falke",
+    "Pionier",
+    "Lotse",
+    "Ritter",
+    "Adler",
+    "Reiter",
+    "Hauptmann",
+    "Komet",
+    "Sturmvogel"
    ],
    "modules": [
     "ch08t",
@@ -1247,6 +3346,22 @@
   "Joe Cutler",
   "Mabel Thorne",
   "Reg Hobb",
+  "Lena Frost",
+  "Max Arden",
+  "Ruth Kell",
+  "Otto Brandt",
+  "Elsa Holm",
+  "Pierre Lacombe",
+  "Greta Wendt",
+  "Simon Hale",
+  "Iris Penrose",
+  "Karl Voigt",
+  "Anna Sorel",
+  "Leo Finney",
+  "Hedy Lamm",
+  "Carl Nyborg",
+  "Eva Strand",
+  "Paul Mercier",
   "Stan Eddy",
   "Vera Lyle",
   "Oscar Penn"
@@ -1263,12 +3378,18 @@
    "buyers": [
     1.0,
     1.0,
+    0.8,
+    1.0,
+    1.0,
     0.8
    ],
    "budgets": [
     1.0,
     1.0,
-    1.0
+    1.0,
+    1,
+    1,
+    1
    ],
    "facts": "A city of 466,000 in 1910, grown on ship engines, stoves and carriages. Its machine shops now turn to motor cars.",
    "market": "Many first-time buyers in towns and on farms who want a plain, strong car",
@@ -1296,12 +3417,18 @@
    "buyers": [
     0.7,
     1.2,
+    1.5,
+    1.1,
+    1.2,
     1.5
    ],
    "budgets": [
     1.05,
     1.1,
-    1.15
+    1.15,
+    1.05,
+    1.05,
+    1.12
    ],
    "facts": "The largest city of the country: 4.77 million people in 1910, and the port where imported cars land.",
    "market": "The richest buyers in the New World, and much competition for them",
@@ -1328,12 +3455,18 @@
    "buyers": [
     0.55,
     1.15,
-    1.35
+    1.35,
+    0.75,
+    0.95,
+    1.25
    ],
    "budgets": [
     0.88,
     1.02,
-    1.12
+    1.12,
+    0.95,
+    1.0,
+    1.08
    ],
    "facts": "The County of London has 4.5 million people. Britain counts some 71,000 private cars in 1908 and lets foreign cars in free of duty.",
    "market": "Professional people and wealthy households. Every foreign maker sells here too",
@@ -1362,12 +3495,18 @@
    "buyers": [
     0.55,
     1.05,
-    1.3
+    1.3,
+    0.65,
+    0.95,
+    1.5
    ],
    "budgets": [
     0.86,
     0.96,
-    1.08
+    1.08,
+    0.92,
+    0.96,
+    1.05
    ],
    "facts": "The cradle of the trade: in 1903 half the world's cars were French. In 1907 many makers had built too many costly ones.",
    "market": "Buyers who have seen many cars and compare them",
@@ -1396,12 +3535,18 @@
    "buyers": [
     0.55,
     1.15,
-    1.15
+    1.15,
+    0.65,
+    1.1,
+    1.0
    ],
    "budgets": [
     0.86,
     1.0,
-    1.04
+    1.04,
+    0.94,
+    1.0,
+    1.02
    ],
    "facts": "Two million people and the centre of the electrical industry, whose great firms have begun to build cars as well.",
    "market": "Trades and professions that use a car every day",
@@ -1429,12 +3574,18 @@
    "buyers": [
     0.4,
     0.5,
-    0.45
+    0.45,
+    0.45,
+    0.55,
+    0.35
    ],
    "budgets": [
     0.88,
     0.97,
-    1.0
+    1.0,
+    0.95,
+    0.97,
+    0.98
    ],
    "facts": "Some 460,000 people, a free port since 1894 and the shipyard and engine works of Burmeister & Wain. The whole country had only a few hundred cars around 1907.",
    "market": "Very few buyers yet. The first sales come slowly",
@@ -1462,12 +3613,18 @@
    "buyers": [
     0.4,
     0.7,
-    1.0
+    1.0,
+    0.5,
+    0.7,
+    0.8
    ],
    "budgets": [
     0.82,
     0.95,
-    1.08
+    1.08,
+    0.92,
+    0.95,
+    1.02
    ],
    "facts": "An imperial capital of two million, known for its coachbuilders, who now put bodies on motor chassis.",
    "market": "A small circle of wealthy families and a growing middle class",
@@ -1547,7 +3704,7 @@
    "name": "Flush-sided body",
    "field": "Frame and body",
    "year": 1910,
-   "cost": 480,
+   "cost": 790,
    "days": 54,
    "tip": "High sides and doors in one smooth line",
    "benefit": "A handsome open car that keeps the draught out",
@@ -1645,7 +3802,7 @@
    "name": "Friction dampers",
    "field": "Wheels, springs and brakes",
    "year": 1909,
-   "cost": 270,
+   "cost": 330,
    "days": 32,
    "tip": "Leather discs that rub and take the bounce out of the springs",
    "benefit": "Much more comfort on bad roads",
@@ -1711,7 +3868,7 @@
    "name": "Interchangeable parts",
    "field": "Manufacturing",
    "year": 1909,
-   "cost": 670,
+   "cost": 840,
    "days": 67,
    "tip": "Parts so alike that none needs filing to fit",
    "benefit": "All work goes a tenth faster, and retooling takes a third less",
@@ -1774,59 +3931,1730 @@
    "speed": 1.25
   },
   {
+   "id": "goods",
+   "name": "Goods bodies",
+   "field": "Frame and body",
+   "year": 1910,
+   "cost": 700,
+   "days": 42,
+   "tip": "A frame and bodies that earn money every day",
+   "benefit": "Vans and trucks for tradesmen",
+   "parts": [
+    "ch12v",
+    "fr12v",
+    "cb12v",
+    "rr12v",
+    "rr12b",
+    "wh12t"
+   ]
+  },
+  {
+   "id": "speed",
+   "name": "Speed models",
+   "field": "Frame and body",
+   "year": 1911,
+   "cost": 1110,
+   "days": 48,
+   "tip": "Low seats, a long bonnet, a big tank",
+   "benefit": "A car for people who want to win",
+   "needs": [
+    "bigfour"
+   ],
+   "parts": [
+    "fr14s",
+    "cb14r",
+    "rr12s",
+    "gr14v"
+   ]
+  },
+  {
+   "id": "cowl",
+   "name": "Faired coachwork",
+   "field": "Frame and body",
+   "year": 1912,
+   "cost": 1160,
+   "days": 45,
+   "tip": "The scuttle joins bonnet and body",
+   "benefit": "The modern line of the tens",
+   "needs": [
+    "torpedo"
+   ],
+   "parts": [
+    "fr12c",
+    "gr12n",
+    "bp16s"
+   ]
+  },
+  {
+   "id": "saloon",
+   "name": "Closed family body",
+   "field": "Frame and body",
+   "year": 1913,
+   "cost": 1890,
+   "days": 58,
+   "tip": "A light closed body on a long frame",
+   "benefit": "The first saloon a family can use all year",
+   "needs": [
+    "coach"
+   ],
+   "parts": [
+    "ch14l",
+    "cb13s"
+   ]
+  },
+  {
+   "id": "landaulet",
+   "name": "Formal coachwork",
+   "field": "Frame and body",
+   "year": 1914,
+   "cost": 2440,
+   "days": 54,
+   "tip": "Folding heads, lined and polished",
+   "benefit": "The society car of its day",
+   "needs": [
+    "saloon"
+   ],
+   "parts": [
+    "cb14l"
+   ]
+  },
+  {
+   "id": "standard",
+   "name": "Standard body pressings",
+   "field": "Frame and body",
+   "year": 1919,
+   "cost": 8390,
+   "days": 77,
+   "tip": "One set of dies for frame, wings and body",
+   "benefit": "A new generation: roomier, stronger and quicker to build",
+   "needs": [
+    "cowl",
+    "steel"
+   ],
+   "parts": [
+    "ch20s",
+    "fr20b",
+    "cb20t",
+    "rr20r",
+    "gr20n"
+   ]
+  },
+  {
+   "id": "truck2",
+   "name": "Heavier trucks",
+   "field": "Frame and body",
+   "year": 1920,
+   "cost": 8220,
+   "days": 64,
+   "tip": "Longer frames on air-filled tyres",
+   "benefit": "Trucks and vans for a ton and a half",
+   "needs": [
+    "goods",
+    "standard"
+   ],
+   "parts": [
+    "ch20c",
+    "fr20c",
+    "cb20k",
+    "cb20v",
+    "rr20f",
+    "rr20v",
+    "wh20t"
+   ]
+  },
+  {
+   "id": "closed",
+   "name": "Affordable closed bodies",
+   "field": "Frame and body",
+   "year": 1921,
+   "cost": 11450,
+   "days": 74,
+   "tip": "Steel panels on a simple frame of wood",
+   "benefit": "Saloon and coupe near the price of an open car",
+   "needs": [
+    "standard",
+    "saloon"
+   ],
+   "parts": [
+    "cb20s",
+    "cb20c"
+   ]
+  },
+  {
+   "id": "grand",
+   "name": "Grand coachwork",
+   "field": "Frame and body",
+   "year": 1922,
+   "cost": 14090,
+   "days": 74,
+   "tip": "A long low frame, a long bonnet and seven seats",
+   "benefit": "The great cars of the twenties",
+   "needs": [
+    "standard",
+    "landaulet"
+   ],
+   "parts": [
+    "ch20l",
+    "fr20l",
+    "cb20l",
+    "rr20k"
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "Sports bodies",
+   "field": "Frame and body",
+   "year": 1924,
+   "cost": 12680,
+   "days": 61,
+   "tip": "A boat tail and a raked screen",
+   "benefit": "Speed as a fashion",
+   "needs": [
+    "standard",
+    "speed"
+   ],
+   "parts": [
+    "cb20r",
+    "rr20b"
+   ]
+  },
+  {
+   "id": "low",
+   "name": "Low steel saloons",
+   "field": "Frame and body",
+   "year": 1929,
+   "cost": 35130,
+   "days": 90,
+   "tip": "Boxed frames, full wings and all-steel cabins",
+   "benefit": "The shape of the thirties",
+   "needs": [
+    "closed",
+    "steelbody"
+   ],
+   "parts": [
+    "ch30s",
+    "fr30",
+    "cb30",
+    "cb30c",
+    "rr30"
+   ]
+  },
+  {
+   "id": "truck3",
+   "name": "Steel trucks",
+   "field": "Frame and body",
+   "year": 1931,
+   "cost": 35250,
+   "days": 74,
+   "tip": "Welded cabs and drop-side beds",
+   "benefit": "Three tons, day and night",
+   "needs": [
+    "truck2",
+    "low"
+   ],
+   "parts": [
+    "ch30c",
+    "fr30u",
+    "cb30k",
+    "cb30v",
+    "rr30p",
+    "rr30v",
+    "rr30f",
+    "wh30t"
+   ]
+  },
+  {
+   "id": "state",
+   "name": "Coachbuilt eights",
+   "field": "Frame and body",
+   "year": 1931,
+   "cost": 41120,
+   "days": 80,
+   "tip": "A heavy frame and hand-finished bodies",
+   "benefit": "Cars for heads of state and film stars",
+   "needs": [
+    "low",
+    "grand"
+   ],
+   "parts": [
+    "ch30l",
+    "cb30l",
+    "cb30o"
+   ]
+  },
+  {
+   "id": "stream",
+   "name": "Streamlining",
+   "field": "Frame and body",
+   "year": 1934,
+   "cost": 55930,
+   "days": 90,
+   "tip": "Shapes tried in moving air",
+   "benefit": "Less noise, more speed and a new look",
+   "needs": [
+    "low"
+   ],
+   "parts": [
+    "ch34x",
+    "fr34a",
+    "cb34a",
+    "rr34a",
+    "gr34r",
+    "lp34f",
+    "bp34"
+   ]
+  },
+  {
+   "id": "six",
+   "name": "Six cylinders",
+   "field": "Engine and drive",
+   "year": 1911,
+   "cost": 1520,
+   "days": 67,
+   "tip": "A long crankshaft that does not twist",
+   "benefit": "45 smooth horsepower",
+   "needs": [
+    "bigfour"
+   ],
+   "parts": [
+    "en11s"
+   ]
+  },
+  {
+   "id": "mono",
+   "name": "Single-block casting",
+   "field": "Engine and drive",
+   "year": 1912,
+   "cost": 1480,
+   "days": 54,
+   "tip": "All cylinders in one pour of iron",
+   "benefit": "A cheaper, stronger four",
+   "needs": [
+    "magneto"
+   ],
+   "parts": [
+    "en12f"
+   ]
+  },
+  {
+   "id": "vee",
+   "name": "Vee eight",
+   "field": "Engine and drive",
+   "year": 1914,
+   "cost": 4220,
+   "days": 80,
+   "tip": "Two rows of four on one crankshaft",
+   "benefit": "60 hp in a short bonnet",
+   "needs": [
+    "six"
+   ],
+   "parts": [
+    "en14v"
+   ]
+  },
+  {
+   "id": "quiet",
+   "name": "Ground gears",
+   "field": "Engine and drive",
+   "year": 1915,
+   "cost": 2220,
+   "days": 45,
+   "tip": "Teeth finished on a grinding machine",
+   "benefit": "A gearbox one can talk over",
+   "needs": [
+    "shaft"
+   ],
+   "parts": [
+    "gb15q"
+   ]
+  },
+  {
+   "id": "breath",
+   "name": "Better combustion",
+   "field": "Engine and drive",
+   "year": 1920,
+   "cost": 8220,
+   "days": 67,
+   "tip": "New cylinder heads and forced oiling",
+   "benefit": "Half as much power again from the same iron",
+   "needs": [
+    "mono"
+   ],
+   "parts": [
+    "en20f",
+    "en22t"
+   ]
+  },
+  {
+   "id": "smooth",
+   "name": "Affordable six",
+   "field": "Engine and drive",
+   "year": 1924,
+   "cost": 13740,
+   "days": 67,
+   "tip": "Short stroke, stiff shaft, simple castings",
+   "benefit": "Smoothness for the middle classes",
+   "needs": [
+    "breath",
+    "six"
+   ],
+   "parts": [
+    "en24s"
+   ]
+  },
+  {
+   "id": "eight",
+   "name": "Straight eight",
+   "field": "Engine and drive",
+   "year": 1925,
+   "cost": 21200,
+   "days": 77,
+   "tip": "Eight cylinders in a row",
+   "benefit": "95 hp and silence",
+   "needs": [
+    "smooth"
+   ],
+   "parts": [
+    "en26e"
+   ]
+  },
+  {
+   "id": "synchro",
+   "name": "Synchromesh",
+   "field": "Engine and drive",
+   "year": 1928,
+   "cost": 19380,
+   "days": 61,
+   "tip": "Cones that bring the gears to the same speed",
+   "benefit": "Nobody needs to double-clutch",
+   "needs": [
+    "quiet"
+   ],
+   "parts": [
+    "gb28s"
+   ]
+  },
+  {
+   "id": "rubber",
+   "name": "Balanced engines",
+   "field": "Engine and drive",
+   "year": 1930,
+   "cost": 31020,
+   "days": 74,
+   "tip": "Counterweights and rubber mountings",
+   "benefit": "Fours and sixes that no longer shake",
+   "needs": [
+    "smooth"
+   ],
+   "parts": [
+    "en30f",
+    "en30s",
+    "en32t"
+   ]
+  },
+  {
+   "id": "twelve",
+   "name": "Vee twelve",
+   "field": "Engine and drive",
+   "year": 1930,
+   "cost": 45110,
+   "days": 86,
+   "tip": "Two sixes on one shaft",
+   "benefit": "150 hp for those who never ask the price",
+   "needs": [
+    "eight",
+    "vee"
+   ],
+   "parts": [
+    "en30t"
+   ]
+  },
+  {
+   "id": "onepiece",
+   "name": "One-piece vee eight",
+   "field": "Engine and drive",
+   "year": 1932,
+   "cost": 45820,
+   "days": 86,
+   "tip": "A casting everybody called impossible",
+   "benefit": "Eight cylinders at the price of a six",
+   "needs": [
+    "rubber",
+    "vee"
+   ],
+   "parts": [
+    "en32v"
+   ]
+  },
+  {
+   "id": "freewheel",
+   "name": "Free wheel",
+   "field": "Engine and drive",
+   "year": 1933,
+   "cost": 23790,
+   "days": 51,
+   "tip": "A one-way clutch behind the gearbox",
+   "benefit": "Quiet coasting and less petrol",
+   "needs": [
+    "synchro"
+   ],
+   "parts": [
+    "gb33o"
+   ]
+  },
+  {
+   "id": "lights",
+   "name": "Dynamo and electric light",
+   "field": "Electrics",
+   "year": 1910,
+   "cost": 650,
+   "days": 38,
+   "tip": "A generator that charges a battery while driving",
+   "benefit": "No more matches in the rain",
+   "needs": [
+    "magneto"
+   ],
+   "parts": [
+    "el11d",
+    "lp12e"
+   ]
+  },
+  {
    "id": "starter",
    "name": "Electric starter",
-   "field": "Later eras",
+   "field": "Electrics",
    "year": 1912,
-   "cost": 0,
-   "days": 2,
-   "tip": "A motor instead of the crank",
-   "benefit": "Anybody can start the car",
-   "later": true
+   "cost": 1620,
+   "days": 51,
+   "tip": "A small motor strong enough for a few seconds",
+   "benefit": "Anybody can start the car. Buyers will expect it",
+   "needs": [
+    "lights"
+   ],
+   "parts": [
+    "el12s"
+   ]
   },
   {
-   "id": "moving",
-   "name": "Moving assembly line",
-   "field": "Later eras",
-   "year": 1913,
-   "cost": 0,
-   "days": 2,
-   "tip": "The car comes to the worker at a steady pace",
-   "benefit": "A new way of making cars",
-   "later": true
+   "id": "coil",
+   "name": "Coil ignition",
+   "field": "Electrics",
+   "year": 1925,
+   "cost": 10600,
+   "days": 51,
+   "tip": "A spark from the battery at any speed",
+   "benefit": "All-electric, and more dependable",
+   "needs": [
+    "starter"
+   ],
+   "parts": [
+    "el25c"
+   ]
   },
   {
-   "id": "steel",
-   "name": "All-steel body",
-   "field": "Later eras",
-   "year": 1914,
-   "cost": 0,
-   "days": 2,
-   "tip": "Welded pressings without a wooden skeleton",
-   "benefit": "Strong bodies in great numbers",
-   "later": true
+   "id": "regulator",
+   "name": "Voltage regulator",
+   "field": "Electrics",
+   "year": 1933,
+   "cost": 23790,
+   "days": 54,
+   "tip": "Keeps the battery neither hungry nor cooked",
+   "benefit": "Radio, heater and strong lamps",
+   "needs": [
+    "coil"
+   ],
+   "parts": [
+    "el33v"
+   ]
   },
   {
-   "id": "lacquer",
-   "name": "Quick-drying lacquer",
-   "field": "Later eras",
+   "id": "demount",
+   "name": "Demountable rims",
+   "field": "Wheels, springs and brakes",
+   "year": 1910,
+   "cost": 490,
+   "days": 32,
+   "tip": "The rim comes off with the tyre",
+   "benefit": "Punctures cost minutes, not hours",
+   "needs": [
+    "tyres"
+   ],
+   "parts": [
+    "wh13d"
+   ]
+  },
+  {
+   "id": "longspring",
+   "name": "Rubber-bushed springs",
+   "field": "Wheels, springs and brakes",
+   "year": 1920,
+   "cost": 4600,
+   "days": 42,
+   "tip": "Long flat leaves in rubber",
+   "benefit": "A quieter, softer ride",
+   "needs": [
+    "dampers"
+   ],
+   "parts": [
+    "sp20l"
+   ]
+  },
+  {
+   "id": "balloon",
+   "name": "Balloon tyres",
+   "field": "Wheels, springs and brakes",
    "year": 1923,
-   "cost": 0,
-   "days": 2,
-   "tip": "Colour that dries in hours instead of weeks",
-   "benefit": "Many colours at the speed of black",
-   "later": true
+   "cost": 7190,
+   "days": 45,
+   "tip": "Twice the air at half the pressure",
+   "benefit": "Comfort nobody had thought possible",
+   "needs": [
+    "demount"
+   ],
+   "parts": [
+    "wh20a",
+    "wh20d",
+    "wh20w"
+   ]
   },
   {
    "id": "front4",
    "name": "Brakes on all four wheels",
-   "field": "Later eras",
+   "field": "Wheels, springs and brakes",
    "year": 1923,
-   "cost": 0,
-   "days": 2,
+   "cost": 7590,
+   "days": 51,
    "tip": "Braking on the front wheels too",
    "benefit": "Stops in half the distance",
-   "later": true
+   "needs": [
+    "drums"
+   ],
+   "parts": [
+    "bk23f"
+   ]
+  },
+  {
+   "id": "hydraulic",
+   "name": "Hydraulic brakes",
+   "field": "Wheels, springs and brakes",
+   "year": 1924,
+   "cost": 10570,
+   "days": 54,
+   "tip": "Pressure through pipes instead of rods",
+   "benefit": "Even, strong and dependable",
+   "needs": [
+    "front4"
+   ],
+   "parts": [
+    "bk24h"
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "Hydraulic dampers",
+   "field": "Wheels, springs and brakes",
+   "year": 1926,
+   "cost": 9630,
+   "days": 45,
+   "tip": "Oil does what leather could not",
+   "benefit": "The car stops bouncing",
+   "needs": [
+    "longspring"
+   ],
+   "parts": [
+    "sp26h"
+   ]
+  },
+  {
+   "id": "wheels30",
+   "name": "Low-pressure wheels",
+   "field": "Wheels, springs and brakes",
+   "year": 1930,
+   "cost": 19740,
+   "days": 51,
+   "tip": "Smaller, wider and stiffer wheels",
+   "benefit": "The stance of the thirties",
+   "needs": [
+    "balloon"
+   ],
+   "parts": [
+    "wh30w",
+    "wh30s",
+    "wh34d"
+   ]
+  },
+  {
+   "id": "knee",
+   "name": "Independent front wheels",
+   "field": "Wheels, springs and brakes",
+   "year": 1933,
+   "cost": 41240,
+   "days": 74,
+   "tip": "Each wheel moves on its own",
+   "benefit": "The biggest step in comfort since the balloon tyre",
+   "needs": [
+    "oil"
+   ],
+   "parts": [
+    "sp33i"
+   ]
+  },
+  {
+   "id": "alloy",
+   "name": "Heat-treated alloy steel",
+   "field": "Paint and materials",
+   "year": 1909,
+   "cost": 630,
+   "days": 48,
+   "tip": "Vanadium and careful heat",
+   "benefit": "Frames of half the weight",
+   "needs": [
+    "pressed"
+   ],
+   "parts": [
+    "ch11a"
+   ]
+  },
+  {
+   "id": "oven",
+   "name": "Baked enamel",
+   "field": "Paint and materials",
+   "year": 1912,
+   "cost": 1830,
+   "days": 54,
+   "tip": "Black enamel, dried in an oven",
+   "benefit": "Drying ovens for the factory",
+   "needs": [
+    "drying"
+   ],
+   "stations": [
+    "finish2"
+   ]
+  },
+  {
+   "id": "lacquer",
+   "name": "Quick-drying lacquer",
+   "field": "Paint and materials",
+   "year": 1923,
+   "cost": 14970,
+   "days": 70,
+   "tip": "Colour that dries in hours instead of weeks",
+   "benefit": "Ten bright colours, and spray booths",
+   "needs": [
+    "oven"
+   ],
+   "stations": [
+    "finish3"
+   ],
+   "paints": true
+  },
+  {
+   "id": "chrome",
+   "name": "Chromium plating",
+   "field": "Paint and materials",
+   "year": 1926,
+   "cost": 10570,
+   "days": 48,
+   "tip": "Hard, bright and never polished again",
+   "benefit": "Bright parts for the thirties",
+   "parts": [
+    "gr20w",
+    "gr30s",
+    "gr30w",
+    "lp20d",
+    "lp30",
+    "bp20d",
+    "bp30"
+   ],
+   "needs": [
+    "cowl",
+    "starter"
+   ]
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl colours",
+   "field": "Paint and materials",
+   "year": 1928,
+   "cost": 14210,
+   "days": 48,
+   "tip": "Fine flakes in the lacquer that catch the light",
+   "benefit": "Six shimmering colours",
+   "needs": [
+    "lacquer"
+   ],
+   "paints": true
+  },
+  {
+   "id": "presses",
+   "name": "Hydraulic presses",
+   "field": "Manufacturing",
+   "year": 1911,
+   "cost": 1520,
+   "days": 51,
+   "tip": "Steel shaped and riveted by water pressure",
+   "benefit": "The press and rivet shop",
+   "needs": [
+    "jigs"
+   ],
+   "stations": [
+    "prep2"
+   ]
+  },
+  {
+   "id": "study",
+   "name": "Work study",
+   "field": "Manufacturing",
+   "year": 1911,
+   "cost": 1230,
+   "days": 48,
+   "tip": "Watch, time, rearrange",
+   "benefit": "All work goes a twelfth faster",
+   "ops": [
+    "prep",
+    "body",
+    "power",
+    "wheel",
+    "finish",
+    "inspect"
+   ],
+   "speed": 1.08
+  },
+  {
+   "id": "air",
+   "name": "Compressed-air tools",
+   "field": "Manufacturing",
+   "year": 1912,
+   "cost": 1830,
+   "days": 48,
+   "tip": "Wrenches and hoists that never tire",
+   "benefit": "Three stations with air tools",
+   "needs": [
+    "hoist"
+   ],
+   "stations": [
+    "power2",
+    "wheel2",
+    "assembly2"
+   ]
+  },
+  {
+   "id": "moving",
+   "name": "Moving assembly line",
+   "field": "Manufacturing",
+   "year": 1913,
+   "cost": 4920,
+   "days": 83,
+   "tip": "The car comes to the worker at a steady pace",
+   "benefit": "Cars travel between stations almost twice as fast, and bodies drop from above",
+   "needs": [
+    "inter",
+    "study"
+   ],
+   "stations": [
+    "body2"
+   ],
+   "conveyor": 1.7
+  },
+  {
+   "id": "steel",
+   "name": "Steel panels",
+   "field": "Manufacturing",
+   "year": 1914,
+   "cost": 3280,
+   "days": 61,
+   "tip": "Pressings instead of beaten sheet",
+   "benefit": "Body and frame work goes a tenth faster. Opens the way to standard bodies",
+   "needs": [
+    "presses"
+   ],
+   "ops": [
+    "body",
+    "prep"
+   ],
+   "speed": 1.1
+  },
+  {
+   "id": "motors",
+   "name": "A motor for every machine",
+   "field": "Manufacturing",
+   "year": 1918,
+   "cost": 6340,
+   "days": 58,
+   "tip": "No more belts and shafts under the roof",
+   "benefit": "All work a twelfth faster, and retooling is easier",
+   "needs": [
+    "moving"
+   ],
+   "ops": [
+    "prep",
+    "body",
+    "power",
+    "wheel",
+    "finish",
+    "inspect"
+   ],
+   "speed": 1.08,
+   "setup": 0.85
+  },
+  {
+   "id": "rollers",
+   "name": "Roller test bench",
+   "field": "Manufacturing",
+   "year": 1921,
+   "cost": 6690,
+   "days": 48,
+   "tip": "Full speed without leaving the hall",
+   "benefit": "Faster and sharper inspection",
+   "needs": [
+    "gauges"
+   ],
+   "stations": [
+    "inspect2"
+   ]
+  },
+  {
+   "id": "steelbody",
+   "name": "All-steel bodies",
+   "field": "Manufacturing",
+   "year": 1925,
+   "cost": 24550,
+   "days": 83,
+   "tip": "Panels welded into one shell, without wood",
+   "benefit": "Steel body framing for the factory",
+   "needs": [
+    "steel",
+    "closed"
+   ],
+   "stations": [
+    "body3"
+   ]
+  },
+  {
+   "id": "welding",
+   "name": "Resistance welding",
+   "field": "Manufacturing",
+   "year": 1926,
+   "cost": 19970,
+   "days": 70,
+   "tip": "A press of the electrode instead of a rivet",
+   "benefit": "Welding fixtures for frames",
+   "needs": [
+    "presses",
+    "motors"
+   ],
+   "stations": [
+    "prep3"
+   ]
+  },
+  {
+   "id": "unitpower",
+   "name": "Unit power plant",
+   "field": "Manufacturing",
+   "year": 1927,
+   "cost": 18500,
+   "days": 64,
+   "tip": "Engine and gearbox bolted together before they arrive",
+   "benefit": "The powertrain marriage station",
+   "needs": [
+    "air",
+    "motors"
+   ],
+   "stations": [
+    "power3"
+   ]
+  },
+  {
+   "id": "overhead",
+   "name": "Overhead conveyors",
+   "field": "Manufacturing",
+   "year": 1928,
+   "cost": 23260,
+   "days": 70,
+   "tip": "Parts travel under the roof to where they are needed",
+   "benefit": "Cars and parts move a third faster",
+   "needs": [
+    "moving",
+    "motors"
+   ],
+   "conveyor": 1.35
+  },
+  {
+   "id": "statistics",
+   "name": "Statistical control",
+   "field": "Manufacturing",
+   "year": 1931,
+   "cost": 22030,
+   "days": 64,
+   "tip": "Measure a few, and know about all",
+   "benefit": "A third fewer faults",
+   "needs": [
+    "inter"
+   ],
+   "faults": 0.68
+  }
+ ],
+ "era": {
+  "years": [
+   1908,
+   1911,
+   1914,
+   1917,
+   1920,
+   1923,
+   1926,
+   1929,
+   1932,
+   1935
+  ],
+  "others": [
+   1,
+   1.8,
+   2.8,
+   3.5,
+   4.0,
+   4.4,
+   4.5,
+   4.5,
+   3.8,
+   3.6
+  ],
+  "development": [
+   1,
+   2.2,
+   4.5,
+   8,
+   13,
+   20,
+   28,
+   38,
+   38,
+   42
+  ],
+  "prices": [
+   1,
+   1,
+   1.02,
+   1.35,
+   1.7,
+   1.45,
+   1.45,
+   1.42,
+   1.15,
+   1.2
+  ],
+  "wages": [
+   1,
+   1.05,
+   1.2,
+   1.5,
+   1.95,
+   1.95,
+   2.05,
+   2.15,
+   1.65,
+   1.8
+  ],
+  "buyers": [
+   {
+    "v": [
+     1,
+     2.0,
+     3.0,
+     3.7,
+     4.4,
+     5.0,
+     5.5,
+     6.0,
+     6.0,
+     6.2
+    ]
+   },
+   {
+    "v": [
+     1,
+     1.7,
+     2.3,
+     2.8,
+     3.2,
+     3.6,
+     3.9,
+     4.2,
+     4.3,
+     4.5
+    ]
+   },
+   {
+    "v": [
+     1,
+     1.5,
+     1.9,
+     2.2,
+     2.4,
+     2.7,
+     3.0,
+     3.3,
+     3.2,
+     3.2
+    ]
+   },
+   {
+    "v": [
+     0.1,
+     0.35,
+     1.0,
+     1.6,
+     2.4,
+     3.8,
+     5.2,
+     6.3,
+     6.8,
+     7.4
+    ]
+   },
+   {
+    "v": [
+     0.25,
+     0.7,
+     1.4,
+     2.0,
+     2.5,
+     3.0,
+     3.6,
+     4.2,
+     4.3,
+     4.6
+    ]
+   },
+   {
+    "v": [
+     0.5,
+     1.0,
+     1.5,
+     1.7,
+     2.0,
+     2.6,
+     3.2,
+     3.7,
+     3.5,
+     3.7
+    ]
+   }
+  ],
+  "budgets": [
+   {
+    "v": [
+     1,
+     0.98,
+     0.95,
+     1.1,
+     1.22,
+     1.0,
+     0.96,
+     0.96,
+     0.8,
+     0.86
+    ]
+   },
+   {
+    "v": [
+     1,
+     1,
+     1.02,
+     1.25,
+     1.48,
+     1.3,
+     1.3,
+     1.32,
+     1.08,
+     1.14
+    ]
+   },
+   {
+    "v": [
+     1,
+     1.05,
+     1.12,
+     1.4,
+     1.7,
+     1.6,
+     1.65,
+     1.75,
+     1.45,
+     1.5
+    ]
+   },
+   {
+    "v": [
+     1,
+     1,
+     1,
+     1.2,
+     1.42,
+     1.18,
+     1.12,
+     1.08,
+     0.88,
+     0.94
+    ]
+   },
+   {
+    "v": [
+     1,
+     1,
+     1.02,
+     1.28,
+     1.48,
+     1.28,
+     1.25,
+     1.25,
+     1.02,
+     1.08
+    ]
+   },
+   {
+    "v": [
+     1,
+     1,
+     1.05,
+     1.3,
+     1.52,
+     1.42,
+     1.45,
+     1.5,
+     1.22,
+     1.28
+    ]
+   }
+  ],
+  "standards": {
+   "performance": [
+    1,
+    1.1,
+    1.25,
+    1.42,
+    1.6,
+    1.85,
+    2.1,
+    2.4,
+    2.7,
+    3.0
+   ],
+   "reliability": [
+    1,
+    1.01,
+    1.03,
+    1.05,
+    1.07,
+    1.09,
+    1.11,
+    1.13,
+    1.15,
+    1.17
+   ],
+   "comfort": [
+    1,
+    1.1,
+    1.28,
+    1.45,
+    1.62,
+    1.85,
+    2.1,
+    2.4,
+    2.7,
+    3.0
+   ],
+   "finish": [
+    1,
+    1.15,
+    1.4,
+    1.65,
+    1.9,
+    2.25,
+    2.65,
+    3.1,
+    3.6,
+    4.1
+   ],
+   "room": [
+    1,
+    1.02,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.25,
+    1.28,
+    1.32,
+    1.35
+   ],
+   "economy": [
+    1,
+    1.0,
+    1.02,
+    1.03,
+    1.05,
+    1.07,
+    1.1,
+    1.12,
+    1.15,
+    1.18
+   ],
+   "cargo": [
+    1,
+    1.1,
+    1.25,
+    1.45,
+    1.7,
+    2.0,
+    2.3,
+    2.6,
+    3.0,
+    3.3
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "war14",
+   "year": 1914,
+   "month": 8,
+   "months": 52,
+   "name": "War in Europe",
+   "headline": "War halts the motor trade in Europe",
+   "body": "Works in the countries at war turn to lorries and ambulances. Private cars are laid up, and many who drove them have gone. Those who build goods vehicles are asked for more than they can make.",
+   "countries": [
+    "United Kingdom",
+    "France",
+    "Germany",
+    "Austria-Hungary"
+   ],
+   "buyers": [
+    0.35,
+    0.5,
+    0.4,
+    0.3,
+    1.8,
+    0.25
+   ],
+   "budget": 1,
+   "parts": 1.15,
+   "wages": 1.1,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "In the countries at war few buy private cars, but goods vehicles are wanted"
+  },
+  {
+   "id": "duty15",
+   "year": 1915,
+   "month": 9,
+   "months": 999,
+   "name": "British import duty",
+   "headline": "Britain taxes foreign motor cars",
+   "body": "A duty of one third is laid on imported cars, to save shipping space. Few expect it to disappear again.",
+   "countries": [
+    "United Kingdom"
+   ],
+   "buyers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 1,
+   "parts": 1,
+   "wages": 1,
+   "duty": 0.333,
+   "kind": "duty",
+   "tip": "A third is added to the price of foreign cars in Britain"
+  },
+  {
+   "id": "roads16",
+   "year": 1916,
+   "month": 7,
+   "months": 60,
+   "name": "Good roads",
+   "headline": "Washington pays for roads",
+   "body": "For the first time the federal government shares the cost of country roads. Farmers who had no use for a car begin to look at one.",
+   "countries": [
+    "United States"
+   ],
+   "buyers": [
+    1.12,
+    1.05,
+    1,
+    1.1,
+    1.12,
+    1
+   ],
+   "budget": 1,
+   "parts": 1,
+   "wages": 1,
+   "duty": -1,
+   "kind": "industry",
+   "tip": "Better roads bring new buyers in the United States"
+  },
+  {
+   "id": "neutral17",
+   "year": 1917,
+   "month": 2,
+   "months": 22,
+   "name": "Shipping shortage",
+   "headline": "Petrol and rubber run short in the neutral countries",
+   "body": "Ships are few and cargoes are rationed. Tyres and petrol can hardly be had in Scandinavia.",
+   "countries": [
+    "Denmark"
+   ],
+   "buyers": [
+    0.5,
+    0.6,
+    0.6,
+    0.5,
+    0.8,
+    0.4
+   ],
+   "budget": 1,
+   "parts": 1.25,
+   "wages": 1,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "Little petrol and rubber reach Scandinavia"
+  },
+  {
+   "id": "limit18",
+   "year": 1918,
+   "month": 7,
+   "months": 6,
+   "name": "Steel for the war",
+   "headline": "Steel goes to the war first",
+   "body": "American makers have agreed to build only a fraction of last year's passenger cars for the rest of the year. Steel is dear, and buyers are told to wait.",
+   "countries": [
+    "United States"
+   ],
+   "buyers": [
+    0.5,
+    0.55,
+    0.5,
+    0.5,
+    1.3,
+    0.4
+   ],
+   "budget": 1,
+   "parts": 1.25,
+   "wages": 1,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "Steel is short and passenger cars are held back in the United States"
+  },
+  {
+   "id": "boom19",
+   "year": 1919,
+   "month": 4,
+   "months": 16,
+   "name": "Peace boom",
+   "headline": "Everybody wants a car, and nobody can wait",
+   "body": "After years of doing without, order books are full. Prices and wages climb month after month.",
+   "countries": [],
+   "buyers": [
+    1.25,
+    1.25,
+    1.25,
+    1.3,
+    1.15,
+    1.3
+   ],
+   "budget": 1.05,
+   "parts": 1,
+   "wages": 1.05,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "Pent-up demand after the war"
+  },
+  {
+   "id": "slump20",
+   "year": 1920,
+   "month": 10,
+   "months": 15,
+   "name": "Post-war slump",
+   "headline": "The boom is over",
+   "body": "Orders are cancelled and dealers sit on unsold cars. Makers with large stocks and larger debts lie awake at night.",
+   "countries": [],
+   "buyers": [
+    0.55,
+    0.65,
+    0.6,
+    0.55,
+    0.6,
+    0.5
+   ],
+   "budget": 0.92,
+   "parts": 0.92,
+   "wages": 1,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "A short, sharp slump. Unsold stock ties up money"
+  },
+  {
+   "id": "duty22",
+   "year": 1922,
+   "month": 1,
+   "months": 999,
+   "name": "Higher French duty",
+   "headline": "France raises its wall",
+   "body": "The duty on foreign cars goes up to protect the French makers.",
+   "countries": [
+    "France"
+   ],
+   "buyers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 1,
+   "parts": 1,
+   "wages": 1,
+   "duty": 0.45,
+   "kind": "duty",
+   "tip": "Foreign cars cost almost half as much again in France"
+  },
+  {
+   "id": "mark22",
+   "year": 1922,
+   "month": 8,
+   "months": 17,
+   "name": "Inflation in Germany",
+   "headline": "Money melts in Berlin",
+   "body": "Prices in Germany change between breakfast and supper. Whoever has something to sell prefers to keep it.",
+   "countries": [
+    "Germany",
+    "Austria-Hungary"
+   ],
+   "buyers": [
+    0.45,
+    0.55,
+    0.7,
+    0.45,
+    0.7,
+    0.6
+   ],
+   "budget": 0.9,
+   "parts": 1,
+   "wages": 0.85,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "Few in Central Europe can plan a purchase"
+  },
+  {
+   "id": "credit24",
+   "year": 1924,
+   "month": 1,
+   "months": 69,
+   "name": "Cars on instalments",
+   "headline": "A car for a few dollars a month",
+   "body": "Finance companies now lend to ordinary households. What counts is no longer the price but the monthly payment.",
+   "countries": [
+    "United States",
+    "United Kingdom"
+   ],
+   "buyers": [
+    1.18,
+    1.08,
+    1,
+    1.25,
+    1.05,
+    1.1
+   ],
+   "budget": 1.04,
+   "parts": 1,
+   "wages": 1,
+   "duty": -1,
+   "kind": "industry",
+   "tip": "Instalment credit brings families into the showroom"
+  },
+  {
+   "id": "bull28",
+   "year": 1928,
+   "month": 1,
+   "months": 22,
+   "name": "Rising market",
+   "headline": "Fortunes are made on the exchange",
+   "body": "Shares only seem to go up. Expensive cars have waiting lists.",
+   "countries": [],
+   "buyers": [
+    1,
+    1.05,
+    1.35,
+    1.05,
+    1.05,
+    1.3
+   ],
+   "budget": 1.08,
+   "parts": 1,
+   "wages": 1,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "The wealthy are richer than ever, on paper"
+  },
+  {
+   "id": "crash29",
+   "year": 1929,
+   "month": 11,
+   "months": 15,
+   "name": "Crash",
+   "headline": "The exchange falls, and orders stop",
+   "body": "Within weeks of the fall in New York, dealers report that customers no longer come in. The most expensive makes feel it first.",
+   "countries": [],
+   "buyers": [
+    0.75,
+    0.78,
+    0.5,
+    0.72,
+    0.75,
+    0.5
+   ],
+   "budget": 0.92,
+   "parts": 0.94,
+   "wages": 0.96,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "Buyers hold on to their money"
+  },
+  {
+   "id": "depress31",
+   "year": 1931,
+   "month": 2,
+   "months": 26,
+   "name": "Depression",
+   "headline": "The hardest winter of the trade",
+   "body": "Showrooms are dark and yards are full. Those who still buy want a car that is cheap to buy, cheap to run and lasts.",
+   "countries": [],
+   "buyers": [
+    0.55,
+    0.55,
+    0.35,
+    0.45,
+    0.5,
+    0.35
+   ],
+   "budget": 0.85,
+   "parts": 0.88,
+   "wages": 0.88,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "Very few buyers. Thrift counts more than anything"
+  },
+  {
+   "id": "recover33",
+   "year": 1933,
+   "month": 4,
+   "months": 24,
+   "name": "Slow recovery",
+   "headline": "First signs of spring",
+   "body": "Factories take men back. Buyers return slowly, and expect more for less.",
+   "countries": [],
+   "buyers": [
+    0.82,
+    0.82,
+    0.65,
+    0.78,
+    0.85,
+    0.7
+   ],
+   "budget": 0.94,
+   "parts": 1,
+   "wages": 0.95,
+   "duty": -1,
+   "kind": "economy",
+   "tip": "The market recovers step by step"
+  }
+ ],
+ "offices": [
+  {
+   "name": "Corner of the garage",
+   "tip": "A table by the stove",
+   "cost": 0,
+   "desks": 2,
+   "width": 8,
+   "depth": 5
+  },
+  {
+   "name": "Office",
+   "tip": "Two rooms and a telephone",
+   "cost": 700,
+   "desks": 5,
+   "width": 11,
+   "depth": 6
+  },
+  {
+   "name": "Office floor",
+   "tip": "Doors with names on them",
+   "cost": 4200,
+   "desks": 10,
+   "width": 15,
+   "depth": 7
+  },
+  {
+   "name": "Administration building",
+   "tip": "A front door of its own",
+   "cost": 18000,
+   "desks": 20,
+   "width": 21,
+   "depth": 8
+  },
+  {
+   "name": "Head office",
+   "tip": "Five storeys, a lift and a clock",
+   "cost": 60000,
+   "desks": 36,
+   "width": 27,
+   "depth": 10
+  }
+ ],
+ "departments": [
+  {
+   "id": "admin",
+   "name": "Administration",
+   "role": "Clerk",
+   "icon": "doc",
+   "wage": 48,
+   "tip": "Letters, ledgers and pay packets. Without enough clerks invoices go astray and money is lost"
+  },
+  {
+   "id": "engineer",
+   "name": "Engineering",
+   "role": "Engineer",
+   "icon": "research",
+   "wage": 62,
+   "tip": "Draws new models and finds out new things"
+  },
+  {
+   "id": "planner",
+   "name": "Production planning",
+   "role": "Planner",
+   "icon": "plan",
+   "wage": 58,
+   "tip": "Keeps the lines in step. Faster work and quicker retooling"
+  },
+  {
+   "id": "sales",
+   "name": "Sales and marketing",
+   "role": "Salesman",
+   "icon": "megaphone",
+   "wage": 54,
+   "tip": "Talks to dealers and newspapers. Makes the name known and the cars wanted"
+  },
+  {
+   "id": "buyer",
+   "name": "Purchasing and logistics",
+   "role": "Buyer",
+   "icon": "crate",
+   "wage": 54,
+   "tip": "Bargains with suppliers. Cheaper parts, delivered sooner"
   }
  ]
 }

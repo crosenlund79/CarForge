@@ -36,8 +36,29 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 - Acceptance (owner tests): checklist in [M002_MARKETS_AND_INNOVATION.md](M002_MARKETS_AND_INNOVATION.md#playtest-checklist)
 - Build required: yes (Win64), shared as a draft GitHub prerelease with screenshots
 
+### M003 - The Industrial Age
+- Status: Delivered 2026-12-31, awaiting the owner's playtest (approved 2026-12-31 together with M004). Branch `m003-industrial-age`, based on `12e9a56`
+- Target version: set when the owner approves a release
+- Scope:
+  1. Quality pass: layouts, readability, contextual shortcuts, onboarding, explanations of problems.
+  2. History 1908 to about 1935: technologies, customer expectations, market size, prices, wages and representative economic events. Facts and balancing abstractions documented apart.
+  3. Many more parts, paints and silhouettes: runabouts, tourers, enclosed family cars, commercial vehicles, executive saloons, luxury and sporting cars.
+  4. Larger factories: more space, joined routes with priorities, storage buffers, flow view, capacity summary, era-appropriate station alternatives with installation time.
+  5. Visible corporate departments with staff, capacity and effect.
+  6. Factory atmosphere and original synthesised sound with volume settings.
+- Out of scope: 1890-1908 and after 1935, modern electric cars, hydrogen, advanced automation, walking about as a character, paid audio generation.
+- Acceptance (owner tests): checklist in [M003_INDUSTRIAL_AGE.md](M003_INDUSTRIAL_AGE.md#playtest-checklist)
+- Build required: yes (Win64), shared as a GitHub development pre-release
+
+### M004 - Engineering & Reputation
+- Status: In progress (approved 2026-12-31), continues on the M003 checkpoint
+- Scope: own engine families and improved variants; engine works with stock and mixed sourcing; model generations and variants; attributable faults and investigations; repairs, recalls and safety incidents; newspapers, archive and historical showroom; more independent rivals; contracts and viable specialisations.
+- Out of scope: detailed engine engineering, a large simulation of suppliers, modern regulation.
+- Acceptance (owner tests): checklist in [M004_ENGINEERING_AND_REPUTATION.md](M004_ENGINEERING_AND_REPUTATION.md#playtest-checklist)
+- Build required: yes (Win64), one build and one screenshot archive for both milestones
+
 <!-- Template - copy above this comment when a milestone is approved:
-### M003 - <title>
+### M005 - <title>
 - Status: Approved (YYYY-MM-DD)
 - Target version: 0.1.0
 - Scope:

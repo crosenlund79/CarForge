@@ -24,7 +24,9 @@ namespace CarForge.Lab
         readonly Dictionary<string, Dictionary<string, Mesh>> meshes = new Dictionary<string, Dictionary<string, Mesh>>();
 
         /// <summary>True for the pioneering era: timber tracks pushed by hand instead of powered conveyors.</summary>
-        public readonly bool Manual;
+        public bool Manual { get; private set; }
+        /// <summary>Powered conveyors, once a company has them.</summary>
+        public bool Powered { set => Manual = !value; }
 
         public LabContent(string vehicles = "vehicles", string factory = "factory", bool manual = false)
         {
@@ -370,14 +372,14 @@ namespace CarForge.Lab
         static readonly string[] TurnShapes = { "box belt s=2.0,0.08,2.0 at=0,0.04,0", "lathe slat p=0.05,0.86;0.10,0.84;0.10,0.70;0.09,0.68;0.09,0 seg=24 rot=0,0,90", "box belt s=0.10,0.02,1.4 at=-0.35,0.10,0 rep=3,0.35,0,0", "box hazard s=0.14,0.12,0.14 at=0.90,0.06,0.90 mirror", "box hazard s=0.14,0.12,0.14 at=0.90,0.06,-0.90 mirror" };
 
         /// <summary>dir 0-3 = straight belt, 4 = turntable used at corners, merges and splits.</summary>
-        public PixelSprite Belt(int dir, int frame) => Cache.Get($"b|{dir}|{(dir == 4 || Manual ? 0 : frame)}|{LookKey}", () =>
+        public PixelSprite Belt(int dir, int frame) => Cache.Get($"b|{dir}|{Manual}|{(dir == 4 || Manual ? 0 : frame)}|{LookKey}", () =>
         {
             var items = new List<DrawItem>();
             var root = Matrix4x4.Rotate(Quaternion.Euler(0, dir == 4 ? 0 : dir * 90, 0));
-            if (dir == 4) foreach (var g in Meshes("turn", Manual ? TrackTurn : TurnShapes)) items.Add(new DrawItem(g.Value, root, 1));
+            if (dir == 4) foreach (var g in Meshes("turn" + Manual, Manual ? TrackTurn : TurnShapes)) items.Add(new DrawItem(g.Value, root, 1));
             else
             {
-                foreach (var g in Meshes("belt", Manual ? TrackShapes : BeltShapes)) items.Add(new DrawItem(g.Value, root, 1));
+                foreach (var g in Meshes("belt" + Manual, Manual ? TrackShapes : BeltShapes)) items.Add(new DrawItem(g.Value, root, 1));
                 if (Manual) return Forge.Render(items, Palette, View, Style, Layers.Solid);
                 var slide = Matrix4x4.Translate(new Vector3(0, 0, frame * 0.5f / BeltFrames));
                 foreach (var g in Meshes("slat", SlatShapes)) items.Add(new DrawItem(g.Value, root * slide, 1));

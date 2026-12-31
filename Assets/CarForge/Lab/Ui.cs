@@ -39,6 +39,7 @@ namespace CarForge.Lab
     /// <summary>Small uGUI factory. Everything is built in code so there are no prefabs or imported UI assets.</summary>
     public static class Ui
     {
+        public static Action Clicked; // the game attaches its click sound here
         public static readonly Color Panel = new Color32(38, 41, 52, 245), Raised = new Color32(66, 72, 88, 255), Accent = new Color32(226, 146, 56, 255),
             Ink = new Color32(236, 232, 220, 255), Dim = new Color32(158, 164, 178, 255), Bad = new Color32(236, 104, 88, 255), Good = new Color32(120, 205, 130, 255);
         static Font font; static Sprite frame;
@@ -134,7 +135,7 @@ namespace CarForge.Lab
             var b = root.gameObject.AddComponent<UnityEngine.UI.Button>();
             var colors = b.colors; colors.highlightedColor = new Color(1.25f, 1.25f, 1.25f); colors.normalColor = new Color(0.9f, 0.9f, 0.9f); colors.selectedColor = new Color(1.1f, 1.1f, 1.1f); colors.disabledColor = new Color(0.55f, 0.55f, 0.55f); colors.fadeDuration = 0.05f;
             b.colors = colors;
-            b.onClick.AddListener(() => click());
+            b.onClick.AddListener(() => { Clicked?.Invoke(); click(); });
             var pic = Picture(root, icon == null ? null : Icons.Get(icon)); float s = size >= 72 ? 48 : size >= 44 ? 36 : 24;
             pic.Pin(0.5f, 0.5f, 0, 0, s, s);
             var badge = Picture(root, null); badge.Pin(1, 0, -4, 4, 24, 24); badge.gameObject.SetActive(false);

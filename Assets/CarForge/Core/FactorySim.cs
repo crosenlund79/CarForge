@@ -43,6 +43,7 @@ namespace CarForge.Core
         public float[] workSeconds = Array.Empty<float>();     // time of each operation with one skilled worker
         public int cost; public float care = 1;                // purchase price; chance of faults relative to a normal station
         public float setup = 1;                                // retooling effort relative to an ordinary shop
+        public string tech = ""; public int upkeep, store;     // research it needs; power and maintenance per month; cars it can hold when it is a storage track
         [NonSerialized] public int In, Out; // -1 = none
     }
 
@@ -67,11 +68,11 @@ namespace CarForge.Core
         public static UnitSave From(Unit u) => new UnitSave { id = u.Id, state = (int)u.State, model = u.Model, line = u.Line, defects = u.Defects, fitted = u.Fitted, s = u.S, cost = u.Cost, labour = u.Labour, moving = u.Moving, inspected = u.Checked, design = u.Design };
         public Unit Restore() => new Unit { Id = id, State = (AssemblyState)state, Model = model, Line = line, Defects = defects, Fitted = fitted, S = s, Cost = cost, Labour = labour, Moving = moving, Checked = inspected, Design = design };
     }
-    [Serializable] public class StationSave { public int id, x, z, dir, crew, completed, leaving, reserved, line, at = -1, tool; public float setup, setupTotal; public string def; public float progress, busy, blocked, starved, slack, value; public List<UnitSave> units = new List<UnitSave>(); }
-    [Serializable] public class RouteSave { public int from, to, line; public bool valid; public int[] cells = Array.Empty<int>(); public List<UnitSave> units = new List<UnitSave>(); }
+    [Serializable] public class StationSave { public int id, x, z, dir, crew, completed, leaving, reserved, line, at = -1, tool, pass = -2, last; public float setup, setupTotal, install; public string def; public float progress, busy, blocked, starved, slack, value; public List<UnitSave> units = new List<UnitSave>(), stored = new List<UnitSave>(); }
+    [Serializable] public class RouteSave { public int from, to, line, rank; public bool valid; public int[] cells = Array.Empty<int>(); public List<UnitSave> units = new List<UnitSave>(); }
     [Serializable] public class LineSave { public int width, depth, nextId, produced, scrapped; public float time; public float[] finishes = Array.Empty<float>(); public List<StationSave> stations = new List<StationSave>(); public List<RouteSave> routes = new List<RouteSave>(); public List<ProductionLineSave> lines = new List<ProductionLineSave>(); }
 
-    public enum StationStatus { Stopped, Working, Starved, Blocked, NotConnected, NoWorker, NoParts, NoOrder, Paused, Retooling }
+    public enum StationStatus { Stopped, Working, Starved, Blocked, NotConnected, NoWorker, NoParts, NoOrder, Paused, Retooling, Installing }
 
     public class Station
     {
@@ -88,10 +89,13 @@ namespace CarForge.Core
         public int Completed;
         public StationStatus Status;
         public ProductionLine Line; public int At = -1, Tool;  // place on a drawn production route; the model it is set up for
-        public float Setup, SetupTotal;       // days of retooling left, and in all
+        public float Setup, SetupTotal, Install; // days of retooling left, and in all; days until new equipment stands
+        public readonly List<Unit> Store = new List<Unit>(); public int Pass = -2, Last; // storage track: cars held, and what it passes on; where the last car came from
+        /// <summary>What the station takes and gives. A storage track passes on whatever it receives.</summary>
+        public int InState => Def.store > 0 ? Pass : Def.In; public int OutState => Def.store > 0 ? Pass : Def.Out;
         public float Seconds, Rate = -1, Value; // company game: work content, work rate (-1 = from crew size) and book value
         public float CycleSeconds => (Seconds > 0 ? Seconds : Def.seconds) / (Rate >= 0 ? Math.Max(0.001f, Rate) : 1 + 0.6f * (Crew - 1));
-        public bool Free => Unit == null && Leaving == null && Reserved == null;
+        public bool Free => Def.store > 0 ? Unit == null && Reserved == null && Store.Count < Def.store : Unit == null && Leaving == null && Reserved == null; // a storage track takes one in while another leaves
     }
 
     public class Route
@@ -99,7 +103,7 @@ namespace CarForge.Core
         public Station From, To; public ProductionLine Line; // Line is null for the lab's free connections
         public List<(int x, int z)> Cells;  // null when no path exists
         public List<(float x, float z)> Points = new List<(float, float)>();
-        public float Length, Hold, SharedHead;
+        public float Length, Hold, SharedHead; public int Rank; // -1 served first, 1 served last, where routes join or part
         public readonly List<Unit> Units = new List<Unit>(); // first = furthest along
         public bool Valid => Cells != null;
         public int Capacity => Valid ? 1 + (int)Math.Max(0, Hold / FactorySim.Spacing) : 0;
@@ -258,7 +262,7 @@ namespace CarForge.Core
             foreach (var r in Routes) r.Units.Clear();
             foreach (var s in Stations)
             {
-                s.Unit = s.Leaving = s.Reserved = null;
+                s.Unit = s.Leaving = s.Reserved = null; s.Store.Clear();
                 s.Progress = s.Busy = s.Blocked = s.Starved = 0; s.Slack = 0.6f; s.Completed = 0;
             }
             Finished.Clear(); finishTimes.Clear();
@@ -413,7 +417,7 @@ namespace CarForge.Core
                 var u = r.Units[i];
                 if (i == 0)
                 {
-                    if (r.To.Free && u.S >= r.Hold - 0.01f) r.To.Reserved = u;
+                    if (r.To.Free && u.S >= r.Hold - 0.01f && !Yields(r)) { r.To.Reserved = u; r.To.Last = r.From.Id; }
                     limit = r.To.Reserved == u ? r.Length : r.Hold;
                 }
                 float s = Math.Max(u.S, Math.Min(limit, u.S + Speed * Step));
@@ -429,8 +433,24 @@ namespace CarForge.Core
             }
         }
 
+        /// <summary>Where several conveyors end at one station: the preferred one goes first, equals take turns.</summary>
+        bool Yields(Route r)
+        {
+            foreach (var o in Routes) if (o != r && o.To == r.To && o.Valid && o.Units.Count > 0 && o.Units[0].S >= o.Hold - 0.01f && (o.Rank < r.Rank || o.Rank == r.Rank && r.To.Last == r.From.Id)) return true;
+            return false;
+        }
+
+        /// <summary>A storage track takes a car in as soon as there is room and hands the oldest one on.</summary>
+        void TickStore(Station s)
+        {
+            if (s.Unit != null) { s.Progress = Math.Min(1, s.Progress + Step / 0.6f); if (s.Progress >= 1 && s.Store.Count < s.Def.store) { s.Store.Add(s.Unit); s.Unit = null; s.Progress = 0; } }
+            if (s.Store.Count > 0 && s.Leaving == null && Send(s, s.Store[0])) s.Store.RemoveAt(0);
+            s.Status = !HasInput(s) || !HasOutput(s) ? StationStatus.NotConnected : s.Store.Count >= s.Def.store ? StationStatus.Blocked : s.Store.Count == 0 && s.Unit == null ? StationStatus.Starved : StationStatus.Working; s.Slack = 1;
+        }
+
         void TickStation(Station s)
         {
+            if (s.Def.store > 0) { TickStore(s); return; }
             var hold = Gate == null ? StationStatus.Working : Gate(s);
             if (s.Def.In < 0 && s.Free && hold == StationStatus.Working && HasOutput(s))
             {
@@ -491,6 +511,12 @@ namespace CarForge.Core
                 Produced++; s.Completed++; var done = s.Unit; s.Unit = null; Delivered?.Invoke(done);
                 return true;
             }
+            if (!Send(s, s.Unit)) return false; s.Unit = null; return true;
+        }
+
+        /// <summary>Puts a car on the best free conveyor behind a station.</summary>
+        bool Send(Station s, Unit car)
+        {
             Route best = null;
             float bestLoad = float.MaxValue;
             foreach (var r in Routes)
@@ -506,12 +532,12 @@ namespace CarForge.Core
                     if (o != r && o.From == s && o.Valid && o.Units.Count > 0 && o.Units[o.Units.Count - 1].S < Math.Max(Spacing, o.SharedHead)) clear = false;
                 if (!clear) continue;
                 float load = n + (r.To.Free ? 0 : 1);
-                if (load < bestLoad) { best = r; bestLoad = load; }
+                load += r.Rank * 1000; if (load < bestLoad) { best = r; bestLoad = load; }
             }
             if (best == null) return false;
-            s.Unit.S = 0; s.Unit.Moving = true;
-            best.Units.Add(s.Unit);
-            s.Leaving = s.Unit; s.Unit = null; s.Completed++;
+            car.S = 0; car.Moving = true;
+            best.Units.Add(car);
+            s.Leaving = car; s.Completed++;
             return true;
         }
 
@@ -521,9 +547,9 @@ namespace CarForge.Core
         {
             var d = new LineSave { width = Width, depth = Depth, nextId = nextId, time = Time, produced = Produced, scrapped = Scrapped, finishes = finishTimes.ToArray() };
             foreach (var s in Stations)
-                d.stations.Add(new StationSave { id = s.Id, def = s.Def.id, x = s.X, z = s.Z, dir = s.Dir, crew = s.Crew, completed = s.Completed, progress = s.Progress, busy = s.Busy, blocked = s.Blocked, starved = s.Starved, slack = s.Slack, value = s.Value, line = s.Line?.Id ?? 0, at = s.At, tool = s.Tool, setup = s.Setup, setupTotal = s.SetupTotal,
+                d.stations.Add(new StationSave { id = s.Id, def = s.Def.id, x = s.X, z = s.Z, dir = s.Dir, crew = s.Crew, completed = s.Completed, progress = s.Progress, busy = s.Busy, blocked = s.Blocked, starved = s.Starved, slack = s.Slack, value = s.Value, line = s.Line?.Id ?? 0, at = s.At, tool = s.Tool, setup = s.Setup, setupTotal = s.SetupTotal, install = s.Install, pass = s.Pass, last = s.Last, stored = s.Store.ConvertAll(UnitSave.From),
                     leaving = s.Leaving?.Id ?? 0, reserved = s.Reserved?.Id ?? 0, units = s.Unit == null ? new List<UnitSave>() : new List<UnitSave> { UnitSave.From(s.Unit) } });
-            foreach (var r in Routes) { var e = new RouteSave { from = r.From.Id, to = r.To.Id, line = r.Line?.Id ?? 0, valid = r.Valid }; if (r.Valid) { e.cells = new int[r.Cells.Count * 2]; for (int i = 0; i < r.Cells.Count; i++) { e.cells[i * 2] = r.Cells[i].x; e.cells[i * 2 + 1] = r.Cells[i].z; } } foreach (var u in r.Units) e.units.Add(UnitSave.From(u)); d.routes.Add(e); }
+            foreach (var r in Routes) { var e = new RouteSave { from = r.From.Id, to = r.To.Id, line = r.Line?.Id ?? 0, rank = r.Rank, valid = r.Valid }; if (r.Valid) { e.cells = new int[r.Cells.Count * 2]; for (int i = 0; i < r.Cells.Count; i++) { e.cells[i * 2] = r.Cells[i].x; e.cells[i * 2 + 1] = r.Cells[i].z; } } foreach (var u in r.Units) e.units.Add(UnitSave.From(u)); d.routes.Add(e); }
             foreach (var l in Lines) d.lines.Add(l.Save());
             return d;
         }
@@ -535,14 +561,14 @@ namespace CarForge.Core
             Width = d.width; Depth = d.depth; nextId = d.nextId; Time = d.time; Produced = d.produced; Scrapped = d.scrapped;
             foreach (float t in d.finishes) finishTimes.Enqueue(t);
             foreach (var s in d.stations)
-                Stations.Add(new Station { Id = s.id, Def = defs(s.def) ?? throw new FormatException("Unknown station " + s.def), X = s.x, Z = s.z, Dir = s.dir, Crew = s.crew, Completed = s.completed, Progress = s.progress, Busy = s.busy, Blocked = s.blocked, Starved = s.starved, Slack = s.slack, Value = s.value, At = s.at, Tool = s.tool, Setup = s.setup, SetupTotal = s.setupTotal,
+                Stations.Add(new Station { Id = s.id, Def = defs(s.def) ?? throw new FormatException("Unknown station " + s.def), X = s.x, Z = s.z, Dir = s.dir, Crew = s.crew, Completed = s.completed, Progress = s.progress, Busy = s.busy, Blocked = s.blocked, Starved = s.starved, Slack = s.slack, Value = s.value, At = s.at, Tool = s.tool, Setup = s.setup, SetupTotal = s.setupTotal, Install = s.install, Pass = s.pass, Last = s.last,
                     Unit = s.units.Count > 0 ? s.units[0].Restore() : null });
             Station Find(int id) { foreach (var s in Stations) if (s.Id == id) return s; throw new FormatException("Route to a missing station"); }
             foreach (var l in d.lines) Lines.Add(new ProductionLine(l, l.door == 0 ? null : Find(l.door)));
-            foreach (var s in d.stations) Find(s.id).Line = LineById(s.line);
+            foreach (var s in d.stations) { var st = Find(s.id); st.Line = LineById(s.line); foreach (var u in s.stored) st.Store.Add(u.Restore()); }
             foreach (var e in d.routes)
             {
-                var r = new Route { From = Find(e.from), To = Find(e.to), Line = LineById(e.line) }; Routes.Add(r);
+                var r = new Route { From = Find(e.from), To = Find(e.to), Line = LineById(e.line), Rank = e.rank }; Routes.Add(r);
                 if (e.valid) { r.Cells = new List<(int x, int z)>(); for (int i = 0; i + 1 < e.cells.Length; i += 2) r.Cells.Add((e.cells[i], e.cells[i + 1])); Measure(r); }
                 if (r.Valid) foreach (var u in e.units) r.Units.Add(u.Restore());
             }
@@ -551,7 +577,7 @@ namespace CarForge.Core
                 var st = Find(s.id);
                 foreach (var r in Routes) foreach (var u in r.Units) { if (r.From == st && u.Id == s.leaving) st.Leaving = u; if (r.To == st && u.Id == s.reserved) st.Reserved = u; }
             }
-            RefreshShared(); foreach (var l in Lines) l.Issues = Inspect(l);
+            RefreshShared(); var edges = Edges(Lines); foreach (var l in Lines) l.Issues = Inspect(l, edges);
         }
 
         // ---------------------------------------------------------------- analysis
@@ -580,8 +606,8 @@ namespace CarForge.Core
         /// </summary>
         public Station Bottleneck(ProductionLine line = null)
         {
-            Station best = null;
-            foreach (var s in Stations) if ((line == null || s.Line == line) && s.Slack < (best?.Slack ?? 0.15f)) best = s;
+            Station best = null; var group = line == null ? null : Group(line);
+            foreach (var s in Stations) if ((line == null || s.Line != null && group.Contains(s.Line)) && s.Slack < (best?.Slack ?? 0.15f)) best = s;
             return best;
         }
 
@@ -590,7 +616,7 @@ namespace CarForge.Core
             get
             {
                 int n = 0;
-                foreach (var s in Stations) if (s.Unit != null) n++;
+                foreach (var s in Stations) n += s.Store.Count + (s.Unit != null ? 1 : 0);
                 foreach (var r in Routes) n += r.Units.Count;
                 return n;
             }

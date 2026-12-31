@@ -3,6 +3,9 @@
 Game versions (`bundleVersion`) per `.frogbox/docs/CONVENTIONS.md`. Newest first.
 
 ## [Unreleased]
+- M003 The Industrial Age: technologies, buyers, prices and economic events from 1908 to about 1935; 23 cars from 120 parts in 32 colours; 73 research projects; six groups of buyers.
+- Larger halls, routes that join with a chosen order, storage tracks, newer equipment that replaces old stations, and an overview of the output of every line.
+- Visible offices with five departments, and synthesised sound with volume settings.
 - M002 Markets & Innovation: production routes are drawn on the floor, stations snap onto them, and doorways are cut into the outer walls. Every check is immediate, also while paused.
 - Each line builds its own model, with its own pace, statistics and pause. Changing the model means retooling, with time and cost shown beforehand.
 - Handwritten and typed memos with an inbox on every page, one per problem, with a shortcut to its cause.

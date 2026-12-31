@@ -51,6 +51,16 @@ namespace CarForge.Game
             Ui.Label(row, text ?? $"{value * 100:0}", 16, TextAnchor.MiddleRight).Pin(1, 0.5f, 0, 0, 56, 26);
         }
 
+        static readonly Dictionary<string, Vector2> scrolled = new Dictionary<string, Vector2>();
+        /// <summary>A window on something larger, moved with the wheel or by dragging. It stays where it was when the page is rebuilt.</summary>
+        public static RectTransform Scroll(Transform parent, string id, float x, float y, float w, float h, Vector2 size, bool across = false)
+        {
+            var view = Ui.Node(parent, "Scroll").Pin(0, 1, x, -y, w, h); view.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(0, 0, 0, 0.001f); view.gameObject.AddComponent<UnityEngine.UI.RectMask2D>(); var body = Ui.Node(view, "Content").Pin(0, 1, 0, 0, size.x, size.y);
+            var s = view.gameObject.AddComponent<UnityEngine.UI.ScrollRect>(); s.viewport = view; s.content = body; s.horizontal = across; s.vertical = !across; s.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped; s.scrollSensitivity = across ? -60 : 45; s.inertia = false; float room = across ? size.x - w : size.y - h; if (room <= 1) { s.enabled = false; return body; }
+            var track = Fill(view, across ? 0 : w - 5, across ? -h + 5 : 0, across ? w : 5, across ? 5 : h, Dark); float len = across ? w * w / size.x : h * h / size.y; var knob = Fill(track.transform, 0, 0, across ? len : 5, across ? 5 : len, Ui.Dim); void Place() { scrolled[id] = body.anchoredPosition; float p = Mathf.Clamp01((across ? -body.anchoredPosition.x : body.anchoredPosition.y) / room); knob.rectTransform.anchoredPosition = across ? new Vector2(p * (w - len), 0) : new Vector2(0, -p * (h - len)); }
+            if (scrolled.TryGetValue(id, out var at)) body.anchoredPosition = across ? new Vector2(Mathf.Clamp(at.x, -room, 0), 0) : new Vector2(0, Mathf.Clamp(at.y, 0, room)); Place(); s.onValueChanged.AddListener(_ => Place()); return body;
+        }
+
         public static bool Typing { get { var o = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject; return o != null && o.GetComponent<UnityEngine.UI.InputField>() is UnityEngine.UI.InputField f && f.isFocused; } }
     }
 
@@ -84,9 +94,9 @@ namespace CarForge.Game
             foreach (var l in live) if (l.text != null) { var v = l.value(); if (l.text.text != v) l.text.text = v; }
         }
 
-        protected RectTransform Card(float x, float y, float w, float h, string title = null)
+        protected RectTransform Card(float x, float y, float w, float h, string title = null, Transform on = null)
         {
-            var c = Ui.Box(Body, "Card").Pin(0, 1, x, -y, w, h); if (title != null) Ui.Label(c, title, 20, TextAnchor.MiddleLeft).Pin(0, 1, 18, -10, w - 36, 28); return c;
+            var c = Ui.Box(on != null ? on : Body, "Card").Pin(0, 1, x, -y, w, h); if (title != null) Ui.Label(c, title, 20, TextAnchor.MiddleLeft).Pin(0, 1, 18, -10, w - 36, 28); return c;
         }
         protected UnityEngine.UI.Text Text(Transform p, float x, float y, float w, float h, string s, int size = 17, TextAnchor a = TextAnchor.MiddleLeft, Color? c = null) => Ui.Label(p, s, size, a, c).Pin(0, 1, x, -y, w, h);
         protected UnityEngine.UI.Text Live(Transform p, float x, float y, float w, float h, Func<string> f, int size = 17, TextAnchor a = TextAnchor.MiddleLeft, Color? c = null) { var t = Text(p, x, y, w, h, f(), size, a, c); live.Add((t, f)); return t; }

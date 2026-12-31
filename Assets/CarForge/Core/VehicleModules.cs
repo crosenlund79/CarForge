@@ -50,7 +50,7 @@ namespace CarForge.Core
         }
     }
 
-    [Serializable] public class PaintDef { public string id, name, hex; }
+    [Serializable] public class PaintDef { public string id, name, hex, tech = ""; public float work = 1, finish; }
 
     [Serializable]
     public class PresetDef
@@ -256,6 +256,18 @@ namespace CarForge.Core
                     if (RandomFill(rng, era, pick, slot + 1)) return true;
                 }
             return false;
+        }
+
+        /// <summary>A random valid design from the parts that have a weight above zero; heavier parts are chosen more often. Null when none is found.</summary>
+        public VehicleDefinition Compose(Random rng, Func<ModuleDef, float> weight)
+        {
+            var pick = new ModuleDef[SlotCount];
+            for (int slot = 0; slot < SlotCount; slot++)
+            {
+                float total = 0; var ok = new List<(ModuleDef m, float w)>(); foreach (var m in bySlot[slot]) { float w = weight(m); if (w <= 0) continue; bool fits = true; for (int i = 0; i < slot && fits; i++) fits = Conflict(m, pick[i]) == null; if (fits) { ok.Add((m, w)); total += w; } }
+                if (ok.Count == 0) return null; double x = rng.NextDouble() * total; foreach (var o in ok) { pick[slot] = o.m; if ((x -= o.w) < 0) break; }
+            }
+            var v = new VehicleDefinition(); for (int i = 0; i < SlotCount; i++) v.modules[i] = pick[i].id; return v;
         }
 
         public VehicleDefinition FromPreset(PresetDef p)

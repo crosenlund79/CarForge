@@ -709,6 +709,899 @@
    "crew": [],
    "nearby": [],
    "setup": 0
+  },
+  {
+   "id": "prep2",
+   "name": "Press and rivet shop",
+   "tip": "Hydraulic riveters and a frame press. Twice as fast, and every frame the same",
+   "input": "",
+   "output": "Chassis",
+   "seconds": 3.4,
+   "work": [
+    "prep"
+   ],
+   "workSeconds": [
+    3.4
+   ],
+   "cost": 1500,
+   "care": 0.7,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box machine s=0.80,0.50,0.90 at=-2.32,0.25,-1.6 b=0.04",
+      "box machine s=0.16,1.7,0.80 at=-2.66,1.2,-1.6 rep=2,0.68,0,0",
+      "box machine s=0.90,0.50,0.90 at=-2.32,2.15,-1.6 b=0.05",
+      "box steel s=0.42,0.30,0.55 at=-2.32,1.62,-1.6",
+      "cyl iron r=0.34 l=0.10 seg=16 at=-1.8199999999999998,2.15,-1.6",
+      "box machine s=0.55,0.70,0.60 at=2.4,0.35,-1.7 b=0.04",
+      "cyl iron r=0.20 l=0.42 seg=12 at=2.4,0.90,-1.7",
+      "lathe iron p=-0.04,0;-0.04,0.30;0.04,0.30;0.04,0 seg=16 at=2.12,0.90,-1.7",
+      "box iron s=0.5,0.06,1.6 at=2.4,0.5,0.6",
+      "box frame s=0.08,0.08,1.5 at=2.25,0.58,0.6 rep=3,0.13,0,0",
+      "beam iron a=-2.4,0,1.6 to=-2.4,2.4,1.6 s=0.16",
+      "beam iron a=-2.4,2.4,1.6 to=-1.5,2.4,1.6 s=0.12"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.5,
+    1.42,
+    -0.5,
+    -1.42,
+    0.6
+   ],
+   "nearby": [
+    {
+     "prop": "ashframes",
+     "x": -4.1,
+     "z": 0,
+     "turn": 0
+    },
+    {
+     "prop": "bins",
+     "x": 4,
+     "z": -1.4,
+     "turn": 3
+    },
+    {
+     "prop": "oldcrates",
+     "x": 4,
+     "z": 1.2,
+     "turn": 0
+    }
+   ],
+   "setup": 1.35,
+   "tech": "presses",
+   "upkeep": 14
+  },
+  {
+   "id": "prep3",
+   "name": "Welding fixtures",
+   "tip": "Electric welders in a fixture that holds the whole frame",
+   "input": "",
+   "output": "Chassis",
+   "seconds": 2.0,
+   "work": [
+    "prep"
+   ],
+   "workSeconds": [
+    2.0
+   ],
+   "cost": 4800,
+   "care": 0.5,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box machine s=0.5,0.9,0.5 at=1.55,0.45,1.9 b=0.05 mirror",
+      "box machine s=0.5,0.9,0.5 at=1.55,0.45,-1.9 b=0.05 mirror",
+      "box steel s=0.5,0.12,0.2 at=1.15,0.80,1.9 mirror",
+      "box steel s=0.5,0.12,0.2 at=1.15,0.80,-1.9 mirror",
+      "box frame s=0.08,1.1,0.08 at=2.35,0.55,-1.6 rep=2,0,0,1.7",
+      "box frame s=0.7,0.06,0.06 at=2.35,0.45,-1.6 rep=2,0,0,1.7",
+      "box frame s=0.7,0.06,0.06 at=2.35,0.95,-1.6 rep=2,0,0,1.7",
+      "box steel s=0.09,0.10,2.5 at=2.12,0.54,-0.75 rep=4,0.15,0,0",
+      "box steel s=0.09,0.10,2.5 at=2.15,1.04,-0.75 rep=3,0.18,0,0",
+      "cyl green r=0.14 l=1.15 seg=10 rot=0,0,90 at=-2.5,0.62,-1.5",
+      "cyl steel r=0.06 l=0.16 seg=8 rot=0,0,90 at=-2.5,1.27,-1.5",
+      "cyl machine r=0.14 l=1.15 seg=10 rot=0,0,90 at=-2.18,0.62,-1.5",
+      "cyl steel r=0.06 l=0.16 seg=8 rot=0,0,90 at=-2.18,1.27,-1.5",
+      "box cap s=0.5,0.62,0.42 at=-2.4,0.36,-0.75 b=0.03",
+      "box trim s=0.42,0.05,0.44 at=-2.4,0.50,-0.75"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.7,
+    1.42,
+    -0.5,
+    -1.42,
+    0.6
+   ],
+   "nearby": [
+    {
+     "prop": "cylinders",
+     "x": 4,
+     "z": -1.4,
+     "turn": 3
+    },
+    {
+     "prop": "bins",
+     "x": 4,
+     "z": 1.0,
+     "turn": 3
+    },
+    {
+     "prop": "ashframes",
+     "x": -4.1,
+     "z": 0,
+     "turn": 0
+    }
+   ],
+   "setup": 1.6,
+   "tech": "welding",
+   "upkeep": 44
+  },
+  {
+   "id": "assembly2",
+   "name": "Rail assembly bay",
+   "tip": "Hoists on rails and air wrenches. One bay does the work of a small line",
+   "input": "Chassis",
+   "output": "Wheels",
+   "seconds": 9.0,
+   "work": [
+    "body",
+    "power",
+    "wheel"
+   ],
+   "workSeconds": [
+    4.2,
+    3.0,
+    1.8
+   ],
+   "cost": 2600,
+   "care": 0.85,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box iron s=0.18,3.7,0.18 at=2.45,1.85,2.2 mirror",
+      "box iron s=0.18,3.7,0.18 at=2.45,1.85,-2.2 mirror",
+      "box iron s=0.20,0.24,4.9 at=2.45,3.72,0 mirror",
+      "box machine s=5.1,0.24,0.20 at=0,3.80,0.35",
+      "box machine s=5.1,0.24,0.20 at=0,3.80,-0.35",
+      "box iron s=0.70,0.30,0.95 at=0,4.02,0 b=0.05",
+      "box oak s=0.64,0.07,0.9 at=-2.15,0.50,1.15",
+      "box oak s=0.08,0.46,0.08 at=-2.42,0.27,0.78 rep=2,0.54,0,0",
+      "box oak s=0.08,0.46,0.08 at=-2.42,0.27,1.52 rep=2,0.54,0,0",
+      "box machine s=0.55,0.70,0.60 at=2.42,0.35,1.5 b=0.04",
+      "cyl iron r=0.20 l=0.42 seg=12 at=2.42,0.90,1.5",
+      "lathe iron p=-0.04,0;-0.04,0.30;0.04,0.30;0.04,0 seg=16 at=2.1399999999999997,0.90,1.5",
+      "box wood s=0.62,0.08,1.7 at=2.4,0.84,-1.0 b=0.01",
+      "box oak s=0.08,0.80,0.08 at=2.18,0.40,-1.75 rep=2,0.44,0,0",
+      "box oak s=0.08,0.80,0.08 at=2.18,0.40,-0.25 rep=2,0.44,0,0",
+      "box iron s=0.22,0.20,0.20 at=2.4,0.98,-1.55 b=0.03",
+      "box cap s=0.24,0.14,0.40 at=2.4,0.95,-0.55 b=0.02",
+      "beam steel a=2.30,0.90,-1.10 to=2.52,0.90,-0.88 s=0.04"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.6,
+    -1.42,
+    -1.3
+   ],
+   "nearby": [
+    {
+     "prop": "enginecrates",
+     "x": -4,
+     "z": 0.9,
+     "turn": 0
+    },
+    {
+     "prop": "tyres",
+     "x": 4,
+     "z": 1.0,
+     "turn": 0
+    },
+    {
+     "prop": "trolley",
+     "x": -4,
+     "z": -1.4,
+     "turn": 0
+    }
+   ],
+   "setup": 0.95,
+   "tech": "air",
+   "upkeep": 18
+  },
+  {
+   "id": "body2",
+   "name": "Body drop",
+   "tip": "The body comes down from the floor above, exactly where it belongs",
+   "input": "Chassis",
+   "output": "Body",
+   "seconds": 3.4,
+   "work": [
+    "body"
+   ],
+   "workSeconds": [
+    3.4
+   ],
+   "cost": 1700,
+   "care": 0.65,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box iron s=0.18,3.7,0.18 at=2.45,1.85,2.2 mirror",
+      "box iron s=0.18,3.7,0.18 at=2.45,1.85,-2.2 mirror",
+      "box iron s=0.20,0.24,4.9 at=2.45,3.72,0 mirror",
+      "box machine s=5.1,0.24,0.20 at=0,3.80,0.35",
+      "box machine s=5.1,0.24,0.20 at=0,3.80,-0.35",
+      "box iron s=0.70,0.30,0.95 at=0,4.02,0 b=0.05",
+      "box wood s=0.62,0.08,1.7 at=2.4,0.84,-0.6 b=0.01",
+      "box oak s=0.08,0.80,0.08 at=2.18,0.40,-1.35 rep=2,0.44,0,0",
+      "box oak s=0.08,0.80,0.08 at=2.18,0.40,0.15 rep=2,0.44,0,0",
+      "box iron s=0.22,0.20,0.20 at=2.4,0.98,-1.15 b=0.03",
+      "box cap s=0.24,0.14,0.40 at=2.4,0.95,-0.15 b=0.02",
+      "beam steel a=2.30,0.90,-0.70 to=2.52,0.90,-0.48 s=0.04",
+      "box paint s=0.05,0.6,1.3 at=-2.2,0.46,0.2 rot=0,0,12 rep=3,-0.13,0,0",
+      "box iron s=0.7,0.08,1.5 at=-2.25,0.10,0.2"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.5,
+    -1.42,
+    0.7
+   ],
+   "nearby": [
+    {
+     "prop": "tubstand",
+     "x": -4.1,
+     "z": 0,
+     "turn": 0
+    },
+    {
+     "prop": "trolley",
+     "x": 4,
+     "z": 0.4,
+     "turn": 0
+    }
+   ],
+   "setup": 1.35,
+   "tech": "moving",
+   "upkeep": 16
+  },
+  {
+   "id": "body3",
+   "name": "Steel body framing",
+   "tip": "Panels are welded together in a cradle, then set on the frame",
+   "input": "Chassis",
+   "output": "Body",
+   "seconds": 2.0,
+   "work": [
+    "body"
+   ],
+   "workSeconds": [
+    2.0
+   ],
+   "cost": 5600,
+   "care": 0.45,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box iron s=0.22,3.7,0.22 at=2.45,1.85,2.2 b=0.03 mirror",
+      "box iron s=0.22,3.7,0.22 at=2.45,1.85,-2.2 b=0.03 mirror",
+      "box iron s=0.24,0.30,4.800000000000001 at=2.45,3.7,0 b=0.03 mirror",
+      "box trim s=0.5,0.08,0.5 at=2.45,0.04,2.2 mirror",
+      "box trim s=0.5,0.08,0.5 at=2.45,0.04,-2.2 mirror",
+      "box primer s=0.05,0.7,1.5 at=-2.15,0.50,-0.2 rot=0,0,12 rep=3,-0.14,0,0",
+      "box frame s=0.7,0.08,1.7 at=-2.25,0.10,-0.2",
+      "box iron s=5.0,0.28,0.24 at=0,3.78,0.35 b=0.03",
+      "box iron s=5.0,0.28,0.24 at=0,3.78,-0.35 b=0.03",
+      "box machine s=0.8,0.30,1.0 at=0,4.02,0 b=0.06",
+      "box crate s=0.6,0.5,0.7 at=2.35,0.250,0.55 rot=0,0,0 b=0.02",
+      "box wood s=0.63,0.07,0.73 at=2.35,0.090,0.55 rot=0,0,0 rep=2,0,0.310,0",
+      "box cap s=0.5,0.8,0.8 at=2.4,0.42,-0.7 b=0.03",
+      "box trim s=0.52,0.03,0.7 at=2.4,0.30,-0.7 rep=3,0,0.2,0"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.5,
+    -1.42,
+    0.7
+   ],
+   "nearby": [
+    {
+     "prop": "tubstand",
+     "x": -4.1,
+     "z": 0,
+     "turn": 0
+    },
+    {
+     "prop": "cylinders",
+     "x": 4,
+     "z": 0.6,
+     "turn": 3
+    }
+   ],
+   "setup": 1.7,
+   "tech": "steelbody",
+   "upkeep": 52
+  },
+  {
+   "id": "power2",
+   "name": "Engine rail",
+   "tip": "Engines arrive hanging and are bolted in by air wrench",
+   "input": "Body",
+   "output": "Powertrain",
+   "seconds": 2.9,
+   "work": [
+    "power"
+   ],
+   "workSeconds": [
+    2.9
+   ],
+   "cost": 1350,
+   "care": 0.65,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box iron s=0.18,3.7,0.18 at=2.45,1.85,2.2 mirror",
+      "box iron s=0.18,3.7,0.18 at=2.45,1.85,-2.2 mirror",
+      "box iron s=0.20,0.24,4.9 at=2.45,3.72,0 mirror",
+      "box machine s=5.1,0.24,0.20 at=0,3.80,0.35",
+      "box machine s=5.1,0.24,0.20 at=0,3.80,-0.35",
+      "box iron s=0.70,0.30,0.95 at=0,4.02,0 b=0.05",
+      "box oak s=0.64,0.07,0.9 at=-2.15,0.50,1.15",
+      "box oak s=0.08,0.46,0.08 at=-2.42,0.27,0.78 rep=2,0.54,0,0",
+      "box oak s=0.08,0.46,0.08 at=-2.42,0.27,1.52 rep=2,0.54,0,0",
+      "box machine s=0.55,0.70,0.60 at=2.42,0.35,-1.5 b=0.04",
+      "cyl iron r=0.20 l=0.42 seg=12 at=2.42,0.90,-1.5",
+      "lathe iron p=-0.04,0;-0.04,0.30;0.04,0.30;0.04,0 seg=16 at=2.1399999999999997,0.90,-1.5"
+     ],
+     "modules": [
+      {
+       "id": "en12f",
+       "x": -2.25,
+       "y": 0.62,
+       "z": 1.15,
+       "yaw": 90,
+       "sz": 1
+      }
+     ]
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.6,
+    -1.42,
+    -1.3
+   ],
+   "nearby": [
+    {
+     "prop": "enginecrates",
+     "x": -4,
+     "z": 0.0,
+     "turn": 0
+    },
+    {
+     "prop": "compressor",
+     "x": 4,
+     "z": 1.2,
+     "turn": 3
+    }
+   ],
+   "setup": 1.3,
+   "tech": "air",
+   "upkeep": 14
+  },
+  {
+   "id": "power3",
+   "name": "Powertrain marriage",
+   "tip": "Engine, gearbox and shaft go in as one unit",
+   "input": "Body",
+   "output": "Powertrain",
+   "seconds": 1.8,
+   "work": [
+    "power"
+   ],
+   "workSeconds": [
+    1.8
+   ],
+   "cost": 4400,
+   "care": 0.45,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box machine s=0.7,0.30,0.8 at=2.4,0.15,1.15 b=0.05",
+      "box machine s=0.28,3.7,0.28 at=2.4,1.85,1.15 b=0.04",
+      "beam machine a=2.55,3.0,1.15 to=-2.6,3.0,1.15 s=0.20,0.24",
+      "beam machine a=2.4,2.2,1.15 to=1.5,2.95,1.15 s=0.12",
+      "beam trim a=2.4,3.65,1.15 to=-1.3,3.10,1.15 s=0.06",
+      "box iron s=0.12,0.28,0.24 at=-2.62,3.0,1.15",
+      "box frame s=0.64,0.07,1.0 at=-2.15,0.50,1.15",
+      "box frame s=0.07,0.46,0.07 at=-2.42,0.27,0.72 rep=2,0.54,0,0",
+      "box frame s=0.07,0.46,0.07 at=-2.42,0.27,1.58 rep=2,0.54,0,0",
+      "box iron s=0.60,0.10,0.10 at=-2.15,0.57,0.90 rep=2,0,0,0.5",
+      "box wood s=1.0,0.04,2.4 at=-2.25,0.12,-1.25",
+      "box wood s=0.10,0.10,2.4 at=-2.70,0.05,-1.25 rep=3,0.450,0,0",
+      "box crate s=0.8,0.7,0.8 at=2.35,0.350,-1.7 rot=0,0,0 b=0.02",
+      "box wood s=0.83,0.07,0.83 at=2.35,0.126,-1.7 rot=0,0,0 rep=2,0,0.434,0",
+      "box crate s=0.5,0.4,0.5 at=2.35,0.900,-1.75 rot=0,14,0 b=0.02",
+      "box wood s=0.53,0.07,0.53 at=2.35,0.772,-1.75 rot=0,14,0 rep=2,0,0.248,0",
+      "box cap s=0.5,0.9,0.7 at=2.4,0.47,-0.5 b=0.03",
+      "box trim s=0.52,0.03,0.6 at=2.4,0.34,-0.5 rep=3,0,0.2,0"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.6,
+    -1.42,
+    -1.3
+   ],
+   "nearby": [
+    {
+     "prop": "enginecrates",
+     "x": -4,
+     "z": -0.9,
+     "turn": 0
+    },
+    {
+     "prop": "cabinet",
+     "x": 4,
+     "z": 1.2,
+     "turn": 3
+    }
+   ],
+   "setup": 1.5,
+   "tech": "unitpower",
+   "upkeep": 40
+  },
+  {
+   "id": "wheel2",
+   "name": "Air-wrench wheel shop",
+   "tip": "All nuts of a wheel in one go",
+   "input": "Powertrain",
+   "output": "Wheels",
+   "seconds": 1.9,
+   "work": [
+    "wheel"
+   ],
+   "workSeconds": [
+    1.9
+   ],
+   "cost": 950,
+   "care": 0.6,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box iron s=0.07,1.5,0.07 at=2.60,0.75,-1.6 rep=3,0,0,1.6",
+      "box iron s=0.44,0.05,3.3 at=2.60,0.26,0 rep=2,0,0.86,0",
+      "box machine s=0.55,0.70,0.60 at=-2.4,0.35,1.7 b=0.04",
+      "cyl iron r=0.20 l=0.42 seg=12 at=-2.4,0.90,1.7",
+      "lathe iron p=-0.04,0;-0.04,0.30;0.04,0.30;0.04,0 seg=16 at=-2.12,0.90,1.7",
+      "box wood s=0.62,0.08,1.7 at=-2.4,0.84,-0.8 b=0.01",
+      "box oak s=0.08,0.80,0.08 at=-2.62,0.40,-1.55 rep=2,0.44,0,0",
+      "box oak s=0.08,0.80,0.08 at=-2.62,0.40,-0.05 rep=2,0.44,0,0",
+      "box iron s=0.22,0.20,0.20 at=-2.4,0.98,-1.35 b=0.03",
+      "box cap s=0.24,0.14,0.40 at=-2.4,0.95,-0.35 b=0.02",
+      "beam steel a=-2.50,0.90,-0.90 to=-2.28,0.90,-0.68 s=0.04"
+     ],
+     "modules": [
+      {
+       "id": "wh13d",
+       "x": 2.42,
+       "y": 0.7,
+       "z": -1.25,
+       "yaw": 180,
+       "sz": 1
+      },
+      {
+       "id": "wh08w",
+       "x": 2.42,
+       "y": 0.7,
+       "z": -0.41000000000000003,
+       "yaw": 180,
+       "sz": 1
+      },
+      {
+       "id": "wh13d",
+       "x": 2.42,
+       "y": 0.7,
+       "z": 0.42999999999999994,
+       "yaw": 180,
+       "sz": 1
+      },
+      {
+       "id": "wh20d",
+       "x": 2.42,
+       "y": 0.7,
+       "z": 1.27,
+       "yaw": 180,
+       "sz": 1
+      }
+     ]
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.4,
+    -1.42,
+    0.45
+   ],
+   "nearby": [
+    {
+     "prop": "tyres",
+     "x": -4,
+     "z": 0,
+     "turn": 0
+    },
+    {
+     "prop": "wheelstack",
+     "x": 4,
+     "z": -1.2,
+     "turn": 0
+    }
+   ],
+   "setup": 1.2,
+   "tech": "air",
+   "upkeep": 10
+  },
+  {
+   "id": "finish2",
+   "name": "Drying ovens",
+   "tip": "Trim, brush and bake. Heat does overnight what air does in weeks",
+   "input": "Wheels",
+   "output": "Finished",
+   "seconds": 4.9,
+   "work": [
+    "finish"
+   ],
+   "workSeconds": [
+    4.9
+   ],
+   "cost": 2200,
+   "care": 0.6,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box brick2 s=0.18,2.7,0.24 at=1.80,1.35,-2.3 mirror",
+      "box brick2 s=3.8,0.20,0.24 at=0,2.78,-2.3",
+      "box brick2 s=0.18,2.7,0.24 at=1.80,1.35,0 mirror",
+      "box brick2 s=3.8,0.20,0.24 at=0,2.78,0",
+      "box brick2 s=0.18,2.7,0.24 at=1.80,1.35,2.3 mirror",
+      "box brick2 s=3.8,0.20,0.24 at=0,2.78,2.3",
+      "box brick s=0.14,1.5,4.6 at=1.84,0.75,0 mirror",
+      "box iron s=0.30,0.30,4.6 at=0,2.98,0",
+      "cyl iron r=0.14 l=1.3 seg=10 rot=0,0,90 at=0,3.6,-1.2",
+      "box ember s=0.03,0.18,0.5 at=1.76,0.55,-1.2 rep=2,0,0,2.4 mirror",
+      "cyl white r=0.13 l=0.28 seg=10 rot=0,0,90 at=-2.40,0.14,-0.5 rep=3,0,0,0.40",
+      "cyl brass r=0.15 l=0.30 seg=10 rot=0,0,90 at=-2.40,0.15,0.9",
+      "box wood s=0.62,0.08,1.7 at=2.45,0.84,-0.6 b=0.01",
+      "box oak s=0.08,0.80,0.08 at=2.23,0.40,-1.35 rep=2,0.44,0,0",
+      "box oak s=0.08,0.80,0.08 at=2.23,0.40,0.15 rep=2,0.44,0,0",
+      "box iron s=0.22,0.20,0.20 at=2.45,0.98,-1.15 b=0.03",
+      "box cap s=0.24,0.14,0.40 at=2.45,0.95,-0.15 b=0.02",
+      "beam steel a=2.35,0.90,-0.70 to=2.57,0.90,-0.48 s=0.04"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -2.55,
+    1.42,
+    -2.55,
+    -1.42,
+    2.55
+   ],
+   "nearby": [
+    {
+     "prop": "oilcans",
+     "x": -4,
+     "z": -1.0,
+     "turn": 0
+    },
+    {
+     "prop": "coal",
+     "x": 4,
+     "z": 1.0,
+     "turn": 0
+    }
+   ],
+   "setup": 1.2,
+   "tech": "oven",
+   "upkeep": 30
+  },
+  {
+   "id": "finish3",
+   "name": "Spray booths",
+   "tip": "Lacquer from a gun, dry before the next car arrives",
+   "input": "Wheels",
+   "output": "Finished",
+   "seconds": 2.9,
+   "work": [
+    "finish"
+   ],
+   "workSeconds": [
+    2.9
+   ],
+   "cost": 6200,
+   "care": 0.45,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box brick2 s=0.18,2.5,0.24 at=1.75,1.25,-2.2 mirror",
+      "beam brick2 a=1.75,2.45,-2.2 to=1.15,2.95,-2.2 s=0.18,0.24 mirror",
+      "box brick2 s=2.4,0.18,0.24 at=0,2.95,-2.2",
+      "box light s=0.05,1.7,0.08 at=1.64,1.35,-2.2 mirror",
+      "box light s=1.7,0.05,0.08 at=0,2.84,-2.2",
+      "box brick2 s=0.18,2.5,0.24 at=1.75,1.25,0 mirror",
+      "beam brick2 a=1.75,2.45,0 to=1.15,2.95,0 s=0.18,0.24 mirror",
+      "box brick2 s=2.4,0.18,0.24 at=0,2.95,0",
+      "box light s=0.05,1.7,0.08 at=1.64,1.35,0 mirror",
+      "box light s=1.7,0.05,0.08 at=0,2.84,0",
+      "box brick2 s=0.18,2.5,0.24 at=1.75,1.25,2.2 mirror",
+      "beam brick2 a=1.75,2.45,2.2 to=1.15,2.95,2.2 s=0.18,0.24 mirror",
+      "box brick2 s=2.4,0.18,0.24 at=0,2.95,2.2",
+      "box light s=0.05,1.7,0.08 at=1.64,1.35,2.2 mirror",
+      "box light s=1.7,0.05,0.08 at=0,2.84,2.2",
+      "box brick2 s=0.12,0.7,4.5 at=1.78,0.35,0 mirror",
+      "box machine s=0.5,1.5,0.9 at=2.42,0.75,-1.0 b=0.04",
+      "box white s=0.03,0.5,0.6 at=2.15,1.1,-1.0",
+      "box steel s=0.08,0.05,4.2 at=1.50,0.14,0 mirror",
+      "cyl machine r=0.17 l=0.45 seg=12 rot=0,0,90 at=2.45,0.23,0.5",
+      "cyl green r=0.17 l=0.45 seg=12 rot=0,0,90 at=2.45,0.23,0.95",
+      "cyl denim r=0.17 l=0.45 seg=12 rot=0,0,90 at=2.45,0.23,1.4",
+      "cyl steel r=0.24 l=0.9 seg=12 rot=0,90,0 at=-2.42,0.42,-0.9",
+      "box machine s=0.34,0.26,0.44 at=-2.42,0.78,-0.9 b=0.04",
+      "cyl white r=0.15 l=0.34 seg=12 rot=0,0,90 at=-2.45,0.17,0.3 rep=3,0,0,0.42"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -2.6,
+    1.42,
+    -2.6,
+    -1.42,
+    2.6
+   ],
+   "nearby": [
+    {
+     "prop": "drums",
+     "x": -4,
+     "z": -1.0,
+     "turn": 0
+    },
+    {
+     "prop": "compressor",
+     "x": 4,
+     "z": 0.8,
+     "turn": 3
+    }
+   ],
+   "setup": 1.0,
+   "tech": "lacquer",
+   "upkeep": 62
+  },
+  {
+   "id": "inspect2",
+   "name": "Roller test bench",
+   "tip": "The car runs on rollers at full speed without leaving the hall",
+   "input": "Finished",
+   "output": "Finished",
+   "seconds": 2.2,
+   "work": [
+    "inspect"
+   ],
+   "workSeconds": [
+    2.2
+   ],
+   "cost": 1800,
+   "care": 0.6,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box wood s=0.62,0.08,1.7 at=2.4,0.84,0.9 b=0.01",
+      "box oak s=0.08,0.80,0.08 at=2.18,0.40,0.15 rep=2,0.44,0,0",
+      "box oak s=0.08,0.80,0.08 at=2.18,0.40,1.65 rep=2,0.44,0,0",
+      "box iron s=0.22,0.20,0.20 at=2.4,0.98,0.35 b=0.03",
+      "box cap s=0.24,0.14,0.40 at=2.4,0.95,1.35 b=0.02",
+      "beam steel a=2.30,0.90,0.80 to=2.52,0.90,1.02 s=0.04",
+      "box machine s=0.55,0.70,0.60 at=-2.42,0.35,-1.3 b=0.04",
+      "cyl iron r=0.20 l=0.42 seg=12 at=-2.42,0.90,-1.3",
+      "lathe iron p=-0.04,0;-0.04,0.30;0.04,0.30;0.04,0 seg=16 at=-2.1399999999999997,0.90,-1.3",
+      "cyl steel r=0.10 l=1.9 seg=12 at=0,0.10,-1.2 rep=2,0,0,0.3",
+      "box machine s=0.5,1.5,0.4 at=2.42,0.75,-1.2 b=0.04",
+      "lathe white p=-0.01,0;-0.01,0.26;0.01,0.26;0.01,0 seg=18 at=2.14,1.35,-1.2"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [
+    -1.42,
+    -0.3,
+    1.42,
+    -0.5,
+    -1.42,
+    0.9
+   ],
+   "nearby": [
+    {
+     "prop": "cabinet",
+     "x": 4,
+     "z": -1.3,
+     "turn": 3
+    },
+    {
+     "prop": "oilcans",
+     "x": -4,
+     "z": 0,
+     "turn": 0
+    }
+   ],
+   "setup": 0.1,
+   "tech": "rollers",
+   "upkeep": 16
+  },
+  {
+   "id": "buffer",
+   "name": "Storage track",
+   "tip": "Holds up to six cars between two stations, so that one can work on when the other stops. Needs no staff",
+   "input": "Chassis",
+   "output": "Chassis",
+   "seconds": 3,
+   "work": [],
+   "workSeconds": [],
+   "cost": 260,
+   "care": 1,
+   "parts": [
+    {
+     "motion": "",
+     "amp": 0,
+     "phase": 0,
+     "px": 0,
+     "py": 0,
+     "pz": 0,
+     "shapes": [
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
+      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
+      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
+      "box iron s=0.07,0.09,5.6 at=1.95,0.05,0 rep=2,0.5,0,0 mirror",
+      "box wood s=0.70,0.05,0.16 at=2.20,0.02,-2.4 rep=7,0,0,0.8 mirror",
+      "box oak s=0.12,2.6,0.12 at=2.75,1.3,2.6 mirror",
+      "box oak s=0.12,2.6,0.12 at=2.75,1.3,-2.6 mirror",
+      "box canvas s=0.9,0.05,5.4 at=2.40,2.65,0 rot=0,0,-7 mirror"
+     ],
+     "modules": []
+    }
+   ],
+   "crew": [],
+   "nearby": [],
+   "setup": 0,
+   "store": 6
   }
  ],
  "worker": [
@@ -1159,6 +2052,420 @@
     "box crate s=0.8,0.4,0.5 at=-0.7,1.730,0 rot=0,0,0 b=0.02",
     "box wood s=0.83,0.07,0.53 at=-0.7,1.602,0 rot=0,0,0 rep=2,0,0.248,0",
     "box white s=0.5,0.16,0.4 at=0.5,1.61,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "bins",
+   "w": 1.95,
+   "d": 0.6,
+   "shapes": [
+    "box frame s=0.06,1.30,0.5 at=0.94,0.65,0 mirror",
+    "box steel s=1.85,0.04,0.5 at=0,0.12,0",
+    "box steel s=1.85,0.04,0.5 at=0,0.52,0",
+    "box steel s=1.85,0.04,0.5 at=0,0.92,0",
+    "box steel s=1.85,0.04,0.5 at=0,1.28,0",
+    "box denim s=0.30,0.20,0.40 at=-0.72,0.24,-0.04 b=0.02",
+    "box denim s=0.30,0.20,0.40 at=-0.36,0.24,-0.04 b=0.02",
+    "box cap s=0.30,0.20,0.40 at=0.00,0.24,-0.04 b=0.02",
+    "box cap s=0.30,0.20,0.40 at=0.36,0.24,-0.04 b=0.02",
+    "box green s=0.30,0.20,0.40 at=0.72,0.24,-0.04 b=0.02",
+    "box dark s=0.24,0.02,0.30 at=-0.72,0.34,-0.04",
+    "box dark s=0.24,0.02,0.30 at=-0.36,0.34,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.00,0.34,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.36,0.34,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.72,0.34,-0.04",
+    "box machine2 s=0.30,0.20,0.40 at=-0.72,0.64,-0.04 b=0.02",
+    "box green s=0.30,0.20,0.40 at=-0.36,0.64,-0.04 b=0.02",
+    "box green s=0.30,0.20,0.40 at=0.00,0.64,-0.04 b=0.02",
+    "box denim s=0.30,0.20,0.40 at=0.36,0.64,-0.04 b=0.02",
+    "box machine2 s=0.30,0.20,0.40 at=0.72,0.64,-0.04 b=0.02",
+    "box dark s=0.24,0.02,0.30 at=-0.72,0.74,-0.04",
+    "box dark s=0.24,0.02,0.30 at=-0.36,0.74,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.00,0.74,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.36,0.74,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.72,0.74,-0.04",
+    "box cap s=0.30,0.20,0.40 at=-0.72,1.04,-0.04 b=0.02",
+    "box machine2 s=0.30,0.20,0.40 at=-0.36,1.04,-0.04 b=0.02",
+    "box denim s=0.30,0.20,0.40 at=0.00,1.04,-0.04 b=0.02",
+    "box green s=0.30,0.20,0.40 at=0.36,1.04,-0.04 b=0.02",
+    "box cap s=0.30,0.20,0.40 at=0.72,1.04,-0.04 b=0.02",
+    "box dark s=0.24,0.02,0.30 at=-0.72,1.14,-0.04",
+    "box dark s=0.24,0.02,0.30 at=-0.36,1.14,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.00,1.14,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.36,1.14,-0.04",
+    "box dark s=0.24,0.02,0.30 at=0.72,1.14,-0.04"
+   ],
+   "modules": []
+  },
+  {
+   "id": "cabinet",
+   "w": 1.3,
+   "d": 0.6,
+   "shapes": [
+    "box cap s=1.1,0.95,0.52 at=0,0.55,0 b=0.03",
+    "box trim s=1.02,0.025,0.02 at=0,0.28,-0.27 rep=4,0,0.18,0",
+    "box chrome s=0.30,0.03,0.03 at=-0.27,0.37,-0.28 rep=4,0,0.18,0",
+    "box chrome s=0.30,0.03,0.03 at=0.27,0.37,-0.28 rep=4,0,0.18,0",
+    "cyl trim r=0.07 l=0.06 seg=8 at=0.45,0.07,0.16 rep=2,0,0,-0.32 mirror",
+    "box steel s=0.34,0.10,0.18 at=-0.25,1.08,0 b=0.02",
+    "box machine2 s=0.16,0.16,0.26 at=0.28,1.11,0 b=0.03"
+   ],
+   "modules": []
+  },
+  {
+   "id": "cylinders",
+   "w": 1.5,
+   "d": 0.7,
+   "shapes": [
+    "cyl green r=0.14 l=1.15 seg=10 rot=0,0,90 at=-0.51,0.62,0.08",
+    "cyl steel r=0.06 l=0.16 seg=8 rot=0,0,90 at=-0.51,1.27,0.08",
+    "cyl machine2 r=0.14 l=1.15 seg=10 rot=0,0,90 at=-0.16999999999999998,0.62,0.08",
+    "cyl steel r=0.06 l=0.16 seg=8 rot=0,0,90 at=-0.16999999999999998,1.27,0.08",
+    "cyl machine2 r=0.14 l=1.15 seg=10 rot=0,0,90 at=0.17000000000000004,0.62,0.08",
+    "cyl steel r=0.06 l=0.16 seg=8 rot=0,0,90 at=0.17000000000000004,1.27,0.08",
+    "cyl denim r=0.14 l=1.15 seg=10 rot=0,0,90 at=0.51,0.62,0.08",
+    "cyl steel r=0.06 l=0.16 seg=8 rot=0,0,90 at=0.51,1.27,0.08",
+    "box frame s=1.44,0.06,0.62 at=0,0.03,0.04",
+    "box frame s=0.06,1.0,0.06 at=0.70,0.5,-0.22 mirror",
+    "box hazard s=1.44,0.06,0.04 at=0,0.72,-0.24",
+    "box frame s=1.44,0.9,0.04 at=0,0.5,0.34"
+   ],
+   "modules": []
+  },
+  {
+   "id": "drums",
+   "w": 1.4,
+   "d": 1.4,
+   "shapes": [
+    "box wood s=1.3,0.04,1.3 at=0,0.12,0",
+    "box wood s=0.10,0.10,1.3 at=-0.60,0.05,0 rep=3,0.600,0,0",
+    "cyl denim r=0.28 l=0.86 seg=14 rot=0,0,90 at=-0.31,0.57,-0.31",
+    "cyl trim r=0.295 l=0.04 seg=14 rot=0,0,90 at=-0.31,0.42,-0.31 rep=2,0,0.30,0",
+    "cyl steel r=0.24 l=0.03 seg=14 rot=0,0,90 at=-0.31,1.01,-0.31",
+    "cyl machine2 r=0.28 l=0.86 seg=14 rot=0,0,90 at=0.31,0.57,-0.31",
+    "cyl trim r=0.295 l=0.04 seg=14 rot=0,0,90 at=0.31,0.42,-0.31 rep=2,0,0.30,0",
+    "cyl steel r=0.24 l=0.03 seg=14 rot=0,0,90 at=0.31,1.01,-0.31",
+    "cyl denim r=0.28 l=0.86 seg=14 rot=0,0,90 at=-0.31,0.57,0.31",
+    "cyl trim r=0.295 l=0.04 seg=14 rot=0,0,90 at=-0.31,0.42,0.31 rep=2,0,0.30,0",
+    "cyl steel r=0.24 l=0.03 seg=14 rot=0,0,90 at=-0.31,1.01,0.31",
+    "cyl green r=0.28 l=0.86 seg=14 rot=0,0,90 at=0.31,0.57,0.31",
+    "cyl trim r=0.295 l=0.04 seg=14 rot=0,0,90 at=0.31,0.42,0.31 rep=2,0,0.30,0",
+    "cyl steel r=0.24 l=0.03 seg=14 rot=0,0,90 at=0.31,1.01,0.31"
+   ],
+   "modules": []
+  },
+  {
+   "id": "crates",
+   "w": 1.7,
+   "d": 1.4,
+   "shapes": [
+    "box crate s=0.85,0.75,0.95 at=-0.38,0.375,0 rot=0,4,0 b=0.02",
+    "box wood s=0.88,0.07,0.98 at=-0.38,0.135,0 rot=0,4,0 rep=2,0,0.465,0",
+    "box crate s=0.66,0.6,0.7 at=0.48,0.300,0.1 rot=0,-6,0 b=0.02",
+    "box wood s=0.69,0.07,0.73 at=0.48,0.108,0.1 rot=0,-6,0 rep=2,0,0.372,0",
+    "box crate s=0.6,0.45,0.6 at=-0.32,0.975,0.05 rot=0,16,0 b=0.02",
+    "box wood s=0.63,0.07,0.63 at=-0.32,0.831,0.05 rot=0,16,0 rep=2,0,0.279,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "cartons",
+   "w": 1.4,
+   "d": 1.3,
+   "shapes": [
+    "box wood s=1.3,0.04,1.2 at=0,0.12,0",
+    "box wood s=0.10,0.10,1.2 at=-0.60,0.05,0 rep=3,0.600,0,0",
+    "box carton s=0.58,0.45,0.52 at=-0.32,0.365,-0.28 rot=0,0,0",
+    "box white s=0.07,0.46,0.53 at=-0.32,0.365,-0.28 rot=0,0,0",
+    "box carton s=0.58,0.45,0.52 at=0.32,0.365,-0.28 rot=0,0,0",
+    "box white s=0.07,0.46,0.53 at=0.32,0.365,-0.28 rot=0,0,0",
+    "box carton s=0.58,0.45,0.52 at=-0.32,0.365,0.28 rot=0,0,0",
+    "box white s=0.07,0.46,0.53 at=-0.32,0.365,0.28 rot=0,0,0",
+    "box carton s=0.58,0.45,0.52 at=0.32,0.365,0.28 rot=0,0,0",
+    "box white s=0.07,0.46,0.53 at=0.32,0.365,0.28 rot=0,0,0",
+    "box carton s=0.56,0.4,0.56 at=-0.28,0.790,0.05 rot=0,8,0",
+    "box white s=0.07,0.41,0.57 at=-0.28,0.790,0.05 rot=0,8,0",
+    "box carton s=0.44,0.32,0.44 at=0.34,0.750,0.2 rot=0,-10,0",
+    "box white s=0.07,0.33,0.45 at=0.34,0.750,0.2 rot=0,-10,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "pallets",
+   "w": 1.4,
+   "d": 1.3,
+   "shapes": [
+    "box wood s=1.3,0.04,1.2 at=0.0,0.12,0.0",
+    "box wood s=0.10,0.10,1.2 at=-0.60,0.05,0.0 rep=3,0.600,0,0",
+    "box wood s=1.3,0.04,1.2 at=0.02,0.27,0.02",
+    "box wood s=0.10,0.10,1.2 at=-0.58,0.20,0.02 rep=3,0.600,0,0",
+    "box wood s=1.3,0.04,1.2 at=0.0,0.42,0.04",
+    "box wood s=0.10,0.10,1.2 at=-0.60,0.35,0.04 rep=3,0.600,0,0",
+    "box wood s=1.3,0.04,1.2 at=0.02,0.57,0.0",
+    "box wood s=0.10,0.10,1.2 at=-0.58,0.50,0.0 rep=3,0.600,0,0",
+    "box wood s=1.3,0.04,1.2 at=0.0,0.72,0.02",
+    "box wood s=0.10,0.10,1.2 at=-0.60,0.65,0.02 rep=3,0.600,0,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "trolley",
+   "w": 1.0,
+   "d": 1.5,
+   "shapes": [
+    "box frame s=0.76,0.06,1.2 at=0,0.24,0 b=0.02",
+    "cyl trim r=0.10 l=0.07 seg=10 at=0.32,0.10,0.45 rep=2,0,0,-0.9 mirror",
+    "beam hazard a=0.34,0.26,0.60 to=0.34,0.98,0.68 s=0.05 mirror",
+    "beam hazard a=-0.34,0.98,0.68 to=0.34,0.98,0.68 s=0.05",
+    "box carton s=0.56,0.4,0.46 at=-0.02,0.470,0.18 rot=0,5,0",
+    "box white s=0.07,0.41,0.47 at=-0.02,0.470,0.18 rot=0,5,0",
+    "box denim s=0.60,0.24,0.40 at=0,0.39,-0.34 b=0.02",
+    "box steel s=0.46,0.05,0.28 at=0,0.51,-0.34"
+   ],
+   "modules": []
+  },
+  {
+   "id": "tyres",
+   "w": 1.6,
+   "d": 1.6,
+   "shapes": [
+    "lathe rubber p=-0.09,0.16;-0.09,0.31;-0.06,0.34;0.06,0.34;0.09,0.31;0.09,0.16 seg=14 rot=0,0,90 at=-0.36,0.10,-0.34 rep=5,0,0.19,0",
+    "lathe rubber p=-0.09,0.16;-0.09,0.31;-0.06,0.34;0.06,0.34;0.09,0.31;0.09,0.16 seg=14 rot=0,0,90 at=0.38,0.10,-0.30 rep=3,0,0.19,0",
+    "lathe rubber p=-0.09,0.16;-0.09,0.31;-0.06,0.34;0.06,0.34;0.09,0.31;0.09,0.16 seg=14 rot=0,0,90 at=0.02,0.10,0.40 rep=4,0,0.19,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "compressor",
+   "w": 1.6,
+   "d": 0.9,
+   "shapes": [
+    "cyl machine r=0.28 l=1.3 seg=14 at=0,0.50,0",
+    "box frame s=0.10,0.24,0.5 at=0.45,0.12,0 mirror",
+    "box machine2 s=0.44,0.34,0.40 at=-0.28,0.92,0 b=0.05",
+    "cyl trim r=0.20 l=0.08 seg=12 rot=0,90,0 at=0.28,0.96,-0.14",
+    "cyl steel r=0.05 l=0.30 seg=8 rot=0,0,90 at=0.52,0.90,0.1"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_desk",
+   "w": 1.7,
+   "d": 1.9,
+   "shapes": [
+    "box oak s=1.6,0.06,0.8 at=0,0.78,0 b=0.01",
+    "box oak s=0.38,0.74,0.72 at=0.58,0.37,0 mirror",
+    "box wood s=0.46,0.06,0.44 at=0,0.48,-0.72",
+    "box wood s=0.46,0.44,0.05 at=0,0.76,-0.93",
+    "cyl iron r=0.04 l=0.44 seg=6 rot=0,0,90 at=0,0.24,-0.72",
+    "cyl brass r=0.02 l=0.30 seg=6 rot=0,0,90 at=0.62,0.96,0.18",
+    "box green s=0.26,0.08,0.14 at=0.58,1.12,0.16 b=0.03",
+    "box white s=0.24,0.06,0.32 at=-0.45,0.840,0.0 rot=0,18,0",
+    "box white s=0.24,0.03,0.32 at=0.1,0.825,0.05 rot=0,9,0",
+    "box cap s=0.20,0.06,0.28 at=-0.05,0.85,0.24"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_typist",
+   "w": 1.5,
+   "d": 1.9,
+   "shapes": [
+    "box oak s=1.4,0.06,0.7 at=0,0.78,0 b=0.01",
+    "box oak s=0.34,0.74,0.62 at=0.50,0.37,0 mirror",
+    "box wood s=0.46,0.06,0.44 at=0,0.48,-0.72",
+    "box wood s=0.46,0.44,0.05 at=0,0.76,-0.93",
+    "cyl iron r=0.04 l=0.44 seg=6 rot=0,0,90 at=0,0.24,-0.72",
+    "box trim s=0.34,0.16,0.30 at=0,0.90,0.02 b=0.03",
+    "box white s=0.24,0.16,0.02 at=0,1.03,0.10",
+    "cyl steel r=0.03 l=0.40 seg=8 at=0,1.00,0.10",
+    "box white s=0.24,0.09,0.32 at=0.45,0.855,0 rot=0,27,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_phone",
+   "w": 1.7,
+   "d": 1.9,
+   "shapes": [
+    "box oak s=1.6,0.06,0.8 at=0,0.78,0 b=0.01",
+    "box oak s=0.38,0.74,0.72 at=0.58,0.37,0 mirror",
+    "box wood s=0.46,0.06,0.44 at=0,0.48,-0.72",
+    "box wood s=0.46,0.44,0.05 at=0,0.76,-0.93",
+    "cyl iron r=0.04 l=0.44 seg=6 rot=0,0,90 at=0,0.24,-0.72",
+    "cyl trim r=0.06 l=0.04 seg=10 rot=0,0,90 at=0.42,0.82,0.1",
+    "cyl trim r=0.018 l=0.24 seg=6 rot=0,0,90 at=0.42,0.94,0.1",
+    "cyl trim r=0.045,0.02 l=0.08 seg=8 rot=0,90,0 at=0.42,1.07,0.06",
+    "box white s=0.24,0.03,0.32 at=-0.35,0.825,0.0 rot=0,9,0",
+    "box leather s=0.30,0.05,0.38 at=0.0,0.84,-0.05"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_board",
+   "w": 1.9,
+   "d": 1.8,
+   "shapes": [
+    "box white s=1.5,0.04,1.0 at=0,1.12,0.05 rot=-38,0,0",
+    "box oak s=1.6,0.05,1.06 at=0,1.09,0.08 rot=-38,0,0",
+    "beam oak a=0.62,0,0.40 to=0.62,1.30,0.20 s=0.07 mirror",
+    "beam oak a=0.62,0,-0.35 to=0.62,0.92,-0.15 s=0.07 mirror",
+    "box denim s=0.62,0.012,0.02 at=0,1.16,0.0 rot=-38,0,0 rep=3,0,0.10,0.08",
+    "box steel s=1.3,0.02,0.05 at=0,1.00,-0.14 rot=-38,0,0",
+    "cyl wood r=0.17 l=0.05 seg=12 rot=0,0,90 at=0,0.62,-0.72",
+    "beam oak a=0,0,-0.72 to=0,0.60,-0.72 s=0.06"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_files",
+   "w": 1.5,
+   "d": 0.6,
+   "shapes": [
+    "box oak s=0.44,1.25,0.52 at=-0.47,0.63,0 rep=3,0.47,0,0 b=0.01",
+    "box brass s=0.12,0.03,0.03 at=-0.47,0.34,-0.27 rep=3,0.47,0,0",
+    "box brass s=0.12,0.03,0.03 at=-0.47,0.70,-0.27 rep=3,0.47,0,0",
+    "box brass s=0.12,0.03,0.03 at=-0.47,1.05,-0.27 rep=3,0.47,0,0",
+    "box carton s=0.36,0.22,0.36 at=-0.4,1.37,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_books",
+   "w": 1.6,
+   "d": 0.5,
+   "shapes": [
+    "box oak s=1.5,2.0,0.42 at=0,1.0,0.02",
+    "box leather s=0.20,0.32,0.10 at=-0.58,0.42,-0.20",
+    "box green s=0.20,0.32,0.10 at=-0.35,0.42,-0.20",
+    "box denim s=0.20,0.32,0.10 at=-0.12,0.42,-0.20",
+    "box brick s=0.20,0.32,0.10 at=0.11,0.42,-0.20",
+    "box cap s=0.20,0.32,0.10 at=0.34,0.42,-0.20",
+    "box leather s=0.20,0.32,0.10 at=0.57,0.42,-0.20",
+    "box green s=0.20,0.32,0.10 at=-0.58,0.88,-0.20",
+    "box denim s=0.20,0.32,0.10 at=-0.35,0.88,-0.20",
+    "box brick s=0.20,0.32,0.10 at=-0.12,0.88,-0.20",
+    "box cap s=0.20,0.32,0.10 at=0.11,0.88,-0.20",
+    "box leather s=0.20,0.32,0.10 at=0.34,0.88,-0.20",
+    "box wood s=0.20,0.32,0.10 at=0.57,0.88,-0.20",
+    "box denim s=0.20,0.32,0.10 at=-0.58,1.34,-0.20",
+    "box brick s=0.20,0.32,0.10 at=-0.35,1.34,-0.20",
+    "box cap s=0.20,0.32,0.10 at=-0.12,1.34,-0.20",
+    "box leather s=0.20,0.32,0.10 at=0.11,1.34,-0.20",
+    "box wood s=0.20,0.32,0.10 at=0.34,1.34,-0.20",
+    "box wood s=0.20,0.32,0.10 at=0.57,1.34,-0.20",
+    "box brick s=0.20,0.32,0.10 at=-0.58,1.80,-0.20",
+    "box cap s=0.20,0.32,0.10 at=-0.35,1.80,-0.20",
+    "box leather s=0.20,0.32,0.10 at=-0.12,1.80,-0.20",
+    "box wood s=0.20,0.32,0.10 at=0.11,1.80,-0.20",
+    "box wood s=0.20,0.32,0.10 at=0.34,1.80,-0.20",
+    "box wood s=0.20,0.32,0.10 at=0.57,1.80,-0.20"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_safe",
+   "w": 0.8,
+   "d": 0.8,
+   "shapes": [
+    "box green s=0.72,1.05,0.66 at=0,0.55,0 b=0.05",
+    "lathe brass p=-0.02,0.08;0.02,0.08;0.02,0 seg=10 rot=0,90,0 at=0.05,0.65,-0.35",
+    "box brass s=0.05,0.16,0.04 at=-0.20,0.62,-0.35"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_model",
+   "w": 1.7,
+   "d": 1.3,
+   "shapes": [
+    "box oak s=1.5,0.08,1.0 at=0,0.72,0 b=0.02",
+    "box oak s=0.10,0.70,0.10 at=0.62,0.35,0.36 rep=2,0,0,-0.72 mirror",
+    "box paint s=0.30,0.10,0.66 at=0,0.90,0 b=0.03",
+    "box paint s=0.26,0.12,0.28 at=0,1.0,-0.08 b=0.03",
+    "cyl trim r=0.07 l=0.40 seg=10 at=0,0.83,0.22 rep=2,0,0,-0.44"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_counter",
+   "w": 2.6,
+   "d": 0.8,
+   "shapes": [
+    "box oak s=2.5,1.0,0.55 at=0,0.5,0 b=0.02",
+    "box wood s=2.6,0.05,0.65 at=0,1.03,0",
+    "box brass s=0.30,0.24,0.26 at=0.8,1.17,0 b=0.03",
+    "box white s=0.24,0.02,0.3 at=-0.5,1.07,0 rot=0,12,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_plan",
+   "w": 2.6,
+   "d": 0.4,
+   "shapes": [
+    "box oak s=2.5,1.5,0.06 at=0,1.35,0",
+    "box white s=2.3,1.3,0.02 at=0,1.35,-0.04",
+    "box denim s=2.1,0.02,0.02 at=0,0.90,-0.055 rep=5,0,0.22,0",
+    "box brick s=0.30,0.10,0.02 at=-0.7,1.02,-0.06 rep=3,0.45,0.22,0",
+    "box green s=0.40,0.10,0.02 at=0.5,1.02,-0.06 rep=2,-0.35,0.44,0",
+    "box oak s=0.08,1.4,0.08 at=1.1,0.7,0.02 mirror"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_parcels",
+   "w": 1.6,
+   "d": 1.2,
+   "shapes": [
+    "box carton s=0.6,0.45,0.6 at=-0.4,0.225,0 rot=0,0,0",
+    "box white s=0.07,0.46,0.61 at=-0.4,0.225,0 rot=0,0,0",
+    "box carton s=0.7,0.35,0.5 at=0.35,0.175,0.1 rot=0,8,0",
+    "box white s=0.07,0.36,0.51 at=0.35,0.175,0.1 rot=0,8,0",
+    "box carton s=0.45,0.35,0.45 at=-0.35,0.625,0 rot=0,14,0",
+    "box white s=0.07,0.36,0.46 at=-0.35,0.625,0 rot=0,14,0",
+    "box crate s=0.5,0.35,0.45 at=0.4,0.525,0.05 rot=0,0,0 b=0.02",
+    "box wood s=0.53,0.07,0.48 at=0.4,0.413,0.05 rot=0,0,0 rep=2,0,0.217,0"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_wall",
+   "w": 0.2,
+   "d": 4.0,
+   "shapes": [
+    "box brick s=0.16,1.15,4.0 at=0,0.575,0",
+    "box oak s=0.20,0.07,4.0 at=0,1.18,0",
+    "box glass s=0.04,0.7,3.7 at=0,1.55,0",
+    "box oak s=0.10,0.06,4.0 at=0,1.92,0",
+    "box oak s=0.10,0.74,0.08 at=0,1.55,-1.96 rep=4,0,0,1.307"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_plant",
+   "w": 0.6,
+   "d": 0.6,
+   "shapes": [
+    "cyl brick r=0.16,0.22 l=0.34 seg=10 rot=0,0,90 at=0,0.17,0",
+    "beam green a=0,0.32,0 to=0.25,0.95,0.1 s=0.07,0.03",
+    "beam green a=0,0.32,0 to=-0.25,0.9,0.12 s=0.07,0.03",
+    "beam green a=0,0.32,0 to=0.05,1.1,-0.2 s=0.07,0.03",
+    "beam green a=0,0.32,0 to=-0.12,1.05,0.22 s=0.07,0.03",
+    "beam green a=0,0.32,0 to=0.2,0.8,-0.2 s=0.07,0.03",
+    "beam green a=0,0.32,0 to=-0.22,0.8,-0.15 s=0.07,0.03"
+   ],
+   "modules": []
+  },
+  {
+   "id": "of_chair",
+   "w": 0.7,
+   "d": 0.7,
+   "shapes": [
+    "box leather s=0.60,0.36,0.56 at=0,0.28,0 b=0.08",
+    "box leather s=0.62,0.50,0.16 at=0,0.62,0.26 b=0.06",
+    "box leather s=0.12,0.28,0.52 at=0.28,0.50,0 b=0.05 mirror"
    ],
    "modules": []
   }
