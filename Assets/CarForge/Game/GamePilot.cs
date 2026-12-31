@@ -22,7 +22,7 @@ namespace CarForge.Game
 
         void Check(string what, bool ok) { Note((ok ? "ok      " : "FAILED  ") + what); if (!ok) failed++; }
         static IEnumerator Wait(int n) { for (int i = 0; i < n; i++) yield return null; }
-        IEnumerator Shot(string name) { yield return Wait(12); yield return new WaitForEndOfFrame(); ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + ".png")); yield return Wait(3); }
+        IEnumerator Shot(string name) { yield return Wait(12); if (App != null && App.UiRoot != null) foreach (var b in App.UiRoot.GetComponentsInChildren<UnityEngine.UI.Button>()) { bool drawn = false; foreach (var r in b.GetComponentsInChildren<UnityEngine.UI.RawImage>()) drawn |= r.enabled && r.texture != null; foreach (var t in b.GetComponentsInChildren<UnityEngine.UI.Text>()) drawn |= t.text.Length > 0; if (!drawn && b.name.StartsWith("Button_") && b.GetComponent<RectTransform>().rect.width > 0) { Check($"{name}: a button is empty: {b.name} in {b.transform.parent.name}", false); break; } } yield return new WaitForEndOfFrame(); ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + ".png")); yield return Wait(3); }
         void Days(int n) { int d = S.day + n; while (S.day < d && !S.bankrupt) Sim.Line.Tick(); }
         IEnumerator Page_(Page p, string name) { App.Go(p); yield return Shot(name); }
 

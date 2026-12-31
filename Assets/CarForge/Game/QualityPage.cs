@@ -22,7 +22,7 @@ namespace CarForge.Game
             var m = list.Find(x => x.id == pick) ?? list[0]; pick = m.id; var left = Card(0, 0, 330, 860, "Our cars on the road"); var area = Gui.Scroll(left, "quality", 0, 48, 328, 806, new Vector2(324, list.Count * 98)); float y = 0;
             foreach (var item in list)
             {
-                var o = item; var b = Ui.Button(area, null, () => $"{o.sold:N0} sold, {o.claims:N0} repairs so far", () => { pick = o.id; Refresh(); }, 80); b.Root.transform.Pin(0, 1, 8, -y, 308, 92); b.On = o == m; Car(b.Root.transform, 4, 6, 116, 80, o.design, 16); bool bad = o.flaws.Exists(f => f.known && f.recall < 0 && (f.cured < 0 || f.cars > 0));
+                var o = item; var b = Ui.Button(area, null, () => $"{o.sold:N0} sold, {o.claims:N0} repairs so far", () => { pick = o.id; Refresh(); }, 80); b.Picture.enabled = false; b.Root.transform.Pin(0, 1, 8, -y, 308, 92); b.On = o == m; Car(b.Root.transform, 4, 6, 116, 80, o.design, 16); bool bad = o.flaws.Exists(f => f.known && f.recall < 0 && (f.cured < 0 || f.cars > 0));
                 Ui.Label(b.Root.transform, $"{o.name}\n<color=#9ea4b2>{Recent(o) * 100:0} repairs per 100 cars{(o.status == ModelStatus.Retired ? "\nno longer built" : o.held ? "\n</color><color=#f0b43c>held back" : "")}</color>", 14).Pin(0, 0.5f, 126, 0, 150, 84); if (bad) Ui.Picture(b.Root.transform, Icons.Get("alert")).Pin(1, 1, -6, -6, 28, 28); y += 98;
             }
             Months(m); Reasons(m); Remedies(m); Accidents(m);
