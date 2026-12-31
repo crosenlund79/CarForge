@@ -42,6 +42,7 @@ namespace CarForge.Core
         public string[] work = Array.Empty<string>();          // operations in order: prep, body, power, wheel, finish, inspect
         public float[] workSeconds = Array.Empty<float>();     // time of each operation with one skilled worker
         public int cost; public float care = 1;                // purchase price; chance of faults relative to a normal station
+        public float setup = 1;                                // retooling effort relative to an ordinary shop
         [NonSerialized] public int In, Out; // -1 = none
     }
 
@@ -57,20 +58,20 @@ namespace CarForge.Core
         public float S;       // distance along the current route
         public bool Moving;
         // Company game: which model it is, what has gone into it and how well it was made.
-        public int Model, Defects, Fitted; public float Cost, Labour; public bool Checked;
+        public int Model, Line, Defects, Fitted; public float Cost, Labour; public bool Checked;
     }
 
     [Serializable] public class UnitSave
     {
-        public int id, state, model, defects, fitted; public float s, cost, labour; public bool moving, inspected; public VehicleDefinition design;
-        public static UnitSave From(Unit u) => new UnitSave { id = u.Id, state = (int)u.State, model = u.Model, defects = u.Defects, fitted = u.Fitted, s = u.S, cost = u.Cost, labour = u.Labour, moving = u.Moving, inspected = u.Checked, design = u.Design };
-        public Unit Restore() => new Unit { Id = id, State = (AssemblyState)state, Model = model, Defects = defects, Fitted = fitted, S = s, Cost = cost, Labour = labour, Moving = moving, Checked = inspected, Design = design };
+        public int id, state, model, line, defects, fitted; public float s, cost, labour; public bool moving, inspected; public VehicleDefinition design;
+        public static UnitSave From(Unit u) => new UnitSave { id = u.Id, state = (int)u.State, model = u.Model, line = u.Line, defects = u.Defects, fitted = u.Fitted, s = u.S, cost = u.Cost, labour = u.Labour, moving = u.Moving, inspected = u.Checked, design = u.Design };
+        public Unit Restore() => new Unit { Id = id, State = (AssemblyState)state, Model = model, Line = line, Defects = defects, Fitted = fitted, S = s, Cost = cost, Labour = labour, Moving = moving, Checked = inspected, Design = design };
     }
-    [Serializable] public class StationSave { public int id, x, z, dir, crew, completed, leaving, reserved; public string def; public float progress, busy, blocked, starved, slack, value; public List<UnitSave> units = new List<UnitSave>(); }
-    [Serializable] public class RouteSave { public int from, to; public bool valid; public int[] cells = Array.Empty<int>(); public List<UnitSave> units = new List<UnitSave>(); }
-    [Serializable] public class LineSave { public int width, depth, nextId, produced, scrapped; public float time; public float[] finishes = Array.Empty<float>(); public List<StationSave> stations = new List<StationSave>(); public List<RouteSave> routes = new List<RouteSave>(); }
+    [Serializable] public class StationSave { public int id, x, z, dir, crew, completed, leaving, reserved, line, at = -1, tool; public float setup, setupTotal; public string def; public float progress, busy, blocked, starved, slack, value; public List<UnitSave> units = new List<UnitSave>(); }
+    [Serializable] public class RouteSave { public int from, to, line; public bool valid; public int[] cells = Array.Empty<int>(); public List<UnitSave> units = new List<UnitSave>(); }
+    [Serializable] public class LineSave { public int width, depth, nextId, produced, scrapped; public float time; public float[] finishes = Array.Empty<float>(); public List<StationSave> stations = new List<StationSave>(); public List<RouteSave> routes = new List<RouteSave>(); public List<ProductionLineSave> lines = new List<ProductionLineSave>(); }
 
-    public enum StationStatus { Stopped, Working, Starved, Blocked, NotConnected, NoWorker, NoParts, NoOrder }
+    public enum StationStatus { Stopped, Working, Starved, Blocked, NotConnected, NoWorker, NoParts, NoOrder, Paused, Retooling }
 
     public class Station
     {
@@ -86,6 +87,8 @@ namespace CarForge.Core
         public float Slack = 0.6f;            // smoothed share of time it could have done more: nothing arriving, or blocked
         public int Completed;
         public StationStatus Status;
+        public ProductionLine Line; public int At = -1, Tool;  // place on a drawn production route; the model it is set up for
+        public float Setup, SetupTotal;       // days of retooling left, and in all
         public float Seconds, Rate = -1, Value; // company game: work content, work rate (-1 = from crew size) and book value
         public float CycleSeconds => (Seconds > 0 ? Seconds : Def.seconds) / (Rate >= 0 ? Math.Max(0.001f, Rate) : 1 + 0.6f * (Crew - 1));
         public bool Free => Unit == null && Leaving == null && Reserved == null;
@@ -93,7 +96,7 @@ namespace CarForge.Core
 
     public class Route
     {
-        public Station From, To;
+        public Station From, To; public ProductionLine Line; // Line is null for the lab's free connections
         public List<(int x, int z)> Cells;  // null when no path exists
         public List<(float x, float z)> Points = new List<(float, float)>();
         public float Length, Hold, SharedHead;
@@ -123,7 +126,7 @@ namespace CarForge.Core
     /// <summary>
     /// Deterministic fixed-step production line. Knows nothing about rendering: views read positions and states.
     /// </summary>
-    public class FactorySim
+    public partial class FactorySim
     {
         public const float Cell = 2f, Step = 0.05f, Spacing = 5.6f, StationHold = 6f;
         public const int MaxCrew = 3;
@@ -153,7 +156,6 @@ namespace CarForge.Core
 
         public FactorySim(int width, int depth) { Width = width; Depth = depth; }
 
-        public void Resize(int width, int depth) { Width = width; Depth = depth; }
         void Discard(Unit u) { Scrapped++; Discarded?.Invoke(u); }
 
         public static void Prepare(FactoryData data)
@@ -270,7 +272,11 @@ namespace CarForge.Core
             float before = r.Length;
             r.Cells = FindPath(r);
             if (r.Cells == null) { r.Points.Clear(); ScrapUnits(r); return; }
-            Measure(r);
+            Measure(r); Refit(r, before);
+        }
+
+        void Refit(Route r, float before)
+        {
             // Vehicles already travelling keep their relative progress; those that no longer fit are scrapped.
             float limit = r.Length;
             for (int i = 0; i < r.Units.Count; i++)
@@ -515,25 +521,28 @@ namespace CarForge.Core
         {
             var d = new LineSave { width = Width, depth = Depth, nextId = nextId, time = Time, produced = Produced, scrapped = Scrapped, finishes = finishTimes.ToArray() };
             foreach (var s in Stations)
-                d.stations.Add(new StationSave { id = s.Id, def = s.Def.id, x = s.X, z = s.Z, dir = s.Dir, crew = s.Crew, completed = s.Completed, progress = s.Progress, busy = s.Busy, blocked = s.Blocked, starved = s.Starved, slack = s.Slack, value = s.Value,
+                d.stations.Add(new StationSave { id = s.Id, def = s.Def.id, x = s.X, z = s.Z, dir = s.Dir, crew = s.Crew, completed = s.Completed, progress = s.Progress, busy = s.Busy, blocked = s.Blocked, starved = s.Starved, slack = s.Slack, value = s.Value, line = s.Line?.Id ?? 0, at = s.At, tool = s.Tool, setup = s.Setup, setupTotal = s.SetupTotal,
                     leaving = s.Leaving?.Id ?? 0, reserved = s.Reserved?.Id ?? 0, units = s.Unit == null ? new List<UnitSave>() : new List<UnitSave> { UnitSave.From(s.Unit) } });
-            foreach (var r in Routes) { var e = new RouteSave { from = r.From.Id, to = r.To.Id, valid = r.Valid }; if (r.Valid) { e.cells = new int[r.Cells.Count * 2]; for (int i = 0; i < r.Cells.Count; i++) { e.cells[i * 2] = r.Cells[i].x; e.cells[i * 2 + 1] = r.Cells[i].z; } } foreach (var u in r.Units) e.units.Add(UnitSave.From(u)); d.routes.Add(e); }
+            foreach (var r in Routes) { var e = new RouteSave { from = r.From.Id, to = r.To.Id, line = r.Line?.Id ?? 0, valid = r.Valid }; if (r.Valid) { e.cells = new int[r.Cells.Count * 2]; for (int i = 0; i < r.Cells.Count; i++) { e.cells[i * 2] = r.Cells[i].x; e.cells[i * 2 + 1] = r.Cells[i].z; } } foreach (var u in r.Units) e.units.Add(UnitSave.From(u)); d.routes.Add(e); }
+            foreach (var l in Lines) d.lines.Add(l.Save());
             return d;
         }
 
         /// <summary>Replaces everything with a saved line. Conveyors keep their exact cells.</summary>
         public void Load(LineSave d, Func<string, StationDef> defs)
         {
-            Stations.Clear(); Routes.Clear(); Finished.Clear(); finishTimes.Clear(); carry = 0;
+            Stations.Clear(); Routes.Clear(); Lines.Clear(); Finished.Clear(); finishTimes.Clear(); carry = 0;
             Width = d.width; Depth = d.depth; nextId = d.nextId; Time = d.time; Produced = d.produced; Scrapped = d.scrapped;
             foreach (float t in d.finishes) finishTimes.Enqueue(t);
             foreach (var s in d.stations)
-                Stations.Add(new Station { Id = s.id, Def = defs(s.def) ?? throw new FormatException("Unknown station " + s.def), X = s.x, Z = s.z, Dir = s.dir, Crew = s.crew, Completed = s.completed, Progress = s.progress, Busy = s.busy, Blocked = s.blocked, Starved = s.starved, Slack = s.slack, Value = s.value,
+                Stations.Add(new Station { Id = s.id, Def = defs(s.def) ?? throw new FormatException("Unknown station " + s.def), X = s.x, Z = s.z, Dir = s.dir, Crew = s.crew, Completed = s.completed, Progress = s.progress, Busy = s.busy, Blocked = s.blocked, Starved = s.starved, Slack = s.slack, Value = s.value, At = s.at, Tool = s.tool, Setup = s.setup, SetupTotal = s.setupTotal,
                     Unit = s.units.Count > 0 ? s.units[0].Restore() : null });
             Station Find(int id) { foreach (var s in Stations) if (s.Id == id) return s; throw new FormatException("Route to a missing station"); }
+            foreach (var l in d.lines) Lines.Add(new ProductionLine(l, l.door == 0 ? null : Find(l.door)));
+            foreach (var s in d.stations) Find(s.id).Line = LineById(s.line);
             foreach (var e in d.routes)
             {
-                var r = new Route { From = Find(e.from), To = Find(e.to) }; Routes.Add(r);
+                var r = new Route { From = Find(e.from), To = Find(e.to), Line = LineById(e.line) }; Routes.Add(r);
                 if (e.valid) { r.Cells = new List<(int x, int z)>(); for (int i = 0; i + 1 < e.cells.Length; i += 2) r.Cells.Add((e.cells[i], e.cells[i + 1])); Measure(r); }
                 if (r.Valid) foreach (var u in e.units) r.Units.Add(u.Restore());
             }
@@ -542,7 +551,7 @@ namespace CarForge.Core
                 var st = Find(s.id);
                 foreach (var r in Routes) foreach (var u in r.Units) { if (r.From == st && u.Id == s.leaving) st.Leaving = u; if (r.To == st && u.Id == s.reserved) st.Reserved = u; }
             }
-            RefreshShared();
+            RefreshShared(); foreach (var l in Lines) l.Issues = Inspect(l);
         }
 
         // ---------------------------------------------------------------- analysis
@@ -569,10 +578,10 @@ namespace CarForge.Core
         /// The step limiting the line: the one that never waits for vehicles and is never blocked by the next step.
         /// Null until there is enough evidence, so a line that is merely warming up is not blamed.
         /// </summary>
-        public Station Bottleneck()
+        public Station Bottleneck(ProductionLine line = null)
         {
             Station best = null;
-            foreach (var s in Stations) if (s.Slack < (best?.Slack ?? 0.15f)) best = s;
+            foreach (var s in Stations) if ((line == null || s.Line == line) && s.Slack < (best?.Slack ?? 0.15f)) best = s;
             return best;
         }
 

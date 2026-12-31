@@ -11,6 +11,8 @@ namespace CarForge.Core
     {
         public const int MonthDays = 30, Overtime = 60; // days a company may stay overdrawn
         public static readonly string[] Ops = { "prep", "body", "power", "wheel", "finish", "inspect" };
+        /// <summary>Parts a car needs beyond the nine visible groups, with the operation that fits them and the quality group they follow.</summary>
+        public static readonly string[] FitNames = { "Springs", "Brakes", "Gearbox" }; static readonly string[] FitKinds = { "springs", "brakes", "gearbox" }; static readonly int[] FitOp = { 0, 0, 2 }, FitGrade = { 0, 0, 1 };
         static readonly Slot[][] OpSlots = { new[] { Slot.Chassis }, new[] { Slot.Front, Slot.Cabin, Slot.Rear }, new[] { Slot.Engine }, new[] { Slot.Wheels }, new[] { Slot.Grille, Slot.Lamps, Slot.Bumper }, new Slot[0] };
 
         public readonly GameData Data; public readonly Catalog Catalog; public readonly FactoryData Factory; public readonly FactorySim Line;
@@ -24,23 +26,20 @@ namespace CarForge.Core
             foreach (var c in data.components) components[c.id] = c;
             foreach (var m in catalog.Data.modules) if (!components.ContainsKey(m.id)) throw new FormatException($"No commercial data for module '{m.id}'");
             Line = new FactorySim(data.halls[0].width, data.halls[0].depth) { Speed = data.moveSpeed, Running = true };
-            Line.Gate = Gate; Line.NextUnit = NewUnit; Line.Worked = Worked; Line.Completed = Completed; Line.Delivered = Delivered; Line.Discarded = u => { Book.losses += u.Cost; }; Line.Ticked = Ticked;
+            Line.Gate = Gate; Line.Peek = Peek; Line.KnownStations = factory.stations; Line.NextUnit = NewUnit; Line.Worked = Worked; Line.Completed = Completed; Line.Delivered = Delivered; Line.Discarded = Dismantle; Line.Ticked = Ticked;
         }
 
         // ================================================================ starting, saving, time
 
-        public void NewGame(string company, string founder, ulong seed)
+        public void NewGame(string company, string founder, ulong seed, string city = "detroit")
         {
-            S = new CompanyState { company = company, founder = founder, rng = seed | 1, cash = Data.cash };
+            if (City(city) == null) throw new FormatException("Unknown city " + city);
+            S = new CompanyState { version = 2, home = city, company = company, founder = founder, rng = seed | 1, cash = Data.cash }; Localise();
             for (int i = 0; i < 8; i++) Rnd();
             Line.Load(new LineSave { width = Data.halls[0].width, depth = Data.halls[0].depth, nextId = 1 }, StationDef);
             S.workers.Add(new Worker { id = S.nextId++, name = founder, skill = 1, founder = true });
             S.books.Add(new MonthBook { month = 0, startEquity = S.cash });
-            // The garage comes with a used craft bay and the shed doors.
-            var bay = Line.Place(StationDef("craft"), 3, 2, 1, 0); var doors = Line.Place(StationDef("dispatch"), 6, 2, 1, 0);
-            bay.Value = 0; doors.Value = 0; Line.Connect(bay, doors); S.workers[0].station = bay.Id;
-            foreach (var _ in Data.segments) S.segmentQueue.Add(0);
-            for (int i = 0; i < Data.rivals.Length; i++) StartRival(i);
+            StarterLine(); OpenMarkets(); for (int i = 0; i < Data.rivals.Length; i++) StartRival(i);
             RefreshApplicants(); RefreshCrew();
         }
 
@@ -49,9 +48,11 @@ namespace CarForge.Core
         public void Load(CompanyState s)
         {
             if (s == null || s.line == null || s.books.Count == 0) throw new FormatException("This is not a CarForge company");
-            if (s.version != 1) throw new FormatException("This company was saved by another version of the game");
+            if (s.version != 1 && s.version != 2) throw new FormatException("This company was saved by another version of the game");
             foreach (var m in s.models) if (m.design.modules.Length != Catalog.SlotCount || Catalog.Validate(m.design).Count > 0) throw new FormatException("The company uses parts this version does not have");
-            S = s; Line.Load(s.line, StationDef); Line.Running = true; RefreshCrew();
+            S = s; if (s.version == 1) { Upgrade(); return; }
+            if (City(s.home) == null) throw new FormatException("The company is in a city this version does not have");
+            Localise(); Line.Load(s.line, StationDef); Line.Running = true; RefreshCrew(); Line.Recheck();
         }
 
         public StationDef StationDef(string id) { foreach (var d in Factory.stations) if (d.id == id) return d; return null; }
@@ -59,7 +60,7 @@ namespace CarForge.Core
         /// <summary>Real seconds times game speed. All results come from whole fixed steps.</summary>
         public void Advance(float seconds) { if (!S.bankrupt) Line.Advance(seconds); }
 
-        void Ticked() { if (++S.tick >= Data.ticksPerDay) { S.tick = 0; NewDay(); } }
+        void Ticked() { TickLines(); if (++S.tick >= Data.ticksPerDay) { S.tick = 0; NewDay(); } }
 
         public int Month => S.day / MonthDays;
         public int CalendarMonth => (Data.startMonth - 1 + Month) % 12;
@@ -76,10 +77,10 @@ namespace CarForge.Core
         {
             S.day++;
             for (int i = S.orders.Count - 1; i >= 0; i--) if (S.orders[i].due <= S.day) { var p = Stock(S.orders[i].key, true); p.count += S.orders[i].count; p.value += S.orders[i].value; S.orders.RemoveAt(i); }
-            Develop(); AutoOrder(); TickRivals(); TradingDay(); FieldDay();
-            if (S.cash < 0) { if (++S.overdraftDays == 20) Notice?.Invoke("The bank is losing patience: the account has been overdrawn for 20 days"); if (S.overdraftDays > Overtime) { S.bankrupt = true; Publish("closure", $"{S.company} closes its doors", $"Creditors of {S.company} have called in their debts. The works will be sold.", null, true); } }
+            Develop(); ResearchDay(); AutoOrder(); TickRivals(); TradingDay(); FieldDay();
+            if (S.cash < 0) { ++S.overdraftDays; if (S.overdraftDays > Overtime) { S.bankrupt = true; Publish("closure", $"{S.company} closes its doors", $"Creditors of {S.company} have called in their debts. The works will be sold.", null, true); } }
             else S.overdraftDays = 0;
-            if (S.day % MonthDays == 0) CloseMonth();
+            if (S.day % MonthDays == 0) CloseMonth(); WatchDay();
         }
 
         // ================================================================ money
@@ -93,7 +94,7 @@ namespace CarForge.Core
         public double LoanLimit => Math.Floor(Math.Max(1000, Equity * 0.6) / 500) * 500;
         public const double LoanRate = 0.008;
         public int WageBill { get { int w = 0; foreach (var p in S.workers) w += p.wage; return w; } }
-        public HallDef Hall => Data.halls[S.hall];
+        public HallDef Hall => Data.halls[S.hall]; public int Rent => (int)Math.Round(Hall.rent * Home.rent);
 
         public string Borrow(int amount)
         {
@@ -113,15 +114,14 @@ namespace CarForge.Core
         void CloseMonth()
         {
             double wages = WageBill, interest = S.loan * LoanRate;
-            S.cash -= wages + Hall.rent + interest; Book.cashWages -= wages; Book.cashRent -= Hall.rent; Book.cashInterest -= interest;
+            S.cash -= wages + Rent + interest; Book.cashWages -= wages; Book.cashRent -= Rent; PayOutlets(); Book.cashInterest -= interest;
             foreach (var s in Line.Stations) { double d = s.Value * 0.012; s.Value -= (float)d; Book.depreciation += d; }
             { double d = S.premises * 0.006; S.premises -= d; Book.depreciation += d; }
             Snapshot(Book); Book.closed = true;
             foreach (var m in S.models) { m.soldLast = m.soldMonth; m.missedLast = m.missedMonth; m.builtLast = m.builtMonth; m.soldMonth = m.missedMonth = m.builtMonth = 0; m.recentClaims = (int)(m.recentClaims * 0.75f); }
             foreach (var w in S.workers) if (!w.founder) w.skill = Math.Min(1, w.skill + (1 - w.skill) * 0.06f);
             S.supplier = Math.Max(0.88f, Math.Min(1.18f, S.supplier + (Rnd() - 0.5f) * 0.06f + (1 - S.supplier) * 0.1f));
-            S.awareness = Math.Max(0.15f, S.awareness * 0.995f);
-            MonthlyRivals(); RefreshApplicants();
+            MonthlyRivals(); MonthlyMarkets(); foreach (var l in Line.Lines) { l.BuiltLast = l.BuiltMonth; l.BuiltMonth = 0; l.DownLast = l.DownMonth; l.DownMonth = 0; } RefreshApplicants();
             S.books.Add(new MonthBook { month = Month, startEquity = Book.Equity }); if (S.books.Count > 240) S.books.RemoveAt(0);
             RefreshCrew(); MonthClosed?.Invoke();
         }
@@ -135,11 +135,12 @@ namespace CarForge.Core
 
         public Ratings Rate(VehicleDefinition v, int[] grades, int test)
         {
-            var r = new Ratings(); float rel = 0, comfort = 0, finish = 0, room = 0, weight = 0, rated = 1, hp = 1;
+            var r = new Ratings(); float rel = 0, comfort = 0, finish = 0, room = 0, weight = 0, rated = 1, hp = 1, drive = 1;
             foreach (var id in v.modules) { var c = components[id]; rel += c.reliability; comfort += c.comfort; finish += c.finish; room += c.room; weight += c.weight; if (c.rated > 0) rated = c.rated; if (c.hp > 0) hp = c.hp; }
+            for (int i = 0; i < FitKinds.Length; i++) { var c = components[Fitting(v, i)]; rel += c.reliability; comfort += c.comfort; finish += c.finish; weight += c.weight; drive *= c.gear; }
             var gear = Data.grades[grades[0]]; var eng = Data.grades[grades[1]]; var body = Data.grades[grades[2]];
             r.Weight = weight; r.Power = hp; r.Stress = hp / rated; float ratio = hp / (weight / 1000);
-            r.Performance = Clamp((ratio - 9) / 27); r.Mph = (int)Math.Round(13 + 8.2 * Math.Sqrt(hp) * Math.Pow(600 / weight, 0.18));
+            r.Performance = Clamp((ratio * drive - 9) / 27); r.Mph = (int)Math.Round(13 + 8.2 * Math.Sqrt(hp * drive) * Math.Pow(600 / weight, 0.18));
             rel += gear.reliability * 0.6f + eng.reliability * 0.8f + body.reliability * 0.25f + Data.tests[test].reliability;
             rel -= Math.Max(0, r.Stress - 1) * 0.45f; rel -= Math.Max(0, 14 - ratio) * 0.022f; // overstressed frame, overloaded engine
             r.Reliability = Clamp(rel, 0.05f, 0.98f);
@@ -148,13 +149,20 @@ namespace CarForge.Core
             r.Room = Clamp(room);
             return r;
         }
-        public Ratings Rate(CarModel m) => Rate(m.design, m.grades, m.test);
+        public Ratings Rate(CarModel m) { if (!m.Rated) { m.Ratings = Rate(m.design, m.grades, m.test); m.Rated = true; } return m.Ratings; }
         static float Clamp(float v, float lo = 0, float hi = 1) => v < lo ? lo : v > hi ? hi : v;
 
-        public float PartPrice(string key) { int i = key.IndexOf(':'); return components[key.Substring(0, i)].cost * Data.grades[key[i + 1] - '0'].cost * S.supplier; }
+        public float PartPrice(string key) { int i = key.IndexOf(':'); return components[key.Substring(0, i)].cost * Data.grades[key[i + 1] - '0'].cost * S.supplier * Home.parts; }
         public static string PartKey(VehicleDefinition v, int[] grades, int slot) => v.modules[slot] + ":" + grades[GradeGroup((Slot)slot)];
-        public float PartsCost(VehicleDefinition v, int[] grades) { float c = 0; for (int i = 0; i < Catalog.SlotCount; i++) c += PartPrice(PartKey(v, grades, i)); return c; }
-        public float PartsCost(CarModel m) => PartsCost(m.design, m.grades);
+        public string Fitting(VehicleDefinition v, int kind) { if (v.fittings != null && kind < v.fittings.Length && !string.IsNullOrEmpty(v.fittings[kind])) return v.fittings[kind]; foreach (var c in Data.components) if (c.fit == FitKinds[kind]) return c.id; throw new FormatException("No parts for " + FitKinds[kind]); }
+        public List<ComponentDef> Fittings(int kind) { var l = new List<ComponentDef>(); foreach (var c in Data.components) if (c.fit == FitKinds[kind]) l.Add(c); return l; }
+        /// <summary>Every part a car needs, as stock keys: the nine visible groups, then springs, brakes and gearbox.</summary>
+        public List<string> Keys(VehicleDefinition v, int[] grades) { var l = new List<string>(); for (int i = 0; i < Catalog.SlotCount; i++) l.Add(PartKey(v, grades, i)); for (int i = 0; i < FitKinds.Length; i++) l.Add(Fitting(v, i) + ":" + grades[FitGrade[i]]); return l; }
+        List<string> OpKeys(CarModel m, int op) { var l = new List<string>(); foreach (var s in OpSlots[op]) l.Add(PartKey(m.design, m.grades, (int)s)); for (int i = 0; i < FitKinds.Length; i++) if (FitOp[i] == op) l.Add(Fitting(m.design, i) + ":" + m.grades[FitGrade[i]]); return l; }
+        public string PartName(string key) { string id = key.IndexOf(':') < 0 ? key : key.Substring(0, key.IndexOf(':')); return Catalog.Get(id)?.name ?? components[id].name; }
+        public float PartsCost(VehicleDefinition v, int[] grades) { float c = 0; foreach (var k in Keys(v, grades)) c += PartPrice(k); return c; }
+        /// <summary>Every maker buys at the prices of its own city.</summary>
+        public float PartsCost(CarModel m) => PartsCost(m.design, m.grades) / Home.parts * HomeOf(m.maker).parts;
 
         /// <summary>Relative amount of work each operation needs for this design.</summary>
         public float WorkFactor(VehicleDefinition v, int[] grades, string op)
@@ -171,7 +179,7 @@ namespace CarForge.Core
         public float StationSeconds(StationDef d, VehicleDefinition v, int[] grades) { float t = 0; for (int i = 0; i < d.work.Length; i++) t += d.workSeconds[i] * WorkFactor(v, grades, d.work[i]); return t; }
         public float DaySeconds => Data.ticksPerDay * FactorySim.Step;
         /// <summary>Wages for the work in one car at the average current rate; the founder draws no wage.</summary>
-        public float LabourEstimate(VehicleDefinition v, int[] grades) { int n = 0; float w = 0; foreach (var p in S.workers) if (p.station != 0) { n++; w += p.wage; } return n == 0 ? 0 : WorkContent(v, grades) * 0.8f * (w / n) / (MonthDays * DaySeconds); }
+        public float LabourEstimate(VehicleDefinition v, int[] grades) { if (S == null) return 0; int n = 0; float w = 0; foreach (var p in S.workers) if (p.station != 0) { n++; w += p.wage; } return n == 0 ? 0 : WorkContent(v, grades) * 0.8f * (w / n) / (MonthDays * DaySeconds); }
 
         public CarModel Model(int id) { foreach (var m in S.models) if (m.id == id) return m; return null; }
         public List<CarModel> Own { get { var l = new List<CarModel>(); foreach (var m in S.models) if (m.maker == 0 && m.status != ModelStatus.Retired) l.Add(m); return l; } }
@@ -184,6 +192,7 @@ namespace CarForge.Core
             if (string.IsNullOrWhiteSpace(v.name)) return "Give the model a name first";
             foreach (var m in S.models) if (m.maker == 0 && m.status != ModelStatus.Retired && string.Equals(m.name, v.name, StringComparison.OrdinalIgnoreCase)) return $"There is already a model called {v.name}";
             if (Own.Count >= 6) return "Six models is all this company can look after. Retire one first";
+            var locked = Locked(v); if (locked.Count > 0) return $"{PartName(locked[0])} must be developed first: {TechFor(locked[0]).name}";
             var t = Data.tests[test]; if (S.cash < t.cost) return $"Development costs ${t.cost}";
             S.cash -= t.cost; Book.cashDevelopment -= t.cost;
             model = new CarModel { id = S.nextModel++, name = v.name.Trim(), design = v.Clone(), grades = (int[])grades.Clone(), test = test, status = ModelStatus.Developing, devLeft = t.days, price = price };
@@ -191,19 +200,23 @@ namespace CarForge.Core
         }
         public string Retire(CarModel m)
         {
-            int n = InWork(m); if (n > 0) return $"{n} car{(n > 1 ? "s are" : " is")} still in work. Stop production under Supplies and let them be finished first";
+            int n = InWork(m); if (n > 0) return $"{n} car{(n > 1 ? "s are" : " is")} still in work. Pause the line's orders with a stock target of 0 and let them be finished first";
+            foreach (var l in Line.Lines) { if (l.Next == m.id) CancelChange(l); if (l.Model == m.id) l.Model = 0; }
             m.build = false; m.keepParts = 0; m.status = ModelStatus.Retired; return null;
         }
         public Worker Founder => S.workers[0];
-        public bool FounderInOffice => Founder.station == 0;
+        public bool FounderInOffice => Founder.station == 0 && !S.founderResearch;
+        /// <summary>Days of design work done per day: the works itself, the founder when away from the shop floor, and the engineers.</summary>
+        public float DesignSpeed { get { float v = Founder.station == 0 ? 2 : 1; foreach (var w in S.workers) if (w.engineer) v += 0.4f + 0.2f * w.skill; return v; } }
 
         void Develop()
         {
             foreach (var m in S.models)
-                if (m.maker == 0 && m.status == ModelStatus.Developing && (m.devLeft -= FounderInOffice ? 2 : 1) <= 0)
+                if (m.maker == 0 && m.status == ModelStatus.Developing && (m.devLeft -= DesignSpeed) <= 0)
                 {
                     m.status = ModelStatus.Ready; m.devLeft = 0; m.build = true; m.record = 0.5f * S.reputation / 100 + 0.5f * Rate(m).Reliability;
-                    Notice?.Invoke($"The {m.name} is ready for production. Buy its parts under Supplies");
+                    Line.Lines.ForEach(l => { if (l.Model == 0 && l.Next == 0) AssignModel(l, m); });
+                    var at = Line.Lines.Find(l => l.Model == m.id); Send("ready", "", "The drawing office", $"The {m.name} is ready", $"The drawings of the {m.name} are approved. " + (at != null ? $"{at.Name} will build it as soon as its parts are in the stores." : "No line builds it yet: choose one in the factory. A line that now builds something else must be retooled."), at != null ? "Supplies" : "Factory", false, true);
                 }
         }
 
@@ -219,16 +232,16 @@ namespace CarForge.Core
         public string BuySets(CarModel m, int sets)
         {
             float cost = SetPrice(m, sets); if (S.cash < cost) return $"{sets} set{(sets > 1 ? "s" : "")} of parts cost ${cost:N0}";
-            for (int i = 0; i < Catalog.SlotCount; i++) Order(PartKey(m.design, m.grades, i), sets, PurchaseFactor(sets));
+            foreach (var k in Keys(m.design, m.grades)) Order(k, sets, PurchaseFactor(sets));
             return null;
         }
         void Order(string key, int count, float factor)
         {
             double cost = PartPrice(key) * factor * count; S.cash -= cost; Book.cashParts -= cost;
-            S.orders.Add(new PartOrder { key = key, count = count, value = cost, due = S.day + 2 });
+            S.orders.Add(new PartOrder { key = key, count = count, value = cost, due = S.day + Home.delivery });
         }
         /// <summary>Cars that can still be completed from the parts in store.</summary>
-        public int SetsInStore(CarModel m, bool withOrders = false) { int n = int.MaxValue; for (int i = 0; i < Catalog.SlotCount; i++) { var k = PartKey(m.design, m.grades, i); n = Math.Min(n, InStock(k) + (withOrders ? OnOrder(k) : 0)); } return n; }
+        public int SetsInStore(CarModel m, bool withOrders = false) { int n = int.MaxValue; foreach (var k in Keys(m.design, m.grades)) { n = Math.Min(n, InStock(k) + (withOrders ? OnOrder(k) : 0)); } return n; }
         /// <summary>Sells parts back to the trade at 60 % of what they cost.</summary>
         public double SellSpare(string key) { var p = Stock(key); if (p == null || p.count == 0) return 0; double got = p.value * 0.6; S.cash += got; Book.cashParts += got; Book.losses += p.value - got; S.parts.Remove(p); return got; }
 
@@ -236,7 +249,7 @@ namespace CarForge.Core
         void AutoOrder()
         {
             var want = new Dictionary<string, int>();
-            foreach (var m in S.models) if (m.maker == 0 && m.build && m.status == ModelStatus.Ready && m.keepParts > 0) for (int i = 0; i < Catalog.SlotCount; i++) { var k = PartKey(m.design, m.grades, i); want.TryGetValue(k, out int n); want[k] = n + m.keepParts; }
+            foreach (var m in S.models) if (m.maker == 0 && Builds(m) && m.status == ModelStatus.Ready && m.keepParts > 0) foreach (var k in Keys(m.design, m.grades)) { want.TryGetValue(k, out int n); want[k] = n + m.keepParts; }
             if (want.Count == 0) return;
             double total = 0; var list = new List<(string key, int n)>();
             foreach (var w in want) { int n = w.Value - InStock(w.Key) - OnOrder(w.Key); if (n > 0) { list.Add((w.Key, n)); total += PartPrice(w.Key) * PurchaseFactor(1) * n; } }
@@ -247,24 +260,25 @@ namespace CarForge.Core
 
         // ================================================================ premises, equipment and people
 
-        public string BuyStation(StationDef d, int x, int z, int dir, out Station station)
+        /// <summary>Builds a station on the route place nearest to a cell, or a doorway in the nearest outer wall.</summary>
+        public string BuyStation(StationDef d, int x, int z, out Station station)
         {
-            station = null; var why = Line.PlacementProblem(x, z); if (why != null) return why;
+            station = null; bool door = d.Out < 0; ProductionLine line = null; int at = 0; string why; if (door) why = Line.DoorSpot(x, z, out _, out _, out _); else Line.Snap(d, x, z, null, out line, out at, out why); if (why != null) return why;
             if (S.cash < d.cost) return $"{d.name} costs ${d.cost}";
-            station = Line.Place(d, x, z, dir, 0); station.Value = d.cost; S.cash -= d.cost; Book.cashEquipment -= d.cost; RefreshCrew(); return null;
+            station = door ? Line.PlaceDoor(d, x, z) : Line.PlaceOn(d, line, at); if (!door) FitOut(station); station.Value = d.cost; S.cash -= d.cost; Book.cashEquipment -= d.cost; RefreshCrew(); return null;
         }
         public float ResaleValue(Station s) => (float)Math.Floor(s.Value * 0.6f);
         public void SellStation(Station s)
         {
             float got = ResaleValue(s); S.cash += got; Book.cashEquipment += got; Book.losses += s.Value - got;
             foreach (var w in S.workers) if (w.station == s.Id) w.station = 0;
-            Line.Remove(s); RefreshCrew();
+            Line.TakeOut(s); RefreshCrew();
         }
         public string Expand()
         {
             if (S.hall + 1 >= Data.halls.Length) return "These are the largest premises available";
             var h = Data.halls[S.hall + 1]; if (S.cash < h.cost) return $"Moving to the {h.name.ToLowerInvariant()} costs ${h.cost:N0}";
-            S.cash -= h.cost; Book.cashPremises -= h.cost; S.premises += h.cost; S.hall++; S.guideExpanded = 1; Line.Resize(h.width, h.depth);
+            S.cash -= h.cost; Book.cashPremises -= h.cost; S.premises += h.cost; S.hall++; S.guideExpanded = 1; Line.Grow(h.width, h.depth);
             Publish("company", $"{S.company} takes larger premises", $"The firm has moved from a {Data.halls[S.hall - 1].name.ToLowerInvariant()} to a {h.name.ToLowerInvariant()}. Neighbours report that the hammering now starts earlier.", null, false);
             return null;
         }
@@ -274,6 +288,7 @@ namespace CarForge.Core
         public static bool NeedsCrew(StationDef d) => d.work.Length > 0;
         public string Assign(Worker w, Station s)
         {
+            if (w.engineer && s != null) return "Engineers work in the drawing office";
             if (s != null) { if (!NeedsCrew(s.Def)) return $"{s.Def.name} need no staff"; if (w.station != s.Id && CrewOf(s).Count >= FactorySim.MaxCrew) return "Three people is all that fit around one car"; }
             w.station = s?.Id ?? 0; RefreshCrew(); return null;
         }
@@ -292,36 +307,24 @@ namespace CarForge.Core
         }
         void RefreshApplicants()
         {
-            S.applicants.Clear();
-            for (int i = 0; i < 4; i++)
+            S.applicants.Clear(); RefreshEngineers();
+            for (int i = 0; i < Home.applicants; i++)
             {
                 string name; int guard = 0; do name = Data.people[Rnd(Data.people.Length)]; while (++guard < 40 && (S.workers.Exists(w => w.name == name) || S.applicants.Exists(w => w.name == name)));
-                float skill = 0.35f + 0.5f * Rnd(); S.applicants.Add(new Worker { name = name, skill = skill, wage = (int)Math.Round((34 + skill * 34 + Rnd() * 6) / 2) * 2 });
+                float skill = Clamp(0.35f + Home.skill + 0.5f * Rnd(), 0.2f, 0.95f); S.applicants.Add(new Worker { name = name, skill = skill, wage = (int)Math.Round((34 + skill * 34 + Rnd() * 6) * Home.wages / 2) * 2 });
             }
         }
-        public PaceDef Pace => Data.paces[S.pace];
+        public PaceDef PaceOf(Station s) => Data.paces[s.Line?.Pace ?? S.pace];
         public static float SkillSpeed(float skill) => 0.7f + 0.3f * skill;
-        public float CrewRate(List<Worker> crew) { if (crew.Count == 0) return 0; float k = 0; foreach (var w in crew) k += SkillSpeed(w.skill); return k / crew.Count * (1 + 0.6f * (crew.Count - 1)) * Pace.speed; }
-        public void SetPace(int p) { S.pace = p; RefreshCrew(); }
-        public void RefreshCrew() { foreach (var s in Line.Stations) { var c = CrewOf(s); s.Crew = c.Count; s.Rate = NeedsCrew(s.Def) ? CrewRate(c) : 1; } }
+        public float CrewRate(List<Worker> crew, Station s) { if (crew.Count == 0) return 0; float k = 0; foreach (var w in crew) k += SkillSpeed(w.skill); return k / crew.Count * (1 + 0.6f * (crew.Count - 1)) * PaceOf(s).speed * MethodSpeed(s.Def); }
+        /// <summary>Sets the pace of one line, or of the whole works.</summary>
+        public void SetPace(int p, ProductionLine line = null) { if (line != null) line.Pace = p; else { S.pace = p; foreach (var l in Line.Lines) l.Pace = p; } RefreshCrew(); }
+        public void RefreshCrew() { foreach (var s in Line.Stations) { var c = CrewOf(s); s.Crew = c.Count; s.Rate = NeedsCrew(s.Def) ? CrewRate(c, s) : 1; } }
 
         // ================================================================ production
 
         public int OwnStock(CarModel m) { int n = 0; foreach (var c in S.yard) if (c.model == m.id) n++; return n; }
         public int InWork(CarModel m) { int n = 0; foreach (var s in Line.Stations) if (s.Unit?.Model == m.id) n++; foreach (var r in Line.Routes) foreach (var u in r.Units) if (u.Model == m.id) n++; return n; }
-
-        /// <summary>The model to start next: the one furthest below its stock limit whose frame is in store.</summary>
-        CarModel NextModel(out bool ordered)
-        {
-            CarModel best = null; float low = 1; ordered = false;
-            foreach (var m in S.models)
-            {
-                if (m.maker != 0 || !m.build || m.status != ModelStatus.Ready || m.stockLimit <= 0) continue;
-                float fill = (OwnStock(m) + InWork(m)) / (float)m.stockLimit; if (fill >= 1) continue;
-                ordered = true; if (InStock(PartKey(m.design, m.grades, 0)) > 0 && fill < low) { low = fill; best = m; }
-            }
-            return best;
-        }
 
         public string CurrentOp(Station s) => s.Def.work.Length == 0 ? null : s.Def.work[OpIndex(s.Def, s.Progress, out _)];
         /// <summary>Operation at a point of the cycle, and how far that operation itself has come.</summary>
@@ -332,40 +335,52 @@ namespace CarForge.Core
             part = 0; return 0;
         }
 
+        /// <summary>Whether a station may work now, without changing anything.</summary>
+        StationStatus Peek(Station s)
+        {
+            if (!NeedsCrew(s.Def)) return StationStatus.Working; var line = s.Line; if (line == null) return StationStatus.NotConnected;
+            if (s.Setup > 0) return s.Crew == 0 ? StationStatus.NoWorker : StationStatus.Retooling; if (line.Paused) return StationStatus.Paused; if (s.Crew == 0) return StationStatus.NoWorker;
+            if (s.Unit == null) return s.Def.In >= 0 || !s.Free ? StationStatus.Working : MayStart(line); if (s.Progress >= 1) return StationStatus.Working;
+            int op = Array.IndexOf(Ops, CurrentOp(s)); if ((s.Unit.Fitted & 1 << op) != 0) return StationStatus.Working;
+            foreach (var k in OpKeys(Model(s.Unit.Model), op)) if (InStock(k) == 0) return StationStatus.NoParts; return StationStatus.Working;
+        }
+
+        /// <summary>Whether a line may start another car of its model.</summary>
+        StationStatus MayStart(ProductionLine line)
+        {
+            if (!line.Sound) return StationStatus.NotConnected; if (line.Next != 0 || line.Retooling) return StationStatus.Retooling; var m = Model(line.Model); if (m == null || m.status != ModelStatus.Ready || OwnStock(m) + InWork(m) >= m.stockLimit) return StationStatus.NoOrder;
+            foreach (var k in OpKeys(m, 0)) if (InStock(k) == 0) return StationStatus.NoParts; return StationStatus.Working;
+        }
+
         StationStatus Gate(Station s)
         {
-            if (!NeedsCrew(s.Def)) return StationStatus.Working;
-            if (s.Crew == 0) return StationStatus.NoWorker;
-            if (s.Unit == null)
-            {
-                if (s.Def.In >= 0 || !s.Free) return StationStatus.Working;
-                return NextModel(out bool ordered) != null ? StationStatus.Working : ordered ? StationStatus.NoParts : StationStatus.NoOrder;
-            }
-            if (s.Progress >= 1) return StationStatus.Working;
+            var st = Peek(s); if (st != StationStatus.Working || s.Unit == null || !NeedsCrew(s.Def) || s.Progress >= 1) return st;
             if (s.Progress <= 0 || s.Seconds <= 0) { var car = Model(s.Unit.Model); s.Seconds = StationSeconds(s.Def, car.design, car.grades); }
-            int op = Array.IndexOf(Ops, s.Def.work[OpIndex(s.Def, s.Progress, out _)]);
-            return (s.Unit.Fitted & 1 << op) != 0 || Fit(s.Unit, op) ? StationStatus.Working : StationStatus.NoParts;
+            int op = Array.IndexOf(Ops, CurrentOp(s)); if ((s.Unit.Fitted & 1 << op) == 0) Fit(s.Unit, op); return st;
         }
 
         /// <summary>Takes the parts for one operation from the stores into the car.</summary>
-        bool Fit(Unit u, int op)
+        void Fit(Unit u, int op)
         {
-            var m = Model(u.Model);
-            foreach (var slot in OpSlots[op]) if (InStock(PartKey(m.design, m.grades, (int)slot)) == 0) return false;
-            foreach (var slot in OpSlots[op]) { var p = Stock(PartKey(m.design, m.grades, (int)slot)); double each = p.value / p.count; p.value -= each; p.count--; if (p.count == 0) S.parts.Remove(p); u.Cost += (float)each; }
-            u.Fitted |= 1 << op; return true;
+            foreach (var k in OpKeys(Model(u.Model), op)) { var p = Stock(k); double each = p.value / p.count; p.value -= each; p.count--; if (p.count == 0) S.parts.Remove(p); u.Cost += (float)each; }
+            u.Fitted |= 1 << op;
+        }
+
+        /// <summary>A car that lost its place is taken apart: its parts return to the stores, the wages spent on it are gone.</summary>
+        void Dismantle(Unit u)
+        {
+            var m = Model(u.Model); if (m == null || u.Cost <= 0) return; var keys = new List<string>(); for (int op = 0; op < OpSlots.Length; op++) if ((u.Fitted & 1 << op) != 0) keys.AddRange(OpKeys(m, op));
+            double list = 0; foreach (var k in keys) list += PartPrice(k); foreach (var k in keys) { var p = Stock(k, true); p.count++; p.value += u.Cost * PartPrice(k) / list; }
         }
 
         /// <summary>Parts the station is waiting for, empty when none.</summary>
         public List<string> Missing(Station s)
         {
-            var l = new List<string>(); if (s.Status != StationStatus.NoParts) return l;
-            if (s.Unit == null) { foreach (var m in Own) if (m.build && m.status == ModelStatus.Ready && InStock(PartKey(m.design, m.grades, 0)) == 0) l.Add(PartKey(m.design, m.grades, 0)); return l; }
-            var car = Model(s.Unit.Model); foreach (var slot in OpSlots[Array.IndexOf(Ops, CurrentOp(s))]) { var k = PartKey(car.design, car.grades, (int)slot); if (InStock(k) == 0) l.Add(k); }
-            return l;
+            var l = new List<string>(); if (s.Status != StationStatus.NoParts) return l; var m = s.Unit != null ? Model(s.Unit.Model) : s.Line == null ? null : Model(s.Line.Model); if (m == null) return l;
+            foreach (var k in OpKeys(m, s.Unit == null ? 0 : Array.IndexOf(Ops, CurrentOp(s)))) if (InStock(k) == 0) l.Add(k); return l;
         }
 
-        Unit NewUnit(Station s) { var m = NextModel(out _); return m == null ? null : new Unit { Model = m.id, Design = m.design }; }
+        Unit NewUnit(Station s) { var m = Model(s.Line.Model); s.Line.Started++; return new Unit { Model = m.id, Line = s.Line.Id, Design = m.design }; }
 
         void Worked(Station s)
         {
@@ -388,23 +403,23 @@ namespace CarForge.Core
                     continue;
                 }
                 float faults = 0; foreach (var slot in OpSlots[Array.IndexOf(Ops, op)]) faults += Data.grades[m.grades[GradeGroup(slot)]].faults / OpSlots[Array.IndexOf(Ops, op)].Length;
-                if (Rnd() < FaultChance(s.Def, skill) * faults) u.Defects++;
+                if (Rnd() < FaultChance(s, skill) * faults) u.Defects++;
             }
         }
         /// <summary>Chance that one operation leaves a fault behind.</summary>
-        public float FaultChance(StationDef d, float skill) => 0.085f * (1.9f - 1.35f * skill) * d.care * Pace.faults;
+        public float FaultChance(Station s, float skill) => 0.085f * (1.9f - 1.35f * skill) * s.Def.care * PaceOf(s).faults * MethodFaults;
 
         void Delivered(Unit u)
         {
             var m = Model(u.Model); S.yard.Add(new StockCar { model = u.Model, day = S.day, defects = u.Defects, cost = u.Cost, labour = u.Labour });
-            m.built++; m.builtMonth++; S.totalBuilt++; Book.built++;
+            m.built++; m.builtMonth++; S.totalBuilt++; Book.built++; var line = Line.LineById(u.Line); if (line != null) { line.Built++; line.BuiltMonth++; }
             if (m.launched < 0) Launch(m);
         }
 
         void Launch(CarModel m)
         {
             m.launched = S.day; bool first = S.totalBuilt == 1; var r = Rate(m);
-            S.awareness = Math.Min(1, S.awareness + (first ? 0.10f : 0.03f));
+            foreach (var o in S.outlets) if (o.maker == 0) Know(o.city, 0, first ? 0.10f : 0.03f);
             if (first) Publish("launch", $"New motor car from {S.company}", $"{S.founder} has driven the first {m.name} out of a rented garage. The makers claim {r.Mph} miles an hour and ask ${m.price:N0}. This newspaper wishes them dry roads.", m, true);
             else Publish("launch", $"{S.company} shows the {m.name}", $"{Praise(r)} The price is ${m.price:N0}.", m, S.day - S.lastMajorNews > 25);
         }

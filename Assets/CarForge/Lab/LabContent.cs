@@ -350,6 +350,14 @@ namespace CarForge.Lab
             return Forge.Render(items, Palette, View, Style, Layers.Solid);
         });
 
+        /// <summary>Planning overlay: where cars enter a station (an open frame) and where they leave it (a solid arrow head).</summary>
+        public PixelSprite Port(int dir, bool output) => Cache.Get($"port|{dir}|{output}|{LookKey}", () =>
+        {
+            var shapes = output ? new[] { "beam light a=-0.62,0.34,-0.42 to=0,0.34,0.42 s=0.26,0.03 mirror", "beam light a=-0.62,0.34,-0.42 to=0.62,0.34,-0.42 s=0.26,0.03", "beam light a=-0.30,0.34,-0.18 to=0.30,0.34,-0.18 s=0.26,0.03" } : new[] { "box light s=0.20,0.03,1.10 at=0.62,0.34,0 mirror", "box light s=1.44,0.03,0.20 at=0,0.34,0.46" };
+            var items = new List<DrawItem>(); foreach (var g in Meshes("port" + output, shapes)) items.Add(new DrawItem(g.Value, Matrix4x4.Rotate(Quaternion.Euler(0, dir * 90, 0)), 1));
+            return Forge.Render(items, Palette, View, Style, Layers.Solid);
+        });
+
         /// <summary>Planning overlay: the 2 m building grid.</summary>
         public PixelSprite Grid(int width, int depth) => Cache.Get($"grid|{width}x{depth}|{LookKey}", () =>
         {
@@ -387,7 +395,8 @@ namespace CarForge.Lab
         });
 
         /// <summary>Whole hall as one sprite, anchored at the grid origin. Only the walls away from the camera are drawn.</summary>
-        public PixelSprite Hall(int width, int depth, string floor = "concrete") => Cache.Get($"hall|{width}x{depth}|{floor}|{LookKey}", () =>
+        /// <param name="doors">Doorways as cells along the far wall (positive, cell + 1) and the right-hand wall (negative). Null for the lab's closed hall.</param>
+        public PixelSprite Hall(int width, int depth, string floor = "concrete", List<int> doors = null) => Cache.Get($"hall|{width}x{depth}|{floor}|{(doors == null ? "-" : string.Join(",", doors))}|{LookKey}", () =>
         {
             float w = width * 2, d = depth * 2;
             string seam = floor == "concrete" ? "joint" : "oak", b1 = floor == "wood" ? "wood" : floor, b2 = floor == "concrete" ? "concrete2" : floor == "wood" ? "crate" : floor;
@@ -399,21 +408,27 @@ namespace CarForge.Lab
             }
             void Wall(float length, float ox, float oz, bool alongX)
             {
+                const float half = 1.58f, high = 3.08f; var open = new List<float>(); if (doors != null) foreach (int k in doors) if (k > 0 == alongX) open.Add((Mathf.Abs(k) - 1) * 2 + 1); open.Sort();
+                bool Clear(float a, float r) { foreach (float o in open) if (Mathf.Abs(o - a) < r + half) return false; return true; }
                 string Size(float along, float h, float t) => alongX ? FormattableString.Invariant($"{along},{h},{t}") : FormattableString.Invariant($"{t},{h},{along}");
                 string At(float along, float y, float inward) => FormattableString.Invariant($"{ox + (alongX ? along : -inward)},{y},{oz + (alongX ? -inward : along)}");
-                s.Add($"box brick s={Size(length, 4.4f, 0.4f)} at={At(length / 2, 2.2f, -0.2f)}");
-                s.Add($"box brick2 s={Size(length, 0.9f, 0.08f)} at={At(length / 2, 0.45f, 0.02f)}");
+                float from = 0; for (int k = 0; k <= open.Count; k++)
+                {   // wall between doorways, and the piece above each doorway with a strip of yard outside
+                    float to = k < open.Count ? open[k] - half : length, run = to - from; if (run > 0.01f) { s.Add($"box brick s={Size(run, 4.4f, 0.4f)} at={At(from + run / 2, 2.2f, -0.2f)}"); s.Add($"box brick2 s={Size(run, 0.9f, 0.08f)} at={At(from + run / 2, 0.45f, 0.02f)}"); }
+                    if (k == open.Count) break; float c = open[k]; s.Add($"box brick s={Size(half * 2, 4.4f - high, 0.4f)} at={At(c, (4.4f + high) / 2, -0.2f)}"); s.Add($"box joint s={Size(5.2f, 0.08f, 6.4f)} at={At(c, -0.05f, -3.4f)}"); s.Add($"box concrete2 s={Size(3.6f, 0.08f, 6.2f)} at={At(c, -0.03f, -3.4f)}"); from = c + half;
+                }
                 s.Add($"box brick2 s={Size(length + 0.2f, 0.22f, 0.6f)} at={At(length / 2, 4.45f, -0.15f)}");
-                for (float a = 0; a <= length + 0.1f; a += 4) s.Add($"box brick2 s={Size(0.36f, 4.4f, 0.3f)} at={At(a, 2.2f, 0.05f)} b=0.04");
+                for (float a = 0; a <= length + 0.1f; a += 4) if (Clear(a, 0.2f)) s.Add($"box brick2 s={Size(0.36f, 4.4f, 0.3f)} at={At(a, 2.2f, 0.05f)} b=0.04");
                 for (float a = 2; a < length; a += 4)
                 {
+                    if (!Clear(a, 1.35f)) continue;
                     s.Add($"box trim s={Size(2.6f, 1.9f, 0.08f)} at={At(a, 2.75f, 0.02f)}");
                     for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j += 2)
                         s.Add($"box window s={Size(0.74f, 0.80f, 0.06f)} at={At(a + i * 0.82f, 2.75f + j * 0.44f, 0.05f)}");
                 }
             }
             Wall(w, 0, d, true);
-            if (View.Yaw > 1) Wall(d, w, 0, false);
+            if (View.Yaw > 1 || doors != null) Wall(d, w, 0, false);
             var items = new List<DrawItem>();
             foreach (var g in MeshKit.Build(s, Palette.Index, "hall")) items.Add(new DrawItem(g.Value, Matrix4x4.identity, 1));
             var sprite = Forge.Render(items, Palette, View, Style, Layers.Solid, 2);

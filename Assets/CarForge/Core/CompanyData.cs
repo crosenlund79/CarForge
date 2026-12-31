@@ -6,20 +6,38 @@ namespace CarForge.Core
     // ================================================================ content (game.json)
 
     /// <summary>Commercial and engineering facts of one vehicle module. Prices are for standard quality.</summary>
-    [Serializable] public class ComponentDef { public string id, tip; public int cost; public float weight, work = 1, hp, rated, reliability, comfort, finish, room; }
+    [Serializable] public class ComponentDef { public string id, tip; public int cost; public float weight, work = 1, hp, rated, reliability, comfort, finish, room, gear = 1; public string fit = "", name = ""; }
     [Serializable] public class GradeDef { public string name, tip; public float cost = 1, reliability, finish, comfort, work = 1, faults = 1; }
     [Serializable] public class TestDef { public string name, tip; public int days, cost; public float reliability; }
     [Serializable] public class PaceDef { public string name, tip; public float speed = 1, faults = 1; }
     [Serializable] public class HallDef { public string name, tip, floor; public int width, depth, cost, rent; public PropSpot[] dressing = Array.Empty<PropSpot>(); }
     [Serializable] public class SegmentDef { public string id, name, tip, icon; public float buyers, growth, budget, sense, want, reliability, performance, comfort, finish, room; }
-    [Serializable] public class RivalDef { public string id, name, motto, color, paint, paint2; public int cash, capacity, lean; public int[] grades; public string[] names, modules; }
+    [Serializable] public class RivalDef { public string id, name, motto, color, paint, paint2; public int cash, capacity, lean; public int[] grades; public string[] names, modules, techs = Array.Empty<string>(), territories = Array.Empty<string>(), secondModules = Array.Empty<string>(); public string home, secondPaint = "black"; }
+
+    /// <summary>A sales region round a city. Buyers, budgets and taste are relative to the ordinary buyer groups.</summary>
+    [Serializable]
+    public class CityDef
+    {
+        public string id, name, country, region, tip, market, industry, facts; public bool start; public float lat, lon;
+        public float[] buyers, budgets; public float growth = 1, reliability, performance, comfort, finish, room; // additions to every group's priorities
+        public float wages = 1, parts = 1, rent = 1, skill, duty, agency = 1; public int delivery = 2, applicants = 4; // duty applies to cars from other countries
+    }
+
+    /// <summary>Something the drawing office can find out. Unlocks parts, or improves how the company works.</summary>
+    [Serializable]
+    public class TechDef
+    {
+        public string id, name, tip, field, benefit; public int year, cost, days; public string[] needs = Array.Empty<string>(), parts = Array.Empty<string>(), ops = Array.Empty<string>();
+        public float faults = 1, speed = 1, setup = 1; public bool later; // later: belongs to an era the game does not reach yet
+    }
+    [Serializable] public class OutletLevel { public string name, tip; public int cost, upkeep, capacity; }
 
     [Serializable]
     public class GameData
     {
         public int startYear, startMonth, cash, ticksPerDay; public float moveSpeed;
         public ComponentDef[] components; public GradeDef[] grades; public TestDef[] tests; public PaceDef[] paces; public HallDef[] halls;
-        public SegmentDef[] segments; public RivalDef[] rivals; public string[] people;
+        public SegmentDef[] segments; public RivalDef[] rivals; public string[] people; public CityDef[] cities; public TechDef[] techs; public OutletLevel[] outlets; public int[] advertising;
     }
 
     // ================================================================ state (the save file)
@@ -38,10 +56,11 @@ namespace CarForge.Core
         public int built, sold, missed, claims; public float record = 0.5f; // record: how dependable the public believes it is
         public double revenue, partsSold, labourSold, warranty;
         public int soldMonth, soldLast, missedMonth, missedLast, builtMonth, builtLast;
-        public int recentClaims, campaignDay = -999; public bool scandal; public int milestone;
+        public int recentClaims, campaignDay = -999; public bool scandal; public int milestone, planned;
+        [NonSerialized] public bool Rated; [NonSerialized] public Ratings Ratings; // a released design never changes, so its rating is kept
     }
 
-    [Serializable] public class Worker { public int id, station; public string name; public float skill; public int wage; public bool founder; public int hired; }
+    [Serializable] public class Worker { public int id, station; public string name; public float skill; public int wage; public bool founder, engineer; public int hired; }
     [Serializable] public class PartStock { public string key; public int count; public double value; }
     [Serializable] public class PartOrder { public string key; public int count, due; public double value; }
     [Serializable] public class StockCar { public int model, day, defects; public float cost, labour; }
@@ -54,14 +73,14 @@ namespace CarForge.Core
     {
         public int month;
         // cash movements (positive = in)
-        public double cashSales, cashParts, cashWages, cashRent, cashWarranty, cashEquipment, cashPremises, cashDevelopment, cashInterest, cashLoan;
+        public double cashSales, cashParts, cashWages, cashRent, cashWarranty, cashEquipment, cashPremises, cashDevelopment, cashInterest, cashLoan, cashResearch, cashRetooling, cashSelling, cashFreight;
         // costs that only affect profit
         public double partsUsed, depreciation, losses;
         public double endCash, endParts, endWork, endCars, endFixed, endLoan, startEquity;
         public int built, sold; public bool closed;
-        public double CashChange => cashSales + cashParts + cashWages + cashRent + cashWarranty + cashEquipment + cashPremises + cashDevelopment + cashInterest + cashLoan;
+        public double CashChange => cashSales + cashParts + cashWages + cashRent + cashWarranty + cashEquipment + cashPremises + cashDevelopment + cashInterest + cashLoan + cashResearch + cashRetooling + cashSelling + cashFreight;
         /// <summary>Sales less the parts in the cars sold and the running costs. Buying equipment is not a cost; its wear is.</summary>
-        public double Profit => cashSales - partsUsed + cashWages + cashRent + cashWarranty + cashDevelopment + cashInterest - depreciation - losses;
+        public double Profit => cashSales - partsUsed + cashWages + cashRent + cashWarranty + cashDevelopment + cashInterest + cashResearch + cashRetooling + cashSelling + cashFreight - depreciation - losses;
         public double Equity => endCash + endParts + endWork + endCars + endFixed - endLoan;
     }
 
@@ -72,17 +91,29 @@ namespace CarForge.Core
         public VehicleDefinition car; public bool hasCar;
     }
 
+    /// <summary>What the public of one region knows, and the buyers waiting to choose.</summary>
+    [Serializable] public class MarketState { public string city = ""; public float[] aware = Array.Empty<float>(), queue = Array.Empty<float>(); }
+
+    /// <summary>A maker's sales office in a region. The home office sells from the works gate and has no limit.</summary>
+    [Serializable] public class Outlet { public int maker, level, opens, closedMonths, marketing, soldMonth, soldLast, sold, missedMonth, missedLast; public string city = ""; public bool home; public double revenueMonth, revenueLast, costMonth, costLast; }
+
+    [Serializable] public class TechProgress { public string id = ""; public float days; }
+
+    /// <summary>An internal message. Ongoing problems keep one memo that is closed when the problem ends.</summary>
+    [Serializable] public class Memo { public int id, day, solved = -1, line, station; public string kind = "", key = "", from = "", subject = "", body = "", page = ""; public bool read, urgent, typed, ongoing; }
+    [Serializable] public class Watch { public string key = ""; public int since, seen; }
+
     [Serializable]
     public class RivalState
     {
         public int def; public double cash; public float capacity, progress, reputation = 50, awareness = 0.6f; public bool closed; public int closedDay;
-        public int nameIndex, lastLaunch, badMonths, planned; public double profitMonth, profitLast; public int soldMonth, soldLast; public string plan = "";
+        public int nameIndex, lastLaunch, lastMove, badMonths, planned; public List<string> techs = new List<string>(); public double profitMonth, profitLast; public int soldMonth, soldLast; public string plan = "";
     }
 
     [Serializable]
     public class CompanyState
     {
-        public int version = 1; public string company = "", founder = ""; public ulong rng = 1;
+        public int version = 1; public string home = "", company = "", founder = ""; public ulong rng = 1;
         public int day, tick; public double cash, loan, premises; public int hall, pace = 1;
         public float reputation = 45, awareness = 0.2f; public int overdraftDays; public bool bankrupt;
         public int nextId = 1, nextModel = 1; public float supplier = 1; // parts price level
@@ -93,6 +124,9 @@ namespace CarForge.Core
         public List<StockCar> yard = new List<StockCar>(); public List<FieldEvent> field = new List<FieldEvent>();
         public List<MonthBook> books = new List<MonthBook>(); public List<NewsItem> news = new List<NewsItem>();
         public List<RivalState> rivals = new List<RivalState>(); public List<float> segmentQueue = new List<float>();
+        public List<MarketState> markets = new List<MarketState>(); public List<Outlet> outlets = new List<Outlet>();
+        public List<string> techs = new List<string>(); public List<TechProgress> progress = new List<TechProgress>(); public string project = ""; public bool founderResearch; public List<Worker> engineers = new List<Worker>(); // engineers looking for a post
+        public List<Memo> memos = new List<Memo>(); public List<Watch> watches = new List<Watch>(); public int guideSeen;
         public LineSave line; public int lastMajorNews = -99, totalSold, totalBuilt; public bool guideDone; public int guideHired, guideExpanded;
     }
 

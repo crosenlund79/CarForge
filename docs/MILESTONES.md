@@ -14,7 +14,7 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 - Build required: yes (Win64)
 
 ### M002 - Markets & Innovation
-- Status: In progress (approved by the owner 2026-12-31). Branch `m002-markets-innovation`, based on `8d1f57a`
+- Status: Delivered 2026-12-31, awaiting the owner's playtest. Branch `m002-markets-innovation`, based on `8d1f57a`
 - Target version: set when the owner approves a release
 - Playtest findings from M001 that shaped the scope:
   - Building a line station by station and connecting them afterwards is awkward; construction should start from the route.
@@ -33,7 +33,7 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
   6. Research and development with founder and engineers; unlocks usable parts and manufacturing methods.
   7. Integration, balance, save and load, M001 saves preserved.
 - Out of scope (stays in the GDD): full historical campaign, modern machinery and automation, own engine manufacture, hybrid and electric cars, simulated offices, trade regulations in detail, accident investigations and recalls.
-- Acceptance (owner tests): checklist in the M002 handover
+- Acceptance (owner tests): checklist in [M002_MARKETS_AND_INNOVATION.md](M002_MARKETS_AND_INNOVATION.md#playtest-checklist)
 - Build required: yes (Win64), shared as a draft GitHub prerelease with screenshots
 
 <!-- Template - copy above this comment when a milestone is approved:

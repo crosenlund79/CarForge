@@ -4,6 +4,8 @@ using System.IO;
 using CarForge.Core;
 using CarForge.Lab;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace CarForge.Game
 {
@@ -26,33 +28,72 @@ namespace CarForge.Game
 
         IEnumerator Start()
         {
-            dir = Arg; Directory.CreateDirectory(dir); App.SaveFolder = Path.Combine(dir, "saves");
+            dir = Arg; Directory.CreateDirectory(dir); App.SaveFolder = Path.Combine(dir, "saves"); Directory.CreateDirectory(App.SaveFolder);
             Application.logMessageReceived += (m, s, t) => { if (t != LogType.Log) { errors++; Note($"{t} after {step}: {m}\n{s}"); } };
-            QualitySettings.vSyncCount = 0; Application.targetFrameRate = 120; yield return Wait(20); yield return Shot("01_menu");
-            App.StartNew("Hartwell Motor Co.", "Alex Hartwell", 11); yield return Shot("02_company_start"); yield return Page_(Page.Factory, "03_garage_live"); App.Floor.SetPlanning(true); yield return Shot("04_garage_planning"); App.Floor.SetPlanning(false);
-            yield return Page_(Page.Design, "05_design"); var cat = App.Content.Catalog;
-            for (int i = 1; i < cat.Data.presets.Length; i++) { App.Design.Use(cat.FromPreset(cat.Data.presets[i]), null, cat.Data.presets[i].name); yield return Shot("06_car_" + i); }
+            QualitySettings.vSyncCount = 0; Application.targetFrameRate = 120; InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; mouse = InputSystem.AddDevice<Mouse>("PilotMouse"); yield return Wait(20); yield return Shot("01_menu");
+            App.NewCompany(); yield return Shot("02_choose_city_detroit"); App.Founding.Pick("copenhagen", App.Data); yield return Shot("03_choose_city_copenhagen"); App.CloseDialog();
+            foreach (var c in App.Data.cities) if (c.start) { App.StartNew("Trial", "Trial", 3, c.id); Check($"a company starts in {c.name}", S.home == c.id && Sim.Line.Lines.Count == 1 && Sim.Line.Lines[0].Sound && Sim.OutletOf(0, c) != null); }
 
-            double start = Sim.Equity; Check("release", Sim.Release(cat.FromPreset(cat.Data.presets[0]), new[] { 1, 1, 1 }, 1, 600, out var car) == null); Days(9); Check("ready for production", car.status == ModelStatus.Ready);
-            Check("buy parts", Sim.BuySets(car, 2) == null); yield return Page_(Page.Supplies, "07_supplies"); App.Go(Page.Factory);
-            foreach (float p in new[] { 0.1f, 0.3f, 0.5f, 0.7f, 0.9f }) { int guard = 0; var bay = Sim.Line.Stations[0]; while ((bay.Unit == null || bay.Progress < p) && guard++ < 6000) Sim.Line.Tick(); yield return Shot($"08_craft_{p * 100:00}"); }
-            int g2 = 0; while (S.totalBuilt == 0 && g2++ < 20000) Sim.Line.Tick(); yield return Wait(90); Check("newspaper shows the first car", App.Paper.Open); yield return Shot("09_newspaper"); App.Paper.Close();
-            car.keepParts = 1; g2 = 0; while (S.totalSold == 0 && g2++ < 40000) Sim.Line.Tick(); Note($"first sale on day {S.day}"); yield return Page_(Page.People, "10_people_first"); Sim.Hire(S.applicants[0]); Sim.Assign(Sim.Founder, null);
-            g2 = 0; while (S.cash < 2300 && g2++ < 14) { Days(30); App.Paper.Clear(); } Check($"workshop bought in month {Sim.Month}", Sim.Expand() == null); App.Floor.Fit(); g2 = 0; while (S.cash < 2500 && g2++ < 20) { Days(30); App.Paper.Clear(); }
-            Line3(); car.keepParts = 3; car.stockLimit = 8; while (S.workers.Count < 5 && S.applicants.Count > 0) Sim.Hire(S.applicants[0]); Days(50); App.Paper.Clear(); App.Paused = true;
-            yield return Page_(Page.Factory, "11_workshop_live"); App.Floor.SetPlanning(true); yield return Shot("12_workshop_planning"); App.Floor.Select(Sim.Line.Stations[2]); yield return Shot("13_planning_detail");
+            App.StartNew("Hartwell Motor Co.", "Alex Hartwell", 11, "detroit"); double start = Sim.Equity; yield return Wait(40); yield return Shot("04_company_start"); yield return Page_(Page.Factory, "05_garage_live"); App.Floor.SetPlanning(true); App.Floor.Select(Sim.Line.Lines[0]); yield return Shot("06_garage_planning");
+            yield return Page_(Page.Design, "07_design"); var cat = App.Content.Catalog; for (int i = 1; i < cat.Data.presets.Length; i++) { App.Design.Use(cat.FromPreset(cat.Data.presets[i]), null, cat.Data.presets[i].name); yield return Shot("08_car_" + i); }
+
+            Check("release", Sim.Release(cat.FromPreset(cat.Data.presets[0]), new[] { 1, 1, 1 }, 1, 600, out var car) == null); Days(12); Check("ready for production", car.status == ModelStatus.Ready); var first = Sim.Line.Lines[0]; if (first.Model != car.id) Check("model assigned", Sim.AssignModel(first, car) == null);
+            Check("buy parts", Sim.BuySets(car, 2) == null); yield return Page_(Page.Supplies, "09_supplies"); App.Go(Page.Factory); App.Floor.SetPlanning(false); int guard = 0; while (S.totalBuilt == 0 && guard++ < 20000) Sim.Line.Tick(); yield return Wait(90); Check("newspaper shows the first car", App.Paper.Open); yield return Shot("10_newspaper"); App.Paper.Close();
+            car.keepParts = 1; guard = 0; while (S.totalSold == 0 && guard++ < 40000) Sim.Line.Tick(); Note($"first sale on day {S.day}"); Sim.Hire(S.applicants[0]); Sim.FounderTo(true); var research = Sim.Data.techs[0]; foreach (var t in Sim.Data.techs) if (Sim.ResearchProblem(t) == null) { research = t; break; } Check("research begins", Sim.StartResearch(research) == null); Days(6); Check("research moves on", Sim.DoneDays(research) > 0); yield return Page_(Page.Research, "11_research_first"); Sim.FounderTo(false);
+            guard = 0; while (S.cash < 2300 && guard++ < 14) { Days(30); App.Paper.Clear(); } Check($"workshop bought in month {Sim.Month}", Sim.Expand() == null); App.Floor.Fit(); guard = 0; while (S.cash < 3400 && guard++ < 20) { Days(30); App.Paper.Clear(); }
+
+            // the second line is drawn with the mouse, exactly as a player does it, while the clock stands still
+            App.Paused = true; App.Memos.Clear(); App.Go(Page.Factory); App.Floor.SetPlanning(true); yield return Wait(10); int day = S.day; int width = Sim.Line.Width, row = Row(); Check($"room for a second route in row {row}", row > 0); App.Floor.StartRoute(); yield return Point(1, row); yield return Shot("12_route_begin"); yield return Click(1, row);
+            yield return Point(width - 5, row); yield return Shot("13_route_drawing"); yield return Click(width - 5, row); Check("the first stretch is laid", Sim.Line.Lines.Count == 2 && Sim.Line.Lines[1].Cells.Count == width - 5); yield return Point(width, row); yield return Shot("14_route_doorway"); yield return Click(width, row);
+            var line = Sim.Line.Lines[1]; Check("the route ends at a new doorway", line.Door != null && line.Cells.Count == width - 1); yield return Point(5, row + (row > 5 ? -4 : 4)); yield return Shot("15_route_issues"); Check("a route without stations is reported", !line.Sound);
+            string[] shops = { "prep", "assembly", "finish" }; for (int i = 0; i < 3; i++) { yield return Press(Sim.StationDef(shops[i]).name); yield return Point(3 + i * 3, row); if (i == 1) yield return Shot("16_station_preview"); yield return Click(3 + i * 3, row); Check($"{shops[i]} stands on the route", Sim.Line.StationsOf(line).Count == i + 1); }
+            yield return Point(1, 1); Check("line complete without time passing", line.Sound && S.day == day); yield return Shot("17_line_complete");
+
+            var better = cat.FromPreset(cat.Data.presets[1]); better.name = cat.Data.presets[1].name; Sim.S.cash += 3000; Sim.Book.cashLoan += 3000; S.loan += 3000; Check("second model released", Sim.Release(better, new[] { 1, 1, 1 }, 1, 900, out var second) == null); guard = 0; while (second.status != ModelStatus.Ready && guard++ < 60) Days(1); App.Paper.Clear(); if (line.Model == 0) Sim.AssignModel(line, car); if (first.Model != car.id) Sim.AssignModel(first, car);
+            foreach (var s in Sim.Line.StationsOf(line)) { if (S.applicants.Count == 0) Days(30); if (S.applicants.Count > 0) { var w = S.applicants[0]; Sim.Hire(w); Sim.Assign(w, s); } } car.keepParts = 4; car.stockLimit = 12; second.keepParts = 4; second.stockLimit = 8; Days(25); App.Paper.Clear();
+            App.Go(Page.Factory); App.Floor.SetPlanning(false); App.Floor.Fit(); App.Memos.Clear(); yield return Shot("18_two_lines_live"); App.Floor.Select(line); App.Floor.ChooseModel(line, second); yield return Shot("19_assign_model"); var plan = Sim.PlanRetooling(line, second); Note($"retooling: {plan.Steps.Count} stations, {plan.Days:0.0} days, {plan.Cost} dollars, {plan.Cars} cars to finish"); App.CloseDialog();
+            Check("change ordered", line.Model == second.id || Sim.AssignModel(line, second) == null); guard = 0; while (!line.Retooling && line.Model != second.id && guard++ < 40) Days(1); Days(1); App.Paper.Clear(); App.Go(Page.Factory); yield return Shot("20_retooling"); guard = 0; while (line.Retooling && guard++ < 80) Days(1); Check($"retooled after {guard + 1} days", line.Model == second.id && !line.Retooling); Days(20); App.Paper.Clear(); App.Memos.Clear(); App.Floor.Select(line); yield return Shot("21_two_models_live"); App.Floor.SetPlanning(true); yield return Shot("22_two_models_planning"); App.Floor.SetPlanning(false); guard = 0; while (!Sim.Line.Routes.Exists(r => FactorySim.IsDoor(r.To) && r.Units.Exists(u => u.S > r.Length - 5)) && guard++ < 20000) Sim.Line.Tick(); Check("a finished car drives to the doorway", guard < 20000); App.Floor.Select((Station)null); yield return Shot("22b_car_at_doorway"); guard = 0; while (!Sim.Line.Stations.Exists(s => FactorySim.IsDoor(s) && s.Unit != null) && guard++ < 2000) Sim.Line.Tick(); yield return Shot("22c_car_leaving");
+            Check("both lines build their own model", first.Model != line.Model && line.Built > 0);
+
+            // troubles: paused on purpose is silent, a missing person is reported once
+            Sim.PauseLine(line, true); int memos = S.memos.Count; Days(8); int about = 0; for (int i = memos; i < S.memos.Count; i++) if (S.memos[i].line == line.Id) about++; Check("a paused line sends no warnings", about == 0); Sim.PauseLine(line, false); var shop = Sim.Line.StationsOf(line)[1]; foreach (var w in Sim.CrewOf(shop).ToArray()) Sim.Assign(w, null); memos = S.memos.Count; Days(12); about = 0; Memo crew = null; for (int i = memos; i < S.memos.Count; i++) if (S.memos[i].kind == "crew") { about++; crew = S.memos[i]; } Check($"a missing person is reported once ({about})", about == 1); App.Paper.Clear(); yield return Wait(50); yield return Shot("23_memo_slip");
+            App.OpenInbox(crew); yield return Shot("24_inbox_handwritten"); var typed = S.memos.FindLast(x => x.typed); if (typed != null) { App.OpenInbox(typed); yield return Shot("25_inbox_typed"); } if (crew != null) { App.Follow(crew); yield return Wait(3); Check("the memo leads to the factory", App.Current == Page.Factory || App.Current == Page.People); } foreach (var w in S.workers) if (!w.founder && !w.engineer && w.station == 0) { Sim.Assign(w, shop); break; } Days(12); Check("the problem is settled", crew == null || crew.solved >= 0);
+
+            // expansion and research
+            S.cash += 9000; Sim.Book.cashLoan += 9000; S.loan += 9000; if (S.engineers.Count > 0) Check("engineer engaged", Sim.HireEngineer(S.engineers[0]) == null); Check("agency in New York", Sim.Invest(Sim.City("newyork")) == null); Sim.OutletOf(0, Sim.City("newyork"), true).marketing = 2; if (S.project == "") foreach (var t in Sim.Data.techs) if (Sim.ResearchProblem(t) == null) { Sim.StartResearch(t); break; } Days(120); App.Paper.Clear(); App.Memos.Clear();
+            var ny = Sim.OutletOf(0, Sim.City("newyork")); Check($"New York sells ({ny?.soldLast} last month)", ny != null && ny.soldLast + ny.soldMonth > 0); Check($"research completed ({S.techs.Count})", S.techs.Count > 0); foreach (var t in S.techs) foreach (var part in Sim.Tech(t).parts) Check($"{part} can be used", Sim.Access(part) == PartAccess.Available); yield return Page_(Page.World, "26_world"); ((WorldPage)App.PageOf(Page.World)).Show("newyork"); yield return Shot("27_world_new_york"); ((WorldPage)App.PageOf(Page.World)).Show("paris"); yield return Shot("28_world_paris"); yield return Page_(Page.Research, "29_research");
 
             // presentation must not touch the simulation, and a loaded company must continue identically
             string before = State(); App.Floor.SetPlanning(false); yield return Wait(5); App.Floor.SetPlanning(true); foreach (Page p in Enum.GetValues(typeof(Page))) if (p != Page.Menu) { App.Go(p); yield return Wait(3); } Check("views do not change the company", before == State());
-            App.Floor.SetPlanning(false); Check("save", App.Write("check")); string file = Path.Combine(App.SaveFolder, "check.json"); Days(100); string a = State(); Check("load", App.LoadFile(file)); Days(100); string b = State(); Check("loaded company continues identically", a == b); if (a != b) { File.WriteAllText(Path.Combine(dir, "a.json"), a); File.WriteAllText(Path.Combine(dir, "b.json"), b); } App.Paper.Clear(); car = Sim.Own[0];
-            double profit = 0; foreach (var m in S.books) profit += m.Profit; Check($"worth equals starting worth plus all profits (difference {Sim.CurrentBook().Equity - start - profit:0.00})", Math.Abs(Sim.Equity - start - profit) < 1);
-            Check($"cars built {S.totalBuilt} = sold {S.totalSold} + unsold {S.yard.Count}", S.totalBuilt == S.totalSold + S.yard.Count);
-
-            Sim.Release(cat.FromPreset(cat.Data.presets[3]), new[] { 1, 1, 1 }, 1, 2000, out _); Days(20); App.Paper.Clear(); yield return Page_(Page.Company, "14_company"); yield return Page_(Page.Supplies, "15_supplies"); yield return Page_(Page.People, "16_people"); yield return Page_(Page.Market, "17_market"); yield return Page_(Page.Finance, "18_finance"); yield return Page_(Page.News, "19_news");
-            yield return Page_(Page.Factory, "20_factory"); App.Paused = false; App.Speed = 8; Application.targetFrameRate = -1; float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount; while (Time.realtimeSinceStartup - t0 < 5) { App.Paper.Clear(); yield return null; } Note($"Live factory at 8x, no vsync: {(Time.frameCount - f0) / 5f:0} fps, {App.Content.Cache.Count} sprites cached");
-            yield return Clicks(); profit = 0; foreach (var m in S.books) profit += m.Profit; Check($"accounts still balance after pressing every button (difference {Sim.CurrentBook().Equity - start - profit:0.00})", Math.Abs(Sim.Equity - start - profit) < 1); Check("stock still balances", S.totalBuilt == S.totalSold + S.yard.Count);
-            LabApp.Leave = null; var game = App; App.OpenLab(); yield return Wait(40); var lab = FindAnyObjectByType<LabApp>(); Check("the lab opens from the menu", lab != null && LabApp.Leave != null); yield return Shot("21_lab"); LabApp.Leave(); yield return Wait(40); Check("the lab returns to the menu", App != null && App != game && App.Current == Page.Menu); yield return Shot("22_menu_again");
+            App.Floor.SetPlanning(false); Check("save", App.Write("check")); string file = Path.Combine(App.SaveFolder, "check.json"); Days(100); string a = State(); Check("load", App.LoadFile(file)); Days(100); string b = State(); Check("loaded company continues identically", a == b); if (a != b) { File.WriteAllText(Path.Combine(dir, "a.json"), a); File.WriteAllText(Path.Combine(dir, "b.json"), b); } App.Paper.Clear(); App.Memos.Clear();
+            double profit = 0; foreach (var m in S.books) profit += m.Profit; Check($"worth equals starting worth plus all profits (difference {Sim.Equity - start - profit:0.00})", Math.Abs(Sim.Equity - start - profit) < 1); Check($"cars built {S.totalBuilt} = sold {S.totalSold} + unsold {S.yard.Count}", S.totalBuilt == S.totalSold + S.yard.Count);
+            yield return Page_(Page.Company, "30_company"); yield return Page_(Page.Supplies, "31_supplies"); yield return Page_(Page.People, "32_people"); yield return Page_(Page.Market, "33_market"); yield return Page_(Page.Finance, "34_finance"); yield return Page_(Page.News, "35_news");
+            yield return Page_(Page.Factory, "36_factory"); App.Paused = false; App.Speed = 8; Application.targetFrameRate = -1; float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount; while (Time.realtimeSinceStartup - t0 < 5) { App.Paper.Clear(); yield return null; } Note($"Live factory at 8x, no vsync: {(Time.frameCount - f0) / 5f:0} fps, {App.Content.Cache.Count} sprites cached");
+            yield return Clicks(); profit = 0; foreach (var m in S.books) profit += m.Profit; Check($"accounts still balance after pressing every button (difference {Sim.Equity - start - profit:0.00})", Math.Abs(Sim.Equity - start - profit) < 1); Check("stock still balances", S.totalBuilt == S.totalSold + S.yard.Count);
+            yield return OldSaves();
+            LabApp.Leave = null; var game = App; App.OpenLab(); yield return Wait(40); var lab = FindAnyObjectByType<LabApp>(); Check("the lab opens from the menu", lab != null && LabApp.Leave != null); yield return Shot("40_lab"); LabApp.Leave(); yield return Wait(40); Check("the lab returns to the menu", App != null && App != game && App.Current == Page.Menu); yield return Shot("41_menu_again");
             Note($"Warnings and errors: {errors}, failed checks: {failed}"); Application.Quit(errors + failed > 0 ? 1 : 0);
+        }
+
+        // ------------------------------------------------------------ a second mouse, so the real one is left alone
+
+        Mouse mouse; void Send(int x, int z, bool down) { var p = App.Stage.WorldToScreen(FloorPainter.At(x, z)); var s = new MouseState { position = p }; if (down) s = s.WithButton(MouseButton.Left); InputSystem.QueueStateEvent(mouse, s); }
+        IEnumerator Point(int x, int z) { Send(x, z, false); yield return Wait(3); }
+        IEnumerator Click(int x, int z) { Send(x, z, false); yield return Wait(2); Send(x, z, true); yield return Wait(2); Send(x, z, false); yield return Wait(3); }
+        IEnumerator Press(string tip) { foreach (var b in App.UiRoot.GetComponentsInChildren<UnityEngine.UI.Button>()) { var t = b.GetComponent<Tip>(); if (t != null && t.Text != null && t.Text().StartsWith($"<b>{tip}</b>")) { b.onClick.Invoke(); break; } } yield return Wait(2); }
+        /// <summary>A row with room for stations from wall to wall.</summary>
+        int Row() { for (int z = Sim.Line.Depth - 3; z > 1; z--) { bool free = true; for (int x = 0; x < Sim.Line.Width && free; x++) for (int d = -2; d <= 2; d++) if (Sim.Line.StationAt(x, z + d) != null || Sim.Line.LineAt(x, z + d, out _) != null) free = false; if (free && Sim.Line.DoorSpot(Sim.Line.Width, z, out _, out _, out int side) == null && side == 1) return z; } return -1; }
+
+        /// <summary>Loads companies saved by M001 when some were given with "-cfold folder". The original file must survive.</summary>
+        IEnumerator OldSaves()
+        {
+            var args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-cfold"); if (at < 0 || at + 1 >= args.Length) { Note("not run: no M001 saves were given"); yield break; } int n = 0;
+            foreach (var f in Directory.GetFiles(args[at + 1], "*.json"))
+            {
+                step = "old save " + Path.GetFileName(f); string name = "old" + ++n, path = Path.Combine(App.SaveFolder, name + ".json"), text = File.ReadAllText(f); File.Copy(f, path, true); var old = JsonUtility.FromJson<CompanyState>(text); Check($"{step} loads", App.LoadFile(path)); App.Paused = true; var doors = Sim.Line.Stations.FindAll(FactorySim.IsDoor);
+                Note($"        {S.company}: {S.workers.Count} people, {Sim.Line.Lines.Count} lines, {Sim.Line.Stations.Count - doors.Count} stations, {doors.Count} doorways, cash {old.cash:0} -> {S.cash:0}"); foreach (var l in Sim.Line.Lines) Note($"        {l.Name}: {(l.Sound ? "complete" : l.Issues[0].Text)}, model {Sim.Model(l.Model)?.name}");
+                double back = Sim.CurrentBook().cashEquipment - (old.books.Count > 0 ? old.books[old.books.Count - 1].cashEquipment : 0); Check($"      cash kept, stations refunded with {back:0}, sales and models kept", Math.Abs(old.cash + back - S.cash) < 1 && back >= 0 && old.totalSold == S.totalSold && old.models.Count <= S.models.Count); App.Go(Page.Factory); App.Floor.SetPlanning(true); App.Floor.Fit(); yield return Shot("38_old_save_" + n); Days(60); App.Paper.Clear(); App.Memos.Clear(); Check("      goes on for two months", !S.bankrupt || old.cash < 0); App.Write(name); string kept = Path.Combine(App.SaveFolder, name + "_M001.json"); Check("      the M001 file is kept unchanged", File.Exists(kept) && File.ReadAllText(kept) == text);
+            }
         }
 
         /// <summary>The company without what only records what was looked at. Money is compared to 12 digits, as text files round the 16th.</summary>
@@ -71,17 +112,9 @@ namespace CarForge.Game
                         if (b == null || !b.isActiveAndEnabled || !b.interactable) continue; var top = b.transform; while (top.parent != App.UiRoot) top = top.parent; if (top.name == "TopBar" || top.name == "Menu" || top.name == "Dialog") continue;
                         step = $"{p} {b.name} {b.GetComponentInChildren<UnityEngine.UI.Text>()?.text}".Replace("\n", " "); b.onClick.Invoke(); pressed++; if (App.Current != p) App.Go(p);
                     }
-                     yield return Wait(3); Days(9); App.Paper.Clear();
+                     yield return Wait(3); Days(9); App.Paper.Clear(); App.Memos.Clear(); App.CloseDialog();
                 }
             Note($"{pressed} buttons pressed");
-        }
-
-        /// <summary>Frame, assembly and paint shops in a row above the craft bay, leaving by the same doors.</summary>
-        void Line3()
-        {
-            var l = Sim.Line; var doors = l.Stations.Find(s => s.Def.id == "dispatch"); string p = Sim.BuyStation(Sim.StationDef("prep"), 2, 7, 1, out var a) ?? Sim.BuyStation(Sim.StationDef("assembly"), 6, 7, 1, out var b) ?? Sim.BuyStation(Sim.StationDef("finish"), 10, 7, 1, out var c); Check("three shops bought " + p, p == null); if (p != null) return;
-            a = l.Stations.Find(s => s.Def.id == "prep"); b = l.Stations.Find(s => s.Def.id == "assembly"); c = l.Stations.Find(s => s.Def.id == "finish"); l.Move(doors, 9, 2, 1);
-            Check("line connected", l.Connect(a, b) == null & l.Connect(b, c) == null & l.Connect(c, doors) == null); foreach (var w in S.workers) if (!w.founder) { Sim.Assign(w, a); break; }
         }
     }
 }

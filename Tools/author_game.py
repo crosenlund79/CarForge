@@ -19,7 +19,7 @@ def chassis(id,name,bay,maxr,wood,cost,weight,rated,comfort,tip,work):
     for z in (AX,zr):
         sh+=[f"cyl steel r=0.04 l=1.30 seg=8 at=0,0.34,{z:.2f} g=fit",f"cyl iron r=0.09 l=0.08 seg=10 at={TR-0.14:.2f},0.34,{z:.2f} mirror g=fit",f"box iron s=0.05,0.05,0.86 at=0.46,0.375,{z:.2f} b=0.02 mirror g=fit"]
     sh+=[f"lathe iron p=-0.10,0;-0.10,0.08;0,0.13;0.10,0.08;0.10,0 seg=10 at=0,0.34,{zr:.2f} g=fit",f"beam steel a=0.12,0.40,0.1 to=0.12,0.36,{zr+0.1:.2f} s=0.05 g=fit"]
-    M("Chassis",id,name,sh,cost,weight,work,tip,rated=rated,comfort=comfort,bay=bay,maxRadius=maxr,sockets=[S("axle.front",TR,0.34,AX),S("axle.rear",TR,0.34,zr),S("cowl.early"),S("tail.early",z=-bay)])
+    M("Chassis",id,name,sh,cost-22,weight,work,tip,rated=rated,comfort=comfort,bay=bay,maxRadius=maxr,sockets=[S("axle.front",TR,0.34,AX),S("axle.rear",TR,0.34,zr),S("cowl.early"),S("tail.early",z=-bay)])
 chassis("ch08l","Ash runabout frame",1.20,0.43,True,95,180,14,0.0,"Light and cheap. Made for small engines",0.9)
 chassis("ch08t","Touring frame",1.75,0.45,True,150,260,26,0.05,"Room for a second row of seats",1.0)
 chassis("ch08h","Pressed-steel frame",1.75,0.45,False,215,310,45,0.10,"Strong enough for the largest engines and rides better",1.1)
@@ -48,6 +48,8 @@ M("Cabin","cb08t","Open tourer",[floor]+boards+tub+bench(-0.34,0.80,0.14,1.24,0.
 M("Cabin","cb08c","Tourer with hood and screen",[floor]+boards+tub+bench(-0.34,0.80,0.14,1.24,0.05)+bench(-0.84,0.80,0.14,1.30,0.05)+wheelcol+["box canvas s=1.02,0.04,0.86 at=0,1.94,-0.55 b=0.015","box canvas s=1.02,0.56,0.02 at=0,1.66,-0.985","beam trim a=0.49,1.04,-0.94 to=0.49,1.92,-0.70 s=0.03 mirror","beam trim a=0.49,1.04,-0.90 to=0.49,1.92,-0.20 s=0.03 mirror","prism glass p=0.0,1.04;-0.02,1.52;-0.03,1.52;-0.01,1.04 w=0.88","beam brass a=-0.45,1.53,-0.025 to=0.45,1.53,-0.025 s=0.03","beam brass a=0.45,1.02,-0.005 to=0.45,1.54,-0.025 s=0.03 mirror"],170,165,1.3,"Weather protection for five",comfort=0.50,finish=0.12,room=0.80,mount="cowl.early",bayMin=1.5,bayMax=1.95)
 M("Cabin","cb08l","Limousine",["loft paint st=0,%s;-0.12,0.50,0.40,0.70,0.45,0.76,0.44,0.80,0.03;-0.38,0.50,0.40,0.70,0.45,0.76,0.44,0.80,0.03;-0.44,0.50,0.42,0.72,0.50,1.08,0.48,1.13,0.03;-0.90,0.50,0.42,0.72,0.50,1.08,0.48,1.13,0.03;-1,%s"%(E,E)]+boards+bench(-0.28,0.80,0.14,1.20,0.05,"trim")+wheelcol+["cabin glass frame=paint belt=1.13 roof=1.88 zf=-0.43 zfr=-0.43 zrr=-0.94 zr=-0.94 hwb=0.48 hwr=0.47 dome=0.05 pil=0.07 posts=-0.70","box paint s=0.98,0.04,0.40 at=0,1.90,-0.24 b=0.01","beam brass a=0.46,1.0,-0.02 to=0.46,1.89,-0.05 s=0.03 mirror","box brass s=0.03,0.03,0.05 at=0.515,1.0,-0.52 mirror"],330,290,2.0,"The chauffeur sits outside, the owner does not",comfort=0.64,finish=0.17,room=0.78,mount="cowl.early",bayMin=1.5,bayMax=1.95)
 
+M("Cabin","cb10t","Torpedo tourer",[floor]+boards+[f"loft paint st=0,{E};-0.10,0.50,0.40,0.72,0.47,1.04,0.45,1.10,0.05;-0.50,0.50,0.40,0.72,0.48,1.07,0.46,1.13,0.05;-1,0.50,0.40,0.72,0.47,1.06,0.45,1.12,0.05 cut=-0.95,-0.14,0.40,0.70 bed=leather","box trim s=0.02,0.50,0.012 at=0.478,0.82,-0.20 mirror","box trim s=0.02,0.50,0.012 at=0.478,0.82,-0.52 mirror","box brass s=0.03,0.03,0.06 at=0.485,1.0,-0.46 mirror"]+bench(-0.36,0.80,0.14,1.28,0.05)+bench(-0.82,0.80,0.14,1.32,0.05)+wheelcol+["prism glass p=0.0,1.08;-0.02,1.50;-0.03,1.50;-0.01,1.08 w=0.88","beam brass a=-0.45,1.51,-0.025 to=0.45,1.51,-0.025 s=0.03"],205,150,1.35,"Doors all round and one smooth line from bonnet to tail",comfort=0.52,finish=0.21,room=0.80,mount="cowl.early",bayMin=1.5,bayMax=1.95)
+
 # ---- rears: origin at the tail plane
 rf=["fender paint2 p=0.36,0.40;0.26,0.62;0.08,0.80;-0.22,0.87;-0.52,0.78;-0.70,0.56 w=0.12 crown=0.02 skirt=0.015 at=0.69,0,0 mirror","cyl tail r=0.035 l=0.05 seg=8 rot=0,90,0 at=0.42,0.66,-0.60"]
 rs=lambda z=-0.62:dict(mount="tail.early",maxRadius=0.45,sockets=[S("bumper.rear",0,0.42,z,w=0.9,back=True)])
@@ -56,12 +58,25 @@ M("Rear","rr08r","Rounded tail",[f"loft paint st=0,{E};-0.24,0.50,0.40,0.70,0.45
 M("Rear","rr08k","Luggage trunk",[f"loft paint hard st=0,{E};-0.05,0.50,0.40,0.64,0.42,0.70,0.40,0.72,0.02;-0.50,0.50,0.38,0.62,0.40,0.68,0.39,0.70,0.02","box leather s=0.78,0.38,0.38 at=0,0.92,-0.30 b=0.03","box oak s=0.80,0.04,0.40 at=0,0.98,-0.30","box brass s=0.05,0.40,0.40 at=0.24,0.92,-0.30 mirror"]+rf,46,45,1.0,"A leather trunk for long journeys",comfort=0.03,finish=0.07,room=0.12,**rs())
 M("Rear","rr08p","Parcel box",[f"loft paint hard st=0,{E};-0.04,0.50,0.40,0.62,0.44,1.38,0.43,1.42,0.03;-0.60,0.50,0.40,0.62,0.44,1.38,0.43,1.42,0.03","box trim s=0.012,0.72,0.02 at=0,1.0,-0.605","box brass s=0.10,0.03,0.03 at=0.10,1.0,-0.615","box paint2 s=0.89,0.05,0.58 at=0,1.44,-0.31 b=0.01"]+rf,42,60,1.0,"Carries samples, tools or deliveries",finish=0.0,room=0.30,**rs(-0.70))
 
+# ---- parts that do not show in the picture. The first of each kind is what every maker can buy
+def fit(kind,id,name,cost,weight,tip,**k): stats.append(dict(id=id,fit=kind,name=name,cost=cost,weight=weight,work=1.0,tip=tip,**k))
+fit("springs","sp08e","Full elliptic springs",14,0,"Carriage springs. Soft, and they sway")
+fit("springs","sp08s","Semi-elliptic springs",24,4,"Hold the axle steadier over ruts",comfort=0.05,reliability=0.02)
+fit("springs","sp09d","Semi-elliptic with dampers",40,10,"Friction dampers stop the bouncing",comfort=0.11,reliability=0.03)
+fit("brakes","bk08b","Band brake on the shaft",8,0,"One band on the driving shaft. It wears quickly")
+fit("brakes","bk08d","Drum brakes at the rear",21,8,"Shoes inside closed drums. Dirt stays out",reliability=0.04,comfort=0.02)
+fit("gearbox","gb08p","Two speeds, planetary",24,0,"Two pedals and no crashing of gears, but few speeds",gear=1.0)
+fit("gearbox","gb08g","Three speeds, sliding gears",44,12,"A speed for every hill",gear=1.2)
+fit("gearbox","gb08s","Three speeds with shaft drive",62,10,"No chain to stretch, oil or lose",gear=1.24,reliability=0.04,comfort=0.03)
+
 # ---- engines (bought in complete)
 def eng(l,n): return [f"box iron s=0.26,0.20,{l} at=0,-0.02,0 b=0.03",f"cyl copper r=0.085 l=0.26 seg=10 rot=0,0,90 at=0,0.20,{-(n-1)*0.075:.3f} rep={n},0,0,0.15",f"cyl brass r=0.04 l=0.06 seg=8 rot=0,0,90 at=0,0.36,{-(n-1)*0.075:.3f} rep={n},0,0,0.15",f"lathe iron p=-0.03,0;-0.03,0.19;0.03,0.19;0.03,0 seg=16 rot=0,90,0 at=0,0.04,{-l/2-0.05:.2f}",f"beam copper a=0.17,0.22,{-l/2+0.05:.2f} to=0.17,0.22,{l/2-0.03:.2f} s=0.04","box brass s=0.09,0.10,0.10 at=-0.17,0.16,0 b=0.02"]
-M("Engine","en08s","Single cylinder, 7 hp",eng(0.28,1),75,85,0.7,"Simple and hard to kill, but slow",hp=7,rel=0.82,mount="engine.bay",length=0.40)
-M("Engine","en08t","Twin, 12 hp",eng(0.40,2),125,125,0.9,"Lively in a light car",hp=12,rel=0.76,mount="engine.bay",length=0.50)
-M("Engine","en08f","Four, 20 hp",eng(0.56,4),205,180,1.1,"Smooth, proven and dearer",hp=20,rel=0.80,comfort=0.05,mount="engine.bay",length=0.60)
-M("Engine","en08g","Big four, 36 hp",eng(0.72,4)+["box brass s=0.05,0.14,0.60 at=0.20,0.06,0 b=0.01"],365,275,1.4,"Fast. Highly strung in a weak frame",hp=36,rel=0.70,comfort=0.03,finish=0.06,mount="engine.bay",length=0.80)
+M("Engine","en08s","Single cylinder, 7 hp",eng(0.28,1),51,85,0.7,"Simple and hard to kill, but slow",hp=7,rel=0.82,mount="engine.bay",length=0.40)
+M("Engine","en08t","Twin, 12 hp",eng(0.40,2),101,125,0.9,"Lively in a light car",hp=12,rel=0.76,mount="engine.bay",length=0.50)
+M("Engine","en08f","Four, 20 hp",eng(0.56,4),181,180,1.1,"Smooth, proven and dearer",hp=20,rel=0.80,comfort=0.05,mount="engine.bay",length=0.60)
+M("Engine","en08g","Big four, 36 hp",eng(0.72,4)+["box brass s=0.05,0.14,0.60 at=0.20,0.06,0 b=0.01"],341,275,1.4,"Fast. Highly strung in a weak frame",hp=36,rel=0.70,comfort=0.03,finish=0.06,mount="engine.bay",length=0.80)
+
+M("Engine","en10m","Magneto twin, 15 hp",eng(0.40,2)+["box brass s=0.12,0.14,0.18 at=0.20,-0.02,0.06 b=0.02","cyl iron r=0.05 l=0.10 seg=10 at=0.20,0.08,0.06"],128,128,0.95,"A magneto makes a hot spark at any speed. Starts and pulls better",hp=15,rel=0.82,mount="engine.bay",length=0.50)
 
 # ---- radiators, lamps, irons (unit-sized where fitted)
 M("Grille","gr08p","Coil condenser",["box iron s=0.92,0.9,0.05","cyl copper r=0.05 l=0.9 seg=6 at=0,-0.36,0.04 rep=5,0,0.18,0"],14,12,0.8,"A bent pipe. It works",rel=-0.03,mount="grille.tall|grille.low",fit=True)
@@ -90,9 +105,9 @@ presets=[P("Runabout","claret","black","ch08l fr08k cb08r rr08d en08s gr08p lp08
 json.dump(dict(version=1,modules=mods,paints=[dict(id=a,name=b,hex=c) for a,b,c in paints],presets=presets),open(out+"/game_vehicles.json","w",newline="\n"),indent=1)
 
 # ================= stations: flow along +Z, footprint 6 x 6 m, built of timber and iron
-st=[]
+st=[]; SETUP=dict(craft=0.45,prep=1.0,assembly=0.9,inspect=0.1,dispatch=0) # retooling effort: specialists have more fixtures to change
 def T(id,name,tip,i,o,work,cost,care,parts,crew,nearby):
-    st.append(dict(id=id,name=name,tip=tip,input=i,output=o,seconds=sum(s for _,s in work) or 3,work=[w for w,_ in work],workSeconds=[s for _,s in work],cost=cost,care=care,parts=parts,crew=crew,nearby=nearby))
+    st.append(dict(id=id,name=name,tip=tip,input=i,output=o,seconds=sum(s for _,s in work) or 3,work=[w for w,_ in work],workSeconds=[s for _,s in work],cost=cost,care=care,parts=parts,crew=crew,nearby=nearby,setup=SETUP.get(id,1.2)))
 mark=["box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror","box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror","box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror","box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror"]
 def timber(h=3.7,z=2.2): return [f"box wood s=0.22,{h},0.22 at=2.45,{h/2},{z} b=0.02 mirror",f"box wood s=0.22,{h},0.22 at=2.45,{h/2},{-z} b=0.02 mirror",f"box wood s=0.24,0.26,{2*z+0.5} at=2.45,{h},0 b=0.02 mirror",f"beam oak a=2.45,{h-0.7},{z} to=2.45,{h-0.1},{z-0.6:.2f} s=0.12 mirror",f"beam oak a=2.45,{h-0.7},{-z} to=2.45,{h-0.1},{-z+0.6:.2f} s=0.12 mirror","box oak s=5.1,0.24,0.20 at=0,3.78,0.35 b=0.02","box oak s=5.1,0.24,0.20 at=0,3.78,-0.35 b=0.02","box iron s=0.50,0.24,0.90 at=0,3.96,0 b=0.05"]
 hoist=["box wood s=0.24,3.5,0.24 at=2.4,1.75,1.15 b=0.02","box oak s=0.8,0.14,0.8 at=2.4,0.07,1.15 b=0.02","beam wood a=2.55,3.0,1.15 to=-2.6,3.0,1.15 s=0.18,0.22","beam oak a=2.4,2.1,1.15 to=1.5,2.95,1.15 s=0.12","box iron s=0.10,0.30,0.24 at=-2.58,3.0,1.15"]
@@ -128,9 +143,9 @@ T("finish","Paint shop","Trims the car, then builds up the paint coat by coat","
 T("inspect","Inspection bench","Road-tests and checks every car; faults found here are put right before the customer finds them","Finished","Finished",[("inspect",4)],340,1,
   [part(mark+wbench(2.40,0)+["box oak s=0.7,1.1,0.5 at=-2.35,0.55,-1.2 b=0.02","box white s=0.5,0.02,0.36 at=-2.35,1.12,-1.2","box oak s=0.08,1.9,0.08 at=-2.4,0.95,1.2","box slate s=0.06,0.8,1.2 at=-2.36,1.45,1.2","box white s=0.02,0.05,0.8 at=-2.32,1.65,1.2 rep=3,0,-0.16,0".replace("slate","dark")])],[-1.42,-0.3,1.42,-0.5,-1.42,0.9],
   [spot("oilcans",4,-1.3,0),spot("stool",-4,0,0)])
-T("dispatch","Shed doors","Finished cars roll out to the yard, ready for sale. Needs no staff","Finished","",[],120,1,
-  [part(mark+["box oak s=0.30,3.2,0.30 at=1.75,1.6,1.9 mirror b=0.02","box oak s=4.2,0.30,0.34 at=0,3.25,1.9 b=0.02","box wood s=1.55,2.9,0.08 at=2.55,1.5,2.05 rot=0,-24,0 mirror","box oak s=1.55,0.14,0.10 at=2.55,1.0,2.02 rot=0,-24,0 mirror","box oak s=1.55,0.14,0.10 at=2.55,2.3,2.02 rot=0,-24,0 mirror","box white s=2.6,0.42,0.05 at=0,3.27,1.70","box trim s=2.2,0.10,0.03 at=0,3.27,1.67","lathe brass p=0,0.13;0.10,0.05;0.14,0 seg=10 rot=0,0,90 at=1.2,2.95,1.70 mirror"])],[],
-  [spot("oldcrates",-4,-1.0,0),spot("ladder",4,-1.0,0)])
+# the doorway stands outside the wall: its frame is 3 m before the middle of the station, where the wall is
+T("dispatch","Doorway","A doorway cut into an outer wall. Finished cars leave through it, and every route must end at one. Lines may share it","Finished","",[],120,1,
+  [part(["box white s=0.07,0.012,1.1 at=2.05,0.008,-1.6 mirror","box oak s=0.24,3.1,0.46 at=1.70,1.55,-3.0 mirror b=0.02","box oak s=3.9,0.28,0.50 at=0,3.20,-3.0 b=0.02","box wood s=0.09,2.9,1.55 at=1.86,1.48,-2.02 rot=0,8,0 mirror","box oak s=0.11,0.14,1.55 at=1.86,0.9,-2.02 rot=0,8,0 mirror","box oak s=0.11,0.14,1.55 at=1.86,2.3,-2.02 rot=0,8,0 mirror","lathe brass p=0,0.13;0.10,0.05;0.14,0 seg=10 rot=0,0,90 at=0,3.0,-3.36"])],[],[])
 for s in st:
     s["parts"]=[dict(p,shapes=[x.replace("slate","dark") for x in p["shapes"]]) for p in s["parts"]]
 
@@ -196,8 +211,49 @@ game=dict(startYear=1908,startMonth=3,cash=2600,ticksPerDay=60,moveSpeed=3.6,com
   dict(id="trade",name="Doctors and trades",icon="bag",tip="They earn a living with it, so it must start every morning",buyers=11,growth=0.020,budget=1050,sense=5.0,want=0.45,reliability=0.42,performance=0.18,comfort=0.17,finish=0.08,room=0.15),
   dict(id="wealth",name="Well-to-do",icon="hat",tip="Comfort, finish and speed. A low price does not impress them",buyers=7,growth=0.016,budget=2500,sense=4.6,want=0.60,reliability=0.15,performance=0.22,comfort=0.30,finish=0.28,room=0.05)],
  rivals=[
-  dict(id="harrow",name="Harrow & Sons",motto="Motors for everyman",color="B8642C",cash=2600,capacity=5,lean=0,grades=[0,1],names=["Plover","Wren","Swift","Lark","Starling","Rook"],modules="ch08l fr08b cb08r rr08d en08s gr08t lp08o bp08i wh08a".split(),paint="black",paint2="black"),
-  dict(id="belmont",name="Belmont Carriage Company",motto="Coachbuilders since 1871",color="6E3A6E",cash=6500,capacity=3,lean=2,grades=[1,2],names=["Regent","Consul","Sovereign","Ambassador","Chancellor","Viceroy"],modules="ch08h fr08l cb08c rr08r en08f gr08b lp08a bp08b wh08l".split(),paint="maroon",paint2="black")],
+  dict(id="harrow",name="Harrow & Sons",motto="Motors for everyman",home="detroit",territories=["newyork"],techs=[],color="B8642C",cash=2600,capacity=9,lean=0,grades=[0,1],names=["Plover","Wren","Swift","Lark","Starling","Rook"],modules="ch08l fr08b cb08r rr08d en08s gr08t lp08o bp08i wh08a".split(),paint="black",paint2="black"),
+  dict(id="belmont",name="Belmont Carriage Company",motto="Coachbuilders since 1871",home="london",territories=["newyork","copenhagen"],techs=["pressed","bigfour","comb","tyres","springs"],color="6E3A6E",cash=6500,capacity=7,lean=2,grades=[1,2],names=["Regent","Consul","Sovereign","Ambassador","Chancellor","Viceroy"],modules="ch08h fr08l cb08c rr08r en08f gr08b lp08a bp08b wh08l".split(),paint="maroon",paint2="black"),
+  dict(id="lakeshore",name="Lakeshore Motor Works",motto="Built to a gauge",home="newyork",territories=["detroit"],techs=["gauges","drums"],color="2C6E8F",cash=5200,capacity=10,lean=1,grades=[1,2],names=["Meteor","Comet","Orbit","Zenith","Corona","Eclipse"],modules="ch08t fr08r cb08t rr08r en08f gr08t lp08a bp08i wh08a".split(),paint="grey",paint2="black"),
+  dict(id="valmont",name="Valmont et Fils",motto="Vitesse et tenue",home="paris",territories=["london","berlin"],techs=["wire","comb","gears"],color="B83A4B",cash=5000,capacity=9,lean=1,grades=[1,2],names=["Alouette","Mistral","Hirondelle","Sirocco","Faucon","Bourrasque"],modules="ch08l fr08r cb08h rr08r en08t gr08b lp08a bp08i wh08w".split(),paint="royal",paint2="black"),
+  dict(id="rautenberg",name="Rautenberg Motorenwerke",motto="Gründlich gebaut",home="berlin",territories=["copenhagen","vienna"],techs=["pressed","magneto","drums","gears"],color="5B7034",cash=5200,capacity=9,lean=1,grades=[1,2],names=["Herold","Kurier","Meister","Fuhrmann","Wächter","Falke"],modules="ch08t fr08b cb08c rr08k en08t gr08t lp08a bp08i wh08a".split(),paint="olive",paint2="black")],
  people=["Ada Marsh","Tom Birch","Will Garrow","Ned Pike","Rose Calder","Ivor Lund","Sam Tully","Edith Frome","Jack Orrin","Bert Sallow","Maud Hollis","Frank Weir","Percy Dunn","Clara Voss","Hugh Tamar","Olive Reed","Alf Bramble","George Nash","Nell Archer","Walt Kemp","Dora Finch","Amos Quill","Harry Stroud","Ida Lowe","Joe Cutler","Mabel Thorne","Reg Hobb","Stan Eddy","Vera Lyle","Oscar Penn"])
+# Sales regions. Researched background and sources: docs/M002_MARKETS_AND_INNOVATION.md. The multipliers are balancing abstractions, relative to Detroit = 1
+def C(id,name,country,region,lat,lon,start,buyers,budgets,facts,market,industry,tip,**k): return dict(id=id,name=name,country=country,region=region,lat=lat,lon=lon,start=start,buyers=buyers,budgets=budgets,facts=facts,market=market,industry=industry,tip=tip,**k)
+game["cities"]=[
+ C("detroit","Detroit","United States","The Great Lakes",42.33,-83.05,True,[1.0,1.0,0.8],[1.0,1.0,1.0],"A city of 466,000 in 1910, grown on ship engines, stoves and carriages. Its machine shops now turn to motor cars.","Many first-time buyers in towns and on farms who want a plain, strong car","Suppliers next door and practised hands, but the dearest wages","A broad market for simple cars. The easiest start",growth=1.15,room=0.02,wages=1.0,parts=0.97,rent=1.0,skill=0.05,duty=0.45,agency=1.0,delivery=2,applicants=5),
+ C("newyork","New York","United States","The Atlantic coast",40.71,-74.01,False,[0.7,1.2,1.5],[1.05,1.1,1.15],"The largest city of the country: 4.77 million people in 1910, and the port where imported cars land.","The richest buyers in the New World, and much competition for them","Not available as a home yet","Wealthy and crowded",growth=1.1,comfort=0.03,finish=0.03,wages=1.05,parts=1.0,rent=1.6,skill=0.03,duty=0.45,agency=1.35),
+ C("london","London","United Kingdom","Britain",51.51,-0.13,True,[0.55,1.15,1.35],[0.88,1.02,1.12],"The County of London has 4.5 million people. Britain counts some 71,000 private cars in 1908 and lets foreign cars in free of duty.","Professional people and wealthy households. Every foreign maker sells here too","Good coachbuilders and engineers; rents are high","Buyers with money, open to all the world",growth=0.95,comfort=0.03,finish=0.03,wages=0.72,parts=1.05,rent=1.35,skill=0.05,duty=0.0,agency=1.15,delivery=2,applicants=4),
+ C("paris","Paris","France","France",48.86,2.35,True,[0.55,1.05,1.3],[0.86,0.96,1.08],"The cradle of the trade: in 1903 half the world's cars were French. In 1907 many makers had built too many costly ones.","Buyers who have seen many cars and compare them","The best choice of parts and skilled fitters in Europe","A demanding market with superb suppliers",growth=0.9,performance=0.04,finish=0.02,wages=0.66,parts=0.95,rent=1.15,skill=0.10,duty=0.15,agency=1.05,delivery=1,applicants=5),
+ C("berlin","Berlin","Germany","Central Germany",52.52,13.41,True,[0.55,1.15,1.15],[0.86,1.0,1.04],"Two million people and the centre of the electrical industry, whose great firms have begun to build cars as well.","Trades and professions that use a car every day","Strong machine and electrical works; moderate wages","A steady market for cars that earn their keep",growth=1.0,reliability=0.04,wages=0.64,parts=1.0,rent=1.0,skill=0.07,duty=0.12,agency=1.0,delivery=2,applicants=4),
+ C("copenhagen","Copenhagen","Denmark","Scandinavia",55.68,12.57,True,[0.40,0.50,0.45],[0.88,0.97,1.0],"Some 460,000 people, a free port since 1894 and the shipyard and engine works of Burmeister & Wain. The whole country had only a few hundred cars around 1907.","Very few buyers yet. The first sales come slowly","Low rents and wages, but most parts come from abroad","Small and quiet. Sell abroad early. A hard start",growth=1.25,reliability=0.02,wages=0.60,parts=1.08,rent=0.65,skill=0.03,duty=0.10,agency=0.7,delivery=4,applicants=3),
+ C("vienna","Vienna","Austria-Hungary","The Danube",48.21,16.37,False,[0.40,0.70,1.0],[0.82,0.95,1.08],"An imperial capital of two million, known for its coachbuilders, who now put bodies on motor chassis.","A small circle of wealthy families and a growing middle class","Not available as a home yet","Small, but fond of comfort",growth=0.95,comfort=0.04,wages=0.58,parts=1.05,rent=0.95,skill=0.05,duty=0.15,agency=0.9)]
+game["outlets"]=[dict(name="Agent",tip="A dealer who takes orders for you beside other makes",cost=380,upkeep=32,capacity=4),dict(name="Showroom",tip="Your own window in a good street, with a demonstrator car",cost=900,upkeep=85,capacity=10),dict(name="Regional depot",tip="Showroom, workshop and a store of cars for the whole region",cost=2200,upkeep=200,capacity=28)]
+game["advertising"]=[0,35,90,190]
+def R(id,name,field,year,cost,days,tip,benefit,**k): return dict(id=id,name=name,field=field,year=year,cost=int(round(cost*1.4,-1)),days=round(days*1.6),tip=tip,benefit=benefit,**k)
+allops=["prep","body","power","wheel","finish","inspect"]
+game["techs"]=[
+ R("pressed","Pressed-steel frame","Frame and body",1908,300,28,"Side members pressed from steel sheet instead of ash and iron","A stiff frame that carries heavy bodies and strong engines",parts=["ch08h"]),
+ R("coach","Closed coachwork","Frame and body",1908,380,36,"Sills, pillars and glass that do not rattle apart on the road","Lets you build the limousine",needs=["pressed"],parts=["cb08l"]),
+ R("torpedo","Flush-sided body","Frame and body",1910,340,34,"High sides and doors in one smooth line","A handsome open car that keeps the draught out",parts=["cb10t"]),
+ R("comb","Honeycomb radiator","Frame and body",1908,170,18,"Hundreds of small brass tubes soldered into one block","Better cooling, and the face of an expensive car",parts=["gr08b"]),
+ R("magneto","Magneto ignition","Engine and drive",1908,240,24,"A spark made by the engine itself, without batteries","A twin with 15 hp that starts more willingly",parts=["en10m"]),
+ R("bigfour","High-output four","Engine and drive",1908,460,44,"Larger valves, forced oiling and a long bonnet to hold it all","36 horsepower for heavy and fast cars",needs=["pressed"],parts=["en08g","fr08l"]),
+ R("gears","Sliding gears","Engine and drive",1908,240,25,"Hardened gears that slide into mesh","Three speeds: the same engine feels a fifth stronger",parts=["gb08g"]),
+ R("shaft","Shaft drive","Engine and drive",1908,300,30,"A closed shaft and bevel gears instead of a chain","Quieter and more dependable",needs=["gears"],parts=["gb08s"]),
+ R("springs","Semi-elliptic springs","Wheels, springs and brakes",1908,150,17,"Longer, flatter leaves fixed at both ends","A steadier, softer ride",parts=["sp08s"]),
+ R("dampers","Friction dampers","Wheels, springs and brakes",1909,190,20,"Leather discs that rub and take the bounce out of the springs","Much more comfort on bad roads",needs=["springs"],parts=["sp09d"]),
+ R("drums","Drum brakes","Wheels, springs and brakes",1908,150,17,"Shoes pressing outwards inside a closed drum","Brakes that last, and fewer repairs",parts=["bk08d"]),
+ R("wire","Wire wheels","Wheels, springs and brakes",1908,150,16,"Thin steel spokes under tension","Lighter wheels with a sporting look",parts=["wh08w"]),
+ R("tyres","Large tyres","Wheels, springs and brakes",1908,160,17,"Bigger wheels with better rubber","Comfort and a grander look",parts=["wh08l"]),
+ R("gauges","Limit gauges","Manufacturing",1908,240,25,"Every part is checked against a go and a no-go gauge","A quarter fewer faults in assembly",faults=0.75),
+ R("inter","Interchangeable parts","Manufacturing",1909,480,42,"Parts so alike that none needs filing to fit","All work goes a tenth faster, and retooling takes a third less",needs=["gauges"],ops=allops,speed=1.1,setup=0.65),
+ R("jigs","Riveting jigs","Manufacturing",1908,180,19,"Fixtures that hold the frame square while it is riveted","Frame work goes a quarter faster",ops=["prep"],speed=1.25),
+ R("hoist","Overhead hoist","Manufacturing",1908,220,22,"Chain blocks on a rail carry bodies and engines to the car","Fitting bodies, engines and wheels goes a fifth faster",ops=["body","power","wheel"],speed=1.2),
+ R("drying","Heated drying room","Manufacturing",1908,240,23,"Warm, dust-free air between the coats of paint","Trim and paint go a quarter faster",ops=["finish"],speed=1.25),
+ R("starter","Electric starter","Later eras",1912,0,1,"A motor instead of the crank","Anybody can start the car",later=True),
+ R("moving","Moving assembly line","Later eras",1913,0,1,"The car comes to the worker at a steady pace","A new way of making cars",later=True),
+ R("steel","All-steel body","Later eras",1914,0,1,"Welded pressings without a wooden skeleton","Strong bodies in great numbers",later=True),
+ R("lacquer","Quick-drying lacquer","Later eras",1923,0,1,"Colour that dries in hours instead of weeks","Many colours at the speed of black",later=True),
+ R("front4","Brakes on all four wheels","Later eras",1923,0,1,"Braking on the front wheels too","Stops in half the distance",later=True)]
 json.dump(game,open(out+"/game.json","w",newline="\n"),indent=1)
 print(len(mods),"game modules,",len(st),"stations")

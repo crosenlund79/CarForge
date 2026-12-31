@@ -94,7 +94,8 @@
      "z": 0.2,
      "turn": 3
     }
-   ]
+   ],
+   "setup": 0.45
   },
   {
    "id": "prep",
@@ -171,7 +172,8 @@
      "z": 1.2,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 1.0
   },
   {
    "id": "assembly",
@@ -259,7 +261,8 @@
      "z": -1.4,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 0.9
   },
   {
    "id": "body",
@@ -330,7 +333,8 @@
      "z": 0.4,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 1.2
   },
   {
    "id": "power",
@@ -428,7 +432,8 @@
      "z": 1.2,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 1.2
   },
   {
    "id": "wheel",
@@ -527,7 +532,8 @@
      "z": -1.2,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 1.2
   },
   {
    "id": "finish",
@@ -599,7 +605,8 @@
      "z": 0.4,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 1.2
   },
   {
    "id": "inspect",
@@ -665,12 +672,13 @@
      "z": 0,
      "turn": 0
     }
-   ]
+   ],
+   "setup": 0.1
   },
   {
    "id": "dispatch",
-   "name": "Shed doors",
-   "tip": "Finished cars roll out to the yard, ready for sale. Needs no staff",
+   "name": "Doorway",
+   "tip": "A doorway cut into an outer wall. Finished cars leave through it, and every route must end at one. Lines may share it",
    "input": "Finished",
    "output": "",
    "seconds": 3,
@@ -687,37 +695,20 @@
      "py": 0,
      "pz": 0,
      "shapes": [
-      "box white s=0.07,0.012,1.1 at=2.82,0.008,2.30 mirror",
-      "box white s=0.07,0.012,1.1 at=2.82,0.008,-2.30 mirror",
-      "box white s=1.0,0.012,0.07 at=2.35,0.008,2.82 mirror",
-      "box white s=1.0,0.012,0.07 at=2.35,0.008,-2.82 mirror",
-      "box oak s=0.30,3.2,0.30 at=1.75,1.6,1.9 mirror b=0.02",
-      "box oak s=4.2,0.30,0.34 at=0,3.25,1.9 b=0.02",
-      "box wood s=1.55,2.9,0.08 at=2.55,1.5,2.05 rot=0,-24,0 mirror",
-      "box oak s=1.55,0.14,0.10 at=2.55,1.0,2.02 rot=0,-24,0 mirror",
-      "box oak s=1.55,0.14,0.10 at=2.55,2.3,2.02 rot=0,-24,0 mirror",
-      "box white s=2.6,0.42,0.05 at=0,3.27,1.70",
-      "box trim s=2.2,0.10,0.03 at=0,3.27,1.67",
-      "lathe brass p=0,0.13;0.10,0.05;0.14,0 seg=10 rot=0,0,90 at=1.2,2.95,1.70 mirror"
+      "box white s=0.07,0.012,1.1 at=2.05,0.008,-1.6 mirror",
+      "box oak s=0.24,3.1,0.46 at=1.70,1.55,-3.0 mirror b=0.02",
+      "box oak s=3.9,0.28,0.50 at=0,3.20,-3.0 b=0.02",
+      "box wood s=0.09,2.9,1.55 at=1.86,1.48,-2.02 rot=0,8,0 mirror",
+      "box oak s=0.11,0.14,1.55 at=1.86,0.9,-2.02 rot=0,8,0 mirror",
+      "box oak s=0.11,0.14,1.55 at=1.86,2.3,-2.02 rot=0,8,0 mirror",
+      "lathe brass p=0,0.13;0.10,0.05;0.14,0 seg=10 rot=0,0,90 at=0,3.0,-3.36"
      ],
      "modules": []
     }
    ],
    "crew": [],
-   "nearby": [
-    {
-     "prop": "oldcrates",
-     "x": -4,
-     "z": -1.0,
-     "turn": 0
-    },
-    {
-     "prop": "ladder",
-     "x": 4,
-     "z": -1.0,
-     "turn": 0
-    }
-   ]
+   "nearby": [],
+   "setup": 0
   }
  ],
  "worker": [

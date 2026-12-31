@@ -7,7 +7,7 @@
  "components": [
   {
    "id": "ch08l",
-   "cost": 95,
+   "cost": 73,
    "weight": 180,
    "work": 0.9,
    "tip": "Light and cheap. Made for small engines",
@@ -20,7 +20,7 @@
   },
   {
    "id": "ch08t",
-   "cost": 150,
+   "cost": 128,
    "weight": 260,
    "work": 1.0,
    "tip": "Room for a second row of seats",
@@ -33,7 +33,7 @@
   },
   {
    "id": "ch08h",
-   "cost": 215,
+   "cost": 193,
    "weight": 310,
    "work": 1.1,
    "tip": "Strong enough for the largest engines and rides better",
@@ -175,6 +175,19 @@
    "room": 0.78
   },
   {
+   "id": "cb10t",
+   "cost": 205,
+   "weight": 150,
+   "work": 1.35,
+   "tip": "Doors all round and one smooth line from bonnet to tail",
+   "hp": 0,
+   "rated": 0,
+   "reliability": 0,
+   "comfort": 0.52,
+   "finish": 0.21,
+   "room": 0.8
+  },
+  {
    "id": "rr08d",
    "cost": 20,
    "weight": 25,
@@ -227,8 +240,91 @@
    "room": 0.3
   },
   {
+   "id": "sp08e",
+   "fit": "springs",
+   "name": "Full elliptic springs",
+   "cost": 14,
+   "weight": 0,
+   "work": 1.0,
+   "tip": "Carriage springs. Soft, and they sway"
+  },
+  {
+   "id": "sp08s",
+   "fit": "springs",
+   "name": "Semi-elliptic springs",
+   "cost": 24,
+   "weight": 4,
+   "work": 1.0,
+   "tip": "Hold the axle steadier over ruts",
+   "comfort": 0.05,
+   "reliability": 0.02
+  },
+  {
+   "id": "sp09d",
+   "fit": "springs",
+   "name": "Semi-elliptic with dampers",
+   "cost": 40,
+   "weight": 10,
+   "work": 1.0,
+   "tip": "Friction dampers stop the bouncing",
+   "comfort": 0.11,
+   "reliability": 0.03
+  },
+  {
+   "id": "bk08b",
+   "fit": "brakes",
+   "name": "Band brake on the shaft",
+   "cost": 8,
+   "weight": 0,
+   "work": 1.0,
+   "tip": "One band on the driving shaft. It wears quickly"
+  },
+  {
+   "id": "bk08d",
+   "fit": "brakes",
+   "name": "Drum brakes at the rear",
+   "cost": 21,
+   "weight": 8,
+   "work": 1.0,
+   "tip": "Shoes inside closed drums. Dirt stays out",
+   "reliability": 0.04,
+   "comfort": 0.02
+  },
+  {
+   "id": "gb08p",
+   "fit": "gearbox",
+   "name": "Two speeds, planetary",
+   "cost": 24,
+   "weight": 0,
+   "work": 1.0,
+   "tip": "Two pedals and no crashing of gears, but few speeds",
+   "gear": 1.0
+  },
+  {
+   "id": "gb08g",
+   "fit": "gearbox",
+   "name": "Three speeds, sliding gears",
+   "cost": 44,
+   "weight": 12,
+   "work": 1.0,
+   "tip": "A speed for every hill",
+   "gear": 1.2
+  },
+  {
+   "id": "gb08s",
+   "fit": "gearbox",
+   "name": "Three speeds with shaft drive",
+   "cost": 62,
+   "weight": 10,
+   "work": 1.0,
+   "tip": "No chain to stretch, oil or lose",
+   "gear": 1.24,
+   "reliability": 0.04,
+   "comfort": 0.03
+  },
+  {
    "id": "en08s",
-   "cost": 75,
+   "cost": 51,
    "weight": 85,
    "work": 0.7,
    "tip": "Simple and hard to kill, but slow",
@@ -241,7 +337,7 @@
   },
   {
    "id": "en08t",
-   "cost": 125,
+   "cost": 101,
    "weight": 125,
    "work": 0.9,
    "tip": "Lively in a light car",
@@ -254,7 +350,7 @@
   },
   {
    "id": "en08f",
-   "cost": 205,
+   "cost": 181,
    "weight": 180,
    "work": 1.1,
    "tip": "Smooth, proven and dearer",
@@ -267,7 +363,7 @@
   },
   {
    "id": "en08g",
-   "cost": 365,
+   "cost": 341,
    "weight": 275,
    "work": 1.4,
    "tip": "Fast. Highly strung in a weak frame",
@@ -276,6 +372,19 @@
    "reliability": 0.7,
    "comfort": 0.03,
    "finish": 0.06,
+   "room": 0
+  },
+  {
+   "id": "en10m",
+   "cost": 128,
+   "weight": 128,
+   "work": 0.95,
+   "tip": "A magneto makes a hot spark at any speed. Starts and pulls better",
+   "hp": 15,
+   "rated": 0,
+   "reliability": 0.82,
+   "comfort": 0,
+   "finish": 0,
    "room": 0
   },
   {
@@ -897,9 +1006,14 @@
    "id": "harrow",
    "name": "Harrow & Sons",
    "motto": "Motors for everyman",
+   "home": "detroit",
+   "territories": [
+    "newyork"
+   ],
+   "techs": [],
    "color": "B8642C",
    "cash": 2600,
-   "capacity": 5,
+   "capacity": 9,
    "lean": 0,
    "grades": [
     0,
@@ -931,9 +1045,21 @@
    "id": "belmont",
    "name": "Belmont Carriage Company",
    "motto": "Coachbuilders since 1871",
+   "home": "london",
+   "territories": [
+    "newyork",
+    "copenhagen"
+   ],
+   "techs": [
+    "pressed",
+    "bigfour",
+    "comb",
+    "tyres",
+    "springs"
+   ],
    "color": "6E3A6E",
    "cash": 6500,
-   "capacity": 3,
+   "capacity": 7,
    "lean": 2,
    "grades": [
     1,
@@ -959,6 +1085,137 @@
     "wh08l"
    ],
    "paint": "maroon",
+   "paint2": "black"
+  },
+  {
+   "id": "lakeshore",
+   "name": "Lakeshore Motor Works",
+   "motto": "Built to a gauge",
+   "home": "newyork",
+   "territories": [
+    "detroit"
+   ],
+   "techs": [
+    "gauges",
+    "drums"
+   ],
+   "color": "2C6E8F",
+   "cash": 5200,
+   "capacity": 10,
+   "lean": 1,
+   "grades": [
+    1,
+    2
+   ],
+   "names": [
+    "Meteor",
+    "Comet",
+    "Orbit",
+    "Zenith",
+    "Corona",
+    "Eclipse"
+   ],
+   "modules": [
+    "ch08t",
+    "fr08r",
+    "cb08t",
+    "rr08r",
+    "en08f",
+    "gr08t",
+    "lp08a",
+    "bp08i",
+    "wh08a"
+   ],
+   "paint": "grey",
+   "paint2": "black"
+  },
+  {
+   "id": "valmont",
+   "name": "Valmont et Fils",
+   "motto": "Vitesse et tenue",
+   "home": "paris",
+   "territories": [
+    "london",
+    "berlin"
+   ],
+   "techs": [
+    "wire",
+    "comb",
+    "gears"
+   ],
+   "color": "B83A4B",
+   "cash": 5000,
+   "capacity": 9,
+   "lean": 1,
+   "grades": [
+    1,
+    2
+   ],
+   "names": [
+    "Alouette",
+    "Mistral",
+    "Hirondelle",
+    "Sirocco",
+    "Faucon",
+    "Bourrasque"
+   ],
+   "modules": [
+    "ch08l",
+    "fr08r",
+    "cb08h",
+    "rr08r",
+    "en08t",
+    "gr08b",
+    "lp08a",
+    "bp08i",
+    "wh08w"
+   ],
+   "paint": "royal",
+   "paint2": "black"
+  },
+  {
+   "id": "rautenberg",
+   "name": "Rautenberg Motorenwerke",
+   "motto": "Gr\u00fcndlich gebaut",
+   "home": "berlin",
+   "territories": [
+    "copenhagen",
+    "vienna"
+   ],
+   "techs": [
+    "pressed",
+    "magneto",
+    "drums",
+    "gears"
+   ],
+   "color": "5B7034",
+   "cash": 5200,
+   "capacity": 9,
+   "lean": 1,
+   "grades": [
+    1,
+    2
+   ],
+   "names": [
+    "Herold",
+    "Kurier",
+    "Meister",
+    "Fuhrmann",
+    "W\u00e4chter",
+    "Falke"
+   ],
+   "modules": [
+    "ch08t",
+    "fr08b",
+    "cb08c",
+    "rr08k",
+    "en08t",
+    "gr08t",
+    "lp08a",
+    "bp08i",
+    "wh08a"
+   ],
+   "paint": "olive",
    "paint2": "black"
   }
  ],
@@ -993,5 +1250,583 @@
   "Stan Eddy",
   "Vera Lyle",
   "Oscar Penn"
+ ],
+ "cities": [
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "country": "United States",
+   "region": "The Great Lakes",
+   "lat": 42.33,
+   "lon": -83.05,
+   "start": true,
+   "buyers": [
+    1.0,
+    1.0,
+    0.8
+   ],
+   "budgets": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "facts": "A city of 466,000 in 1910, grown on ship engines, stoves and carriages. Its machine shops now turn to motor cars.",
+   "market": "Many first-time buyers in towns and on farms who want a plain, strong car",
+   "industry": "Suppliers next door and practised hands, but the dearest wages",
+   "tip": "A broad market for simple cars. The easiest start",
+   "growth": 1.15,
+   "room": 0.02,
+   "wages": 1.0,
+   "parts": 0.97,
+   "rent": 1.0,
+   "skill": 0.05,
+   "duty": 0.45,
+   "agency": 1.0,
+   "delivery": 2,
+   "applicants": 5
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "country": "United States",
+   "region": "The Atlantic coast",
+   "lat": 40.71,
+   "lon": -74.01,
+   "start": false,
+   "buyers": [
+    0.7,
+    1.2,
+    1.5
+   ],
+   "budgets": [
+    1.05,
+    1.1,
+    1.15
+   ],
+   "facts": "The largest city of the country: 4.77 million people in 1910, and the port where imported cars land.",
+   "market": "The richest buyers in the New World, and much competition for them",
+   "industry": "Not available as a home yet",
+   "tip": "Wealthy and crowded",
+   "growth": 1.1,
+   "comfort": 0.03,
+   "finish": 0.03,
+   "wages": 1.05,
+   "parts": 1.0,
+   "rent": 1.6,
+   "skill": 0.03,
+   "duty": 0.45,
+   "agency": 1.35
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "country": "United Kingdom",
+   "region": "Britain",
+   "lat": 51.51,
+   "lon": -0.13,
+   "start": true,
+   "buyers": [
+    0.55,
+    1.15,
+    1.35
+   ],
+   "budgets": [
+    0.88,
+    1.02,
+    1.12
+   ],
+   "facts": "The County of London has 4.5 million people. Britain counts some 71,000 private cars in 1908 and lets foreign cars in free of duty.",
+   "market": "Professional people and wealthy households. Every foreign maker sells here too",
+   "industry": "Good coachbuilders and engineers; rents are high",
+   "tip": "Buyers with money, open to all the world",
+   "growth": 0.95,
+   "comfort": 0.03,
+   "finish": 0.03,
+   "wages": 0.72,
+   "parts": 1.05,
+   "rent": 1.35,
+   "skill": 0.05,
+   "duty": 0.0,
+   "agency": 1.15,
+   "delivery": 2,
+   "applicants": 4
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "country": "France",
+   "region": "France",
+   "lat": 48.86,
+   "lon": 2.35,
+   "start": true,
+   "buyers": [
+    0.55,
+    1.05,
+    1.3
+   ],
+   "budgets": [
+    0.86,
+    0.96,
+    1.08
+   ],
+   "facts": "The cradle of the trade: in 1903 half the world's cars were French. In 1907 many makers had built too many costly ones.",
+   "market": "Buyers who have seen many cars and compare them",
+   "industry": "The best choice of parts and skilled fitters in Europe",
+   "tip": "A demanding market with superb suppliers",
+   "growth": 0.9,
+   "performance": 0.04,
+   "finish": 0.02,
+   "wages": 0.66,
+   "parts": 0.95,
+   "rent": 1.15,
+   "skill": 0.1,
+   "duty": 0.15,
+   "agency": 1.05,
+   "delivery": 1,
+   "applicants": 5
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "country": "Germany",
+   "region": "Central Germany",
+   "lat": 52.52,
+   "lon": 13.41,
+   "start": true,
+   "buyers": [
+    0.55,
+    1.15,
+    1.15
+   ],
+   "budgets": [
+    0.86,
+    1.0,
+    1.04
+   ],
+   "facts": "Two million people and the centre of the electrical industry, whose great firms have begun to build cars as well.",
+   "market": "Trades and professions that use a car every day",
+   "industry": "Strong machine and electrical works; moderate wages",
+   "tip": "A steady market for cars that earn their keep",
+   "growth": 1.0,
+   "reliability": 0.04,
+   "wages": 0.64,
+   "parts": 1.0,
+   "rent": 1.0,
+   "skill": 0.07,
+   "duty": 0.12,
+   "agency": 1.0,
+   "delivery": 2,
+   "applicants": 4
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "country": "Denmark",
+   "region": "Scandinavia",
+   "lat": 55.68,
+   "lon": 12.57,
+   "start": true,
+   "buyers": [
+    0.4,
+    0.5,
+    0.45
+   ],
+   "budgets": [
+    0.88,
+    0.97,
+    1.0
+   ],
+   "facts": "Some 460,000 people, a free port since 1894 and the shipyard and engine works of Burmeister & Wain. The whole country had only a few hundred cars around 1907.",
+   "market": "Very few buyers yet. The first sales come slowly",
+   "industry": "Low rents and wages, but most parts come from abroad",
+   "tip": "Small and quiet. Sell abroad early. A hard start",
+   "growth": 1.25,
+   "reliability": 0.02,
+   "wages": 0.6,
+   "parts": 1.08,
+   "rent": 0.65,
+   "skill": 0.03,
+   "duty": 0.1,
+   "agency": 0.7,
+   "delivery": 4,
+   "applicants": 3
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "country": "Austria-Hungary",
+   "region": "The Danube",
+   "lat": 48.21,
+   "lon": 16.37,
+   "start": false,
+   "buyers": [
+    0.4,
+    0.7,
+    1.0
+   ],
+   "budgets": [
+    0.82,
+    0.95,
+    1.08
+   ],
+   "facts": "An imperial capital of two million, known for its coachbuilders, who now put bodies on motor chassis.",
+   "market": "A small circle of wealthy families and a growing middle class",
+   "industry": "Not available as a home yet",
+   "tip": "Small, but fond of comfort",
+   "growth": 0.95,
+   "comfort": 0.04,
+   "wages": 0.58,
+   "parts": 1.05,
+   "rent": 0.95,
+   "skill": 0.05,
+   "duty": 0.15,
+   "agency": 0.9
+  }
+ ],
+ "outlets": [
+  {
+   "name": "Agent",
+   "tip": "A dealer who takes orders for you beside other makes",
+   "cost": 380,
+   "upkeep": 32,
+   "capacity": 4
+  },
+  {
+   "name": "Showroom",
+   "tip": "Your own window in a good street, with a demonstrator car",
+   "cost": 900,
+   "upkeep": 85,
+   "capacity": 10
+  },
+  {
+   "name": "Regional depot",
+   "tip": "Showroom, workshop and a store of cars for the whole region",
+   "cost": 2200,
+   "upkeep": 200,
+   "capacity": 28
+  }
+ ],
+ "advertising": [
+  0,
+  35,
+  90,
+  190
+ ],
+ "techs": [
+  {
+   "id": "pressed",
+   "name": "Pressed-steel frame",
+   "field": "Frame and body",
+   "year": 1908,
+   "cost": 420,
+   "days": 45,
+   "tip": "Side members pressed from steel sheet instead of ash and iron",
+   "benefit": "A stiff frame that carries heavy bodies and strong engines",
+   "parts": [
+    "ch08h"
+   ]
+  },
+  {
+   "id": "coach",
+   "name": "Closed coachwork",
+   "field": "Frame and body",
+   "year": 1908,
+   "cost": 530,
+   "days": 58,
+   "tip": "Sills, pillars and glass that do not rattle apart on the road",
+   "benefit": "Lets you build the limousine",
+   "needs": [
+    "pressed"
+   ],
+   "parts": [
+    "cb08l"
+   ]
+  },
+  {
+   "id": "torpedo",
+   "name": "Flush-sided body",
+   "field": "Frame and body",
+   "year": 1910,
+   "cost": 480,
+   "days": 54,
+   "tip": "High sides and doors in one smooth line",
+   "benefit": "A handsome open car that keeps the draught out",
+   "parts": [
+    "cb10t"
+   ]
+  },
+  {
+   "id": "comb",
+   "name": "Honeycomb radiator",
+   "field": "Frame and body",
+   "year": 1908,
+   "cost": 240,
+   "days": 29,
+   "tip": "Hundreds of small brass tubes soldered into one block",
+   "benefit": "Better cooling, and the face of an expensive car",
+   "parts": [
+    "gr08b"
+   ]
+  },
+  {
+   "id": "magneto",
+   "name": "Magneto ignition",
+   "field": "Engine and drive",
+   "year": 1908,
+   "cost": 340,
+   "days": 38,
+   "tip": "A spark made by the engine itself, without batteries",
+   "benefit": "A twin with 15 hp that starts more willingly",
+   "parts": [
+    "en10m"
+   ]
+  },
+  {
+   "id": "bigfour",
+   "name": "High-output four",
+   "field": "Engine and drive",
+   "year": 1908,
+   "cost": 640,
+   "days": 70,
+   "tip": "Larger valves, forced oiling and a long bonnet to hold it all",
+   "benefit": "36 horsepower for heavy and fast cars",
+   "needs": [
+    "pressed"
+   ],
+   "parts": [
+    "en08g",
+    "fr08l"
+   ]
+  },
+  {
+   "id": "gears",
+   "name": "Sliding gears",
+   "field": "Engine and drive",
+   "year": 1908,
+   "cost": 340,
+   "days": 40,
+   "tip": "Hardened gears that slide into mesh",
+   "benefit": "Three speeds: the same engine feels a fifth stronger",
+   "parts": [
+    "gb08g"
+   ]
+  },
+  {
+   "id": "shaft",
+   "name": "Shaft drive",
+   "field": "Engine and drive",
+   "year": 1908,
+   "cost": 420,
+   "days": 48,
+   "tip": "A closed shaft and bevel gears instead of a chain",
+   "benefit": "Quieter and more dependable",
+   "needs": [
+    "gears"
+   ],
+   "parts": [
+    "gb08s"
+   ]
+  },
+  {
+   "id": "springs",
+   "name": "Semi-elliptic springs",
+   "field": "Wheels, springs and brakes",
+   "year": 1908,
+   "cost": 210,
+   "days": 27,
+   "tip": "Longer, flatter leaves fixed at both ends",
+   "benefit": "A steadier, softer ride",
+   "parts": [
+    "sp08s"
+   ]
+  },
+  {
+   "id": "dampers",
+   "name": "Friction dampers",
+   "field": "Wheels, springs and brakes",
+   "year": 1909,
+   "cost": 270,
+   "days": 32,
+   "tip": "Leather discs that rub and take the bounce out of the springs",
+   "benefit": "Much more comfort on bad roads",
+   "needs": [
+    "springs"
+   ],
+   "parts": [
+    "sp09d"
+   ]
+  },
+  {
+   "id": "drums",
+   "name": "Drum brakes",
+   "field": "Wheels, springs and brakes",
+   "year": 1908,
+   "cost": 210,
+   "days": 27,
+   "tip": "Shoes pressing outwards inside a closed drum",
+   "benefit": "Brakes that last, and fewer repairs",
+   "parts": [
+    "bk08d"
+   ]
+  },
+  {
+   "id": "wire",
+   "name": "Wire wheels",
+   "field": "Wheels, springs and brakes",
+   "year": 1908,
+   "cost": 210,
+   "days": 26,
+   "tip": "Thin steel spokes under tension",
+   "benefit": "Lighter wheels with a sporting look",
+   "parts": [
+    "wh08w"
+   ]
+  },
+  {
+   "id": "tyres",
+   "name": "Large tyres",
+   "field": "Wheels, springs and brakes",
+   "year": 1908,
+   "cost": 220,
+   "days": 27,
+   "tip": "Bigger wheels with better rubber",
+   "benefit": "Comfort and a grander look",
+   "parts": [
+    "wh08l"
+   ]
+  },
+  {
+   "id": "gauges",
+   "name": "Limit gauges",
+   "field": "Manufacturing",
+   "year": 1908,
+   "cost": 340,
+   "days": 40,
+   "tip": "Every part is checked against a go and a no-go gauge",
+   "benefit": "A quarter fewer faults in assembly",
+   "faults": 0.75
+  },
+  {
+   "id": "inter",
+   "name": "Interchangeable parts",
+   "field": "Manufacturing",
+   "year": 1909,
+   "cost": 670,
+   "days": 67,
+   "tip": "Parts so alike that none needs filing to fit",
+   "benefit": "All work goes a tenth faster, and retooling takes a third less",
+   "needs": [
+    "gauges"
+   ],
+   "ops": [
+    "prep",
+    "body",
+    "power",
+    "wheel",
+    "finish",
+    "inspect"
+   ],
+   "speed": 1.1,
+   "setup": 0.65
+  },
+  {
+   "id": "jigs",
+   "name": "Riveting jigs",
+   "field": "Manufacturing",
+   "year": 1908,
+   "cost": 250,
+   "days": 30,
+   "tip": "Fixtures that hold the frame square while it is riveted",
+   "benefit": "Frame work goes a quarter faster",
+   "ops": [
+    "prep"
+   ],
+   "speed": 1.25
+  },
+  {
+   "id": "hoist",
+   "name": "Overhead hoist",
+   "field": "Manufacturing",
+   "year": 1908,
+   "cost": 310,
+   "days": 35,
+   "tip": "Chain blocks on a rail carry bodies and engines to the car",
+   "benefit": "Fitting bodies, engines and wheels goes a fifth faster",
+   "ops": [
+    "body",
+    "power",
+    "wheel"
+   ],
+   "speed": 1.2
+  },
+  {
+   "id": "drying",
+   "name": "Heated drying room",
+   "field": "Manufacturing",
+   "year": 1908,
+   "cost": 340,
+   "days": 37,
+   "tip": "Warm, dust-free air between the coats of paint",
+   "benefit": "Trim and paint go a quarter faster",
+   "ops": [
+    "finish"
+   ],
+   "speed": 1.25
+  },
+  {
+   "id": "starter",
+   "name": "Electric starter",
+   "field": "Later eras",
+   "year": 1912,
+   "cost": 0,
+   "days": 2,
+   "tip": "A motor instead of the crank",
+   "benefit": "Anybody can start the car",
+   "later": true
+  },
+  {
+   "id": "moving",
+   "name": "Moving assembly line",
+   "field": "Later eras",
+   "year": 1913,
+   "cost": 0,
+   "days": 2,
+   "tip": "The car comes to the worker at a steady pace",
+   "benefit": "A new way of making cars",
+   "later": true
+  },
+  {
+   "id": "steel",
+   "name": "All-steel body",
+   "field": "Later eras",
+   "year": 1914,
+   "cost": 0,
+   "days": 2,
+   "tip": "Welded pressings without a wooden skeleton",
+   "benefit": "Strong bodies in great numbers",
+   "later": true
+  },
+  {
+   "id": "lacquer",
+   "name": "Quick-drying lacquer",
+   "field": "Later eras",
+   "year": 1923,
+   "cost": 0,
+   "days": 2,
+   "tip": "Colour that dries in hours instead of weeks",
+   "benefit": "Many colours at the speed of black",
+   "later": true
+  },
+  {
+   "id": "front4",
+   "name": "Brakes on all four wheels",
+   "field": "Later eras",
+   "year": 1923,
+   "cost": 0,
+   "days": 2,
+   "tip": "Braking on the front wheels too",
+   "benefit": "Stops in half the distance",
+   "later": true
+  }
  ]
 }

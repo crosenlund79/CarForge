@@ -14,6 +14,8 @@ namespace CarForge.Lab
         public Func<Station, int, bool> IsFounder;          // whether a place at a station is taken by the founder
         public Func<Station, Color> PlanColor;              // footprint colour in planning
         public PropSpot[] Dressing; public string Floor = "concrete"; public float StationClear = 2.95f;
+        public bool Doorways;                               // the game cuts doorways into the walls; the lab's hall is closed
+        public ProductionLine Chosen; public Func<Station, (Color input, Color output)> Ports; // planning: highlighted route, state of the connection points
         readonly Dictionary<(int, int), int> belts = new Dictionary<(int, int), int>(); // cell -> direction, 4 = turntable
         readonly List<Rect> taken = new List<Rect>(); (int x, int z)? ghost;
 
@@ -25,12 +27,14 @@ namespace CarForge.Lab
         public void Draw(Station selected, float anim)
         {
             frame = anim;
-            stage.Draw(content.Hall(sim.Width, sim.Depth, Floor), Vector3.zero);
+            List<int> doors = null; if (Doorways) { doors = new List<int>(); foreach (var s in sim.Stations) if (FactorySim.IsDoor(s)) doors.Add(s.Dir == 0 ? s.X + 1 : -(s.Z + 1)); doors.Sort(); }
+            stage.Draw(content.Hall(sim.Width, sim.Depth, Floor, doors), Vector3.zero);
             if (Plan) stage.Draw(content.Grid(sim.Width, sim.Depth), Vector3.zero);
             belts.Clear();
+            foreach (var l in sim.Lines) DrawTrack(l);
             foreach (var r in sim.Routes)
             {
-                if (!r.Valid) continue;
+                if (!r.Valid || r.Line != null) continue;
                 int inDir = r.From.Dir;
                 for (int i = 0; i < r.Cells.Count; i++)
                 {
@@ -52,6 +56,7 @@ namespace CarForge.Lab
                 if (s.Def.Out >= 0) Show.Draw(s.Def, At(s.X, s.Z), s.Dir, p, sim.Arrival(s), s.Unit?.Design, s.Reserved?.Design, anim, tint, Cars);
                 else if (s.Unit != null && Cars) DrawVehicle(s.Unit, At(s.X, s.Z) + Fwd(s.Dir) * (Mathf.SmoothStep(0, 1, (p - 0.3f) / 0.7f) * 4.6f), s.Dir * 90);
                 if (Plan) stage.Draw(content.Marker(), At(s.X, s.Z), PlanColor?.Invoke(s) ?? new Color(1, 1, 1, 0.5f));
+                if (Plan && Ports != null) { var c = Ports(s); if (s.Def.In >= 0) stage.Draw(content.Port(s.Dir, false), At(s.X, s.Z) - Fwd(s.Dir) * (FactorySim.IsDoor(s) ? 4 : 2.3f), c.input); if (s.Def.Out >= 0) stage.Draw(content.Port(s.Dir, true), At(s.X, s.Z) + Fwd(s.Dir) * 2.3f, c.output); }
             }
             DrawProps();
             if (Cars) foreach (var r in sim.Routes)
@@ -63,12 +68,26 @@ namespace CarForge.Lab
             if (selected != null) stage.Draw(content.Marker(), At(selected.X, selected.Z));
         }
 
+        /// <summary>The track of a drawn route: every cell that no station covers.</summary>
+        void DrawTrack(ProductionLine l)
+        {
+            var on = sim.StationsOf(l); for (int i = 0; i < l.Cells.Count; i++)
+            {
+                bool under = false; foreach (var s in on) if (Math.Abs(s.At - i) <= 1) under = true; if (under) continue; int d = l.Dir(i), kind = i > 0 && l.Dir(i - 1) != d ? 4 : d; var c = l.Cells[i];
+                belts[c] = belts.TryGetValue(c, out int old) && old != kind ? 4 : kind; if (Plan) stage.Draw(content.Arrow(d), At(c.x, c.z), l == Chosen ? new Color(1, 0.72f, 0.2f, 0.9f) : default);
+            }
+        }
+
+        /// <summary>A stretch of route about to be drawn.</summary>
+        public void Preview(List<(int x, int z)> path, int leave, Color tint) { for (int i = 0; i < path.Count; i++) { int d = i + 1 < path.Count ? FactorySim.Heading(path[i], path[i + 1]) : leave >= 0 ? leave : i > 0 ? FactorySim.Heading(path[i - 1], path[i]) : 1; stage.Draw(content.Belt(d, 0), At(path[i].x, path[i].z), tint); stage.Draw(content.Arrow(d), At(path[i].x, path[i].z), new Color(tint.r, tint.g, tint.b, 0.9f)); } }
+
         /// <summary>Decoration gives way: anything touching a station, a conveyor or the placement ghost is not drawn.</summary>
         void DrawProps()
         {
             taken.Clear();
             void Block(float x, float z, float half) => taken.Add(new Rect(x - half, z - half, half * 2, half * 2));
             foreach (var s in sim.Stations) { var c = At(s.X, s.Z); Block(c.x, c.z, StationClear); }
+            if (Doorways) foreach (var s in sim.Stations) if (FactorySim.IsDoor(s)) { var a = sim.ApronOf(s); var c = At(a.x, a.z); Block(c.x, c.z, 1.9f); }
             foreach (var b in belts.Keys) { var c = At(b.Item1, b.Item2); Block(c.x, c.z, 1.05f); }
             if (ghost.HasValue) { var c = At(ghost.Value.x, ghost.Value.z); Block(c.x, c.z, StationClear); }
             foreach (var s in sim.Stations)

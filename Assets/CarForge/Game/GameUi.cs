@@ -10,7 +10,7 @@ namespace CarForge.Game
     /// <summary>Small additions to the shared UI factory for text-carrying controls.</summary>
     public static class Gui
     {
-        public static readonly Color[] Maker = { new Color32(0xD0, 0x7A, 0x22, 255), new Color32(0x3F, 0x8F, 0xD6, 255), new Color32(0xC0, 0x65, 0xA8, 255) }; // fixed per company
+        public static readonly Color[] Maker = { new Color32(0xD0, 0x7A, 0x22, 255), new Color32(0x3F, 0x8F, 0xD6, 255), new Color32(0xC0, 0x65, 0xA8, 255), new Color32(0x8A, 0x9A, 0x2C, 255), new Color32(0x7C, 0x74, 0xE6, 255), new Color32(0x1F, 0xA6, 0xA0, 255) }; // fixed per company
         public static readonly Color Nobody = new Color32(92, 97, 112, 255), Dark = new Color32(26, 28, 37, 255);
         static Font serif;
         public static Font Serif => serif != null ? serif : serif = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif" }, 32) ?? Ui.Font;

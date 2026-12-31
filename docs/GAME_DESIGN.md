@@ -1,7 +1,7 @@
 # CarForge — Game Design Document
 
 **Project:** CarForge | **Studio:** FrogBox Games  
-**Document version:** 0.3 (post-M000 visual review / expanded vision) | **Date:** 2026-12-30  
+**Document version:** 0.4 (M002 markets and innovation) | **Date:** 2026-12-31  
 **Status:** Living design reference; not an approved implementation commission.
 
 ## 0. How to use this document
@@ -37,12 +37,19 @@ If a later approved milestone or owner decision disagrees with this document, re
 | First playable period: a founder in a garage, about 1905-1910 (implemented: March 1908), fictional makers and designs | Confirmed (M001) |
 | Important news as a period newspaper with the actual car pictured, and an archive; media evolve with later eras | Confirmed (M001: newspaper only) |
 | No manual character control or repetitive crafting; no individual personalities or needs | Confirmed (M001) |
+| Factories are built route-first: a directed route is drawn, stations snap onto it, and it ends at a doorway in an outer wall. Everything can be checked while paused | Confirmed (M002) |
+| A production line is an entity with its own model, pace, statistics and pause. Changing its model means retooling, with cost and downtime shown first | Confirmed (M002) |
+| Internal messages are separate from the newspapers: handwritten and typed memos with an inbox, one per unresolved problem. Departmental reports, e-mail and mobile notifications follow in later eras | Confirmed (M002: memos only) |
+| The player chooses a starting city. Regional differences follow research, balance values are marked as abstractions, stereotypes are avoided | Confirmed (M002) |
+| Sales reach is local at first and extended by investing in outlets with limited capacity, not by clicking countries | Confirmed (M002) |
+| Rivals have home regions, territories and product ranges | Confirmed (M002) |
+| Research separates available parts, parts to be developed and later eras; it unlocks usable parts and methods | Confirmed (M002) |
 | Self-contained simulation core, data-driven content, explainable outcomes | Proposed architecture |
 | Campaign spanning the birth of the automobile to around 2050, starting as a garage-scale founder | Direction endorsed by owner; approximately 1890–2050 is a planning target, exact dates/pacing open |
 | Develop proprietary engine/powertrain families, with later hybrid and battery-electric technologies and possible hydrogen | Direction; future gameplay, not M000 |
 | Factories, stations, workforce and visible office departments evolve with era, staffing and investment | Direction; future gameplay, not M000 |
 | PC single-player first, with optional scenario modes | Proposal |
-| M000 visual and technical exploration, then staged gameplay milestones | M000 accepted, M001 delivered; later milestones not approved |
+| M000 visual and technical exploration, then staged gameplay milestones | M000 accepted, M001 and M002 delivered; later milestones not approved |
 
 ---
 
@@ -221,6 +228,8 @@ Each station has:
 
 Support original grid/module placement, connections and sensible movement paths. Design and test the degree of conveyor/routing detail during prototyping; detailed production lines do not mean every cable, tool or screw needs a mechanic. The user must be able to diagnose bottlenecks at a glance and from traceable reports.
 
+**As built in M002:** routes without branches on a 2 m grid, one model per line, retooling per station according to the parts that differ. See [M002_MARKETS_AND_INNOVATION.md](M002_MARKETS_AND_INNOVATION.md). Junctions remain open.
+
 ### 5.2 Throughput and production constraints
 
 Production is governed by resources, workstations, staff, tooling, route/buffer capacity and customer orders or stock targets. A line cannot manufacture more completed units than its slowest effective process can sustain. Consider rejects, rework, changeovers, component shortages and downtime.
@@ -316,6 +325,8 @@ Dealer/service network coverage affects reach, delivery, ownership confidence an
 
 Contract opportunities can provide useful alternative demand: public fleet/utility orders, rental fleets, distributors, commercial customers, special markets. Contracts specify achievable volume, quality, price, delivery window and consequences. Player chooses between committing capacity for stability and selling in open markets for potentially higher returns. No contract should require unavoidable damage or impossible conditions without advance warning.
 
+**As built in M002:** seven regional markets on a period map, three sizes of sales outlet, advertising per region, carriage paid by the maker and duty paid by the buyer. Dealers are aggregated; contracts, licensing and foreign works remain open.
+
 ## 7. Business finance and corporate strategy
 
 The financial backbone must be internally consistent. Build depth in accounting/data, but present concise executive information. The player should be able to answer: What made money? Where did it go? What constrains our expansion? How long can we afford this?
@@ -381,6 +392,8 @@ Research domains: powertrains, manufacturing, safety, comfort, efficiency/materi
 Hybrid and battery-electric powertrains must eventually be playable technologies; hydrogen is an option to explore, not a mandated winning technology. Early combustion, electric and other plausible propulsion routes can coexist according to research, infrastructure, production capability and demand. Technologies unlock choices, not compulsory adoption or an automatic linear upgrade. The future is speculative and should not be represented as a forecast or a predetermined historical result.
 
 Exact dates and regional regulations need historical research and careful game abstraction. Consider fixed major historical events with alternate-history variability as separate modes. This should not impose a deterministic historical outcome on the player's fictional company.
+
+**As built in M002:** 18 projects of about 1908-1910 in four fields, done by the founder and engineers and paid by the day; five later technologies are shown as an outlook. Own engine development is untouched.
 
 ### 8.3 Disruptions and field quality
 
